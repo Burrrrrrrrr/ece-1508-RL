@@ -1,0 +1,93 @@
+{
+  "event_id": "SZSE_159919_20200914",
+  "product_id": "159919",
+  "announcement_date": "2020-09-11",
+  "known_at": "2020-09-14T09:30:00",
+  "exact_publication_timestamp_verified": false,
+  "known_at_basis": "A5_existing_next_exchange_session_09:30_research_proxy_not_actual_publication_time",
+  "effective_at": "2020-09-14T00:00:00",
+  "effective_at_basis": "official_effective_date_start_in_Asia_Shanghai_not_claimed_notice_clock",
+  "timezone": "Asia/Shanghai",
+  "rows": [
+    {
+      "contract_id": "90000181",
+      "old_contract": {
+        "contract_id": "90000181",
+        "product": "159919",
+        "multiplier": "10000.0",
+        "tick_size": "0.0001",
+        "option_type": "C",
+        "strike": "3.2",
+        "expiry": "2020-09-23"
+      },
+      "new_contract": {
+        "contract_id": "90000181",
+        "product": "159919",
+        "multiplier": "10330.0",
+        "tick_size": "0.0001",
+        "option_type": "C",
+        "strike": "3.098",
+        "expiry": "2020-09-23"
+      },
+      "source_ids": [
+        "szse_159919_adjust_20200914",
+        "szse_159919_listing",
+        "szse_official_adjustments_training_export",
+        "szse_official_delistings_training_export",
+        "szse_official_listings_training_export",
+        "szse_terms_20191207",
+        "szse_terms_release_20191207",
+        "szse_trading_rules_20191207"
+      ],
+      "mapping_basis": "exchange_contract_id_adjustment",
+      "old_version_id": "90000181:2020-03-20",
+      "new_version_id": "90000181:2020-09-14",
+      "old_effective_from": "2020-03-20",
+      "old_effective_to": "2020-09-13",
+      "new_effective_from": "2020-09-14",
+      "new_effective_to": "2020-09-23"
+    },
+    {
+      "contract_id": "90000182",
+      "old_contract": {
+        "contract_id": "90000182",
+        "product": "159919",
+        "multiplier": "10000.0",
+        "tick_size": "0.0001",
+        "option_type": "P",
+        "strike": "3.2",
+        "expiry": "2020-09-23"
+      },
+      "new_contract": {
+        "contract_id": "90000182",
+        "product": "159919",
+        "multiplier": "10330.0",
+        "tick_size": "0.0001",
+        "option_type": "P",
+        "strike": "3.098",
+        "expiry": "2020-09-23"
+      },
+      "source_ids": [
+        "szse_159919_adjust_20200914",
+        "szse_159919_listing",
+        "szse_official_adjustments_training_export",
+        "szse_official_delistings_training_export",
+        "szse_official_listings_training_export",
+        "szse_terms_20191207",
+        "szse_terms_release_20191207",
+        "szse_trading_rules_20191207"
+      ],
+      "mapping_basis": "exchange_contract_id_adjustment",
+      "old_version_id": "90000182:2020-03-20",
+      "new_version_id": "90000182:2020-09-14",
+      "old_effective_from": "2020-03-20",
+      "old_effective_to": "2020-09-13",
+      "new_effective_from": "2020-09-14",
+      "new_effective_to": "2020-09-23"
+    }
+  ],
+  "affected_contract_ids": [
+    "90000181",
+    "90000182"
+  ]
+}

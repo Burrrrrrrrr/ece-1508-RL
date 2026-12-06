@@ -1,0 +1,2543 @@
+{
+  "schema_version": 1,
+  "rule_version": "HD-index-funding-20261001-v1",
+  "scope": "IO/MO/HO ordinary option account; same-product options only; no futures trades",
+  "coverage_from": "2019-12-23",
+  "evidence_reviewed_through": "2026-09-21",
+  "date_semantics": "effective_to is EXCLUSIVE unless explicitly stated; effective_from_phase matters for settlement-time margin changes",
+  "status": "official_formulas_and_dated_margin_changes_verified_prices_not_integrated",
+  "sources": [
+    {
+      "id": "cffex_io_launch",
+      "url": "http://www.cffex.com.cn/cn/ywtz/20191220/24161.html",
+      "title": "关于沪深300股指期权合约上市交易有关事项的通知",
+      "publish": "2019-12-18",
+      "effective": "2019-12-23",
+      "evidence": "正文落款2019-12-18；网页2019-12-20。首发alpha10%、beta0.5、成交15元/手、行权2元/手、暂不收申报费。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_io_launch.html"
+    },
+    {
+      "id": "cffex_mo_launch",
+      "url": "http://www.cffex.com.cn/cn/ywtz/20220718/28904.html",
+      "title": "关于中证1000股指期货和股指期权合约上市交易有关事项的通知",
+      "publish": "2022-07-18",
+      "effective": "2022-07-22",
+      "evidence": "MO首发alpha15%、beta0.5、成交15元/手、行权2元/手、暂不收申报费。期货条款不移植至期权。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_mo_launch.html"
+    },
+    {
+      "id": "cffex_ho_launch",
+      "url": "http://www.cffex.com.cn/cn/jystz/20221214/30918.html",
+      "title": "关于上证50股指期权合约上市交易有关事项的通知",
+      "publish": "2022-12-14",
+      "effective": "2022-12-19",
+      "evidence": "HO首发alpha12%、beta0.5、成交15元/手、行权2元/手、暂不收申报费。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_ho_launch.html"
+    },
+    {
+      "id": "cffex_rules_2019",
+      "url": "http://www.cffex.com.cn/u/cms/www/202003/27171321rvur.pdf",
+      "title": "中国金融期货交易所股指期权合约交易细则（2019原版，官方历史目录下载）",
+      "publish": "2019-12-14",
+      "effective": "2019-12-23",
+      "evidence": "第23条日终公式、第24条卖开沿用前一交易日结算保证金和平仓释放、第34条指数收盘价四舍五入2位。不是按URL中的202003判生效日。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_rules_2019.pdf"
+    },
+    {
+      "id": "cffex_rules_20220718",
+      "url": "https://www.cffex.com.cn/u/cms/www/202207/1820311129r5.pdf",
+      "title": "股指期权合约交易细则（2022年7月第一次修订）",
+      "publish": "2022-07-18",
+      "effective": "2022-07-22",
+      "evidence": "沿用同一公式，加入MO。复用上阶段已下载PDF并读第23–24条。",
+      "status": "official_full_text_read",
+      "local_file": "../../hd_contract_underlying_20261001/szse_cffex/cffex_option_2022.pdf"
+    },
+    {
+      "id": "cffex_rules_20221214",
+      "url": "http://www.cffex.com.cn/cn/ssxz/20221214/43100.html",
+      "title": "股指期权合约交易细则（2022年12月第二次修订）",
+      "publish": "2022-12-14",
+      "effective": "2022-12-19",
+      "evidence": "第23–24条公式/卖开时点保持；加入HO；末条明确2022-12-19实施。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_rules_20221214.html"
+    },
+    {
+      "id": "cffex_margin_20200927",
+      "url": "http://www.cffex.com.cn/cn/jystz/20200927/24740.html",
+      "title": "节假日工作安排及保证金调整通知 2020-09-27",
+      "publish": "2020-09-27",
+      "effective": "2020-09-29 settlement",
+      "evidence": "9月29日结算13%；10月9日交易后满足非单边市条件的首日结算11%；官方10月9日参数表确认恢复。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_margin_20200927.html"
+    },
+    {
+      "id": "cffex_margin_20201228",
+      "url": "http://www.cffex.com.cn/cn/jystz/20201228/24934.html",
+      "title": "节假日工作安排及保证金调整通知 2020-12-28",
+      "publish": "2020-12-28",
+      "effective": "2020-12-30 settlement",
+      "evidence": "IO随IF自12月30日结算由11%改12%。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_margin_20201228.html"
+    },
+    {
+      "id": "cffex_margin_20220426",
+      "url": "http://www.cffex.com.cn/cn/jystz/20220426/27953.html",
+      "title": "节假日工作安排及保证金调整通知 2022-04-26",
+      "publish": "2022-04-26",
+      "effective": "2022-04-28 settlement",
+      "evidence": "4月28日结算IO13%；5月5日后满足非单边市条件首日结算恢复12%；5月5日参数表确认。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_margin_20220426.html"
+    },
+    {
+      "id": "cffex_margin_20230425",
+      "url": "http://www.cffex.com.cn/cn/jystz/20230425/32255.html",
+      "title": "节假日工作安排及保证金调整通知 2023-04-25",
+      "publish": "2023-04-25",
+      "effective": "2023-04-27 settlement",
+      "evidence": "4月27日结算IO/HO13%，MO15%未变；5月4日后满足条件首日结算三产品12%；5月4日参数表确认。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_margin_20230425.html"
+    },
+    {
+      "id": "cffex_fees_2024",
+      "url": "http://www.cffex.com.cn/cn/zjssf/20240701/39212.html",
+      "title": "中国金融期货交易所收费一览表（2024年7月）",
+      "publish": "2024-07-01",
+      "effective": "2024-07",
+      "evidence": "IO/MO/HO普通交易15元/手，行权基本费2元/手；年度优惠另表，不因本基础表而忽略优惠。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_fees_2024.html"
+    },
+    {
+      "id": "cffex_exercise_discount_2024",
+      "url": "http://www.cffex.com.cn/cn/jystz/20240105/36120.html",
+      "title": "关于减半收取2024年交割和行权（履约）手续费的通知",
+      "publish": "2024-01-05",
+      "effective": "2024-01-08",
+      "evidence": "2024-01-08至2024-12-31行权履约减半。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_exercise_discount_2024.html"
+    },
+    {
+      "id": "cffex_exercise_discount_2025",
+      "url": "http://www.cffex.com.cn/cn/jystz/20241227/42057.html",
+      "title": "关于减半收取2025年交割和行权（履约）手续费的通知",
+      "publish": "2024-12-27",
+      "effective": "2025-01-01",
+      "evidence": "2025全年行权履约减半；交易所认定高频交易者除外。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_exercise_discount_2025.html"
+    },
+    {
+      "id": "cffex_order_fee_2026",
+      "url": "http://www.cffex.com.cn/cn/jystz/20260430/47722.html",
+      "title": "关于股指期权实施梯度申报费有关事项的通知",
+      "publish": "2026-04-30",
+      "effective": "2026-06-01",
+      "evidence": "客户/实控关系合并，按日/产品月份合约累计报单撤单；累进各档，不全量乘最高档；OTR=信息量/max(有成交委托数,1)-1；OTR=2归低档。原始费率图已目视核对。",
+      "status": "official_full_text_read",
+      "local_file": "sources/cffex_order_fee_2026.html"
+    },
+    {
+      "id": "cffex_params_20191223",
+      "url": "http://www.cffex.com.cn/sj/jscs/201912/23/20191223_1.csv",
+      "title": "结算业务参数表（20191223）",
+      "publish": null,
+      "effective": "2019-12-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20191223.csv",
+      "snapshot_label_date": "2019-12-23"
+    },
+    {
+      "id": "cffex_params_20200120",
+      "url": "http://www.cffex.com.cn/sj/jscs/202001/20/20200120_1.csv",
+      "title": "结算业务参数表（20200120）",
+      "publish": null,
+      "effective": "2020-01-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200120.csv",
+      "snapshot_label_date": "2020-01-20"
+    },
+    {
+      "id": "cffex_params_20200224",
+      "url": "http://www.cffex.com.cn/sj/jscs/202002/24/20200224_1.csv",
+      "title": "结算业务参数表（20200224）",
+      "publish": null,
+      "effective": "2020-02-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200224.csv",
+      "snapshot_label_date": "2020-02-24"
+    },
+    {
+      "id": "cffex_params_20200227",
+      "url": "http://www.cffex.com.cn/sj/jscs/202002/27/20200227_1.csv",
+      "title": "结算业务参数表（20200227）",
+      "publish": null,
+      "effective": "2020-02-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200227.csv",
+      "snapshot_label_date": "2020-02-27"
+    },
+    {
+      "id": "cffex_params_20200316",
+      "url": "http://www.cffex.com.cn/sj/jscs/202003/16/20200316_1.csv",
+      "title": "结算业务参数表（20200316）",
+      "publish": null,
+      "effective": "2020-03-16",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200316.csv",
+      "snapshot_label_date": "2020-03-16"
+    },
+    {
+      "id": "cffex_params_20200323",
+      "url": "http://www.cffex.com.cn/sj/jscs/202003/23/20200323_1.csv",
+      "title": "结算业务参数表（20200323）",
+      "publish": null,
+      "effective": "2020-03-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200323.csv",
+      "snapshot_label_date": "2020-03-23"
+    },
+    {
+      "id": "cffex_params_20200420",
+      "url": "http://www.cffex.com.cn/sj/jscs/202004/20/20200420_1.csv",
+      "title": "结算业务参数表（20200420）",
+      "publish": null,
+      "effective": "2020-04-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200420.csv",
+      "snapshot_label_date": "2020-04-20"
+    },
+    {
+      "id": "cffex_params_20200518",
+      "url": "http://www.cffex.com.cn/sj/jscs/202005/18/20200518_1.csv",
+      "title": "结算业务参数表（20200518）",
+      "publish": null,
+      "effective": "2020-05-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200518.csv",
+      "snapshot_label_date": "2020-05-18"
+    },
+    {
+      "id": "cffex_params_20200528",
+      "url": "http://www.cffex.com.cn/sj/jscs/202005/28/20200528_1.csv",
+      "title": "结算业务参数表（20200528）",
+      "publish": null,
+      "effective": "2020-05-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200528.csv",
+      "snapshot_label_date": "2020-05-28"
+    },
+    {
+      "id": "cffex_params_20200615",
+      "url": "http://www.cffex.com.cn/sj/jscs/202006/15/20200615_1.csv",
+      "title": "结算业务参数表（20200615）",
+      "publish": null,
+      "effective": "2020-06-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200615.csv",
+      "snapshot_label_date": "2020-06-15"
+    },
+    {
+      "id": "cffex_params_20200622",
+      "url": "http://www.cffex.com.cn/sj/jscs/202006/22/20200622_1.csv",
+      "title": "结算业务参数表（20200622）",
+      "publish": null,
+      "effective": "2020-06-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200622.csv",
+      "snapshot_label_date": "2020-06-22"
+    },
+    {
+      "id": "cffex_params_20200720",
+      "url": "http://www.cffex.com.cn/sj/jscs/202007/20/20200720_1.csv",
+      "title": "结算业务参数表（20200720）",
+      "publish": null,
+      "effective": "2020-07-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200720.csv",
+      "snapshot_label_date": "2020-07-20"
+    },
+    {
+      "id": "cffex_params_20200824",
+      "url": "http://www.cffex.com.cn/sj/jscs/202008/24/20200824_1.csv",
+      "title": "结算业务参数表（20200824）",
+      "publish": null,
+      "effective": "2020-08-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200824.csv",
+      "snapshot_label_date": "2020-08-24"
+    },
+    {
+      "id": "cffex_params_20200828",
+      "url": "http://www.cffex.com.cn/sj/jscs/202008/28/20200828_1.csv",
+      "title": "结算业务参数表（20200828）",
+      "publish": null,
+      "effective": "2020-08-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200828.csv",
+      "snapshot_label_date": "2020-08-28"
+    },
+    {
+      "id": "cffex_params_20200914",
+      "url": "http://www.cffex.com.cn/sj/jscs/202009/14/20200914_1.csv",
+      "title": "结算业务参数表（20200914）",
+      "publish": null,
+      "effective": "2020-09-14",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200914.csv",
+      "snapshot_label_date": "2020-09-14"
+    },
+    {
+      "id": "cffex_params_20200921",
+      "url": "http://www.cffex.com.cn/sj/jscs/202009/21/20200921_1.csv",
+      "title": "结算业务参数表（20200921）",
+      "publish": null,
+      "effective": "2020-09-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200921.csv",
+      "snapshot_label_date": "2020-09-21"
+    },
+    {
+      "id": "cffex_params_20200929",
+      "url": "http://www.cffex.com.cn/sj/jscs/202009/29/20200929_1.csv",
+      "title": "结算业务参数表（20200929）",
+      "publish": null,
+      "effective": "2020-09-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20200929.csv",
+      "snapshot_label_date": "2020-09-29"
+    },
+    {
+      "id": "cffex_params_20201009",
+      "url": "http://www.cffex.com.cn/sj/jscs/202010/09/20201009_1.csv",
+      "title": "结算业务参数表（20201009）",
+      "publish": null,
+      "effective": "2020-10-09",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201009.csv",
+      "snapshot_label_date": "2020-10-09"
+    },
+    {
+      "id": "cffex_params_20201019",
+      "url": "http://www.cffex.com.cn/sj/jscs/202010/19/20201019_1.csv",
+      "title": "结算业务参数表（20201019）",
+      "publish": null,
+      "effective": "2020-10-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201019.csv",
+      "snapshot_label_date": "2020-10-19"
+    },
+    {
+      "id": "cffex_params_20201123",
+      "url": "http://www.cffex.com.cn/sj/jscs/202011/23/20201123_1.csv",
+      "title": "结算业务参数表（20201123）",
+      "publish": null,
+      "effective": "2020-11-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201123.csv",
+      "snapshot_label_date": "2020-11-23"
+    },
+    {
+      "id": "cffex_params_20201127",
+      "url": "http://www.cffex.com.cn/sj/jscs/202011/27/20201127_1.csv",
+      "title": "结算业务参数表（20201127）",
+      "publish": null,
+      "effective": "2020-11-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201127.csv",
+      "snapshot_label_date": "2020-11-27"
+    },
+    {
+      "id": "cffex_params_20201214",
+      "url": "http://www.cffex.com.cn/sj/jscs/202012/14/20201214_1.csv",
+      "title": "结算业务参数表（20201214）",
+      "publish": null,
+      "effective": "2020-12-14",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201214.csv",
+      "snapshot_label_date": "2020-12-14"
+    },
+    {
+      "id": "cffex_params_20201221",
+      "url": "http://www.cffex.com.cn/sj/jscs/202012/21/20201221_1.csv",
+      "title": "结算业务参数表（20201221）",
+      "publish": null,
+      "effective": "2020-12-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201221.csv",
+      "snapshot_label_date": "2020-12-21"
+    },
+    {
+      "id": "cffex_params_20201230",
+      "url": "http://www.cffex.com.cn/sj/jscs/202012/30/20201230_1.csv",
+      "title": "结算业务参数表（20201230）",
+      "publish": null,
+      "effective": "2020-12-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20201230.csv",
+      "snapshot_label_date": "2020-12-30"
+    },
+    {
+      "id": "cffex_params_20210118",
+      "url": "http://www.cffex.com.cn/sj/jscs/202101/18/20210118_1.csv",
+      "title": "结算业务参数表（20210118）",
+      "publish": null,
+      "effective": "2021-01-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210118.csv",
+      "snapshot_label_date": "2021-01-18"
+    },
+    {
+      "id": "cffex_params_20210222",
+      "url": "http://www.cffex.com.cn/sj/jscs/202102/22/20210222_1.csv",
+      "title": "结算业务参数表（20210222）",
+      "publish": null,
+      "effective": "2021-02-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210222.csv",
+      "snapshot_label_date": "2021-02-22"
+    },
+    {
+      "id": "cffex_params_20210225",
+      "url": "http://www.cffex.com.cn/sj/jscs/202102/25/20210225_1.csv",
+      "title": "结算业务参数表（20210225）",
+      "publish": null,
+      "effective": "2021-02-25",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210225.csv",
+      "snapshot_label_date": "2021-02-25"
+    },
+    {
+      "id": "cffex_params_20210315",
+      "url": "http://www.cffex.com.cn/sj/jscs/202103/15/20210315_1.csv",
+      "title": "结算业务参数表（20210315）",
+      "publish": null,
+      "effective": "2021-03-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210315.csv",
+      "snapshot_label_date": "2021-03-15"
+    },
+    {
+      "id": "cffex_params_20210322",
+      "url": "http://www.cffex.com.cn/sj/jscs/202103/22/20210322_1.csv",
+      "title": "结算业务参数表（20210322）",
+      "publish": null,
+      "effective": "2021-03-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210322.csv",
+      "snapshot_label_date": "2021-03-22"
+    },
+    {
+      "id": "cffex_params_20210419",
+      "url": "http://www.cffex.com.cn/sj/jscs/202104/19/20210419_1.csv",
+      "title": "结算业务参数表（20210419）",
+      "publish": null,
+      "effective": "2021-04-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210419.csv",
+      "snapshot_label_date": "2021-04-19"
+    },
+    {
+      "id": "cffex_params_20210524",
+      "url": "http://www.cffex.com.cn/sj/jscs/202105/24/20210524_1.csv",
+      "title": "结算业务参数表（20210524）",
+      "publish": null,
+      "effective": "2021-05-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210524.csv",
+      "snapshot_label_date": "2021-05-24"
+    },
+    {
+      "id": "cffex_params_20210528",
+      "url": "http://www.cffex.com.cn/sj/jscs/202105/28/20210528_1.csv",
+      "title": "结算业务参数表（20210528）",
+      "publish": null,
+      "effective": "2021-05-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210528.csv",
+      "snapshot_label_date": "2021-05-28"
+    },
+    {
+      "id": "cffex_params_20210615",
+      "url": "http://www.cffex.com.cn/sj/jscs/202106/15/20210615_1.csv",
+      "title": "结算业务参数表（20210615）",
+      "publish": null,
+      "effective": "2021-06-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210615.csv",
+      "snapshot_label_date": "2021-06-15"
+    },
+    {
+      "id": "cffex_params_20210621",
+      "url": "http://www.cffex.com.cn/sj/jscs/202106/21/20210621_1.csv",
+      "title": "结算业务参数表（20210621）",
+      "publish": null,
+      "effective": "2021-06-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210621.csv",
+      "snapshot_label_date": "2021-06-21"
+    },
+    {
+      "id": "cffex_params_20210719",
+      "url": "http://www.cffex.com.cn/sj/jscs/202107/19/20210719_1.csv",
+      "title": "结算业务参数表（20210719）",
+      "publish": null,
+      "effective": "2021-07-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210719.csv",
+      "snapshot_label_date": "2021-07-19"
+    },
+    {
+      "id": "cffex_params_20210816",
+      "url": "http://www.cffex.com.cn/sj/jscs/202108/16/20210816_1.csv",
+      "title": "结算业务参数表（20210816）",
+      "publish": null,
+      "effective": "2021-08-16",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210816.csv",
+      "snapshot_label_date": "2021-08-16"
+    },
+    {
+      "id": "cffex_params_20210823",
+      "url": "http://www.cffex.com.cn/sj/jscs/202108/23/20210823_1.csv",
+      "title": "结算业务参数表（20210823）",
+      "publish": null,
+      "effective": "2021-08-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210823.csv",
+      "snapshot_label_date": "2021-08-23"
+    },
+    {
+      "id": "cffex_params_20210830",
+      "url": "http://www.cffex.com.cn/sj/jscs/202108/30/20210830_1.csv",
+      "title": "结算业务参数表（20210830）",
+      "publish": null,
+      "effective": "2021-08-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210830.csv",
+      "snapshot_label_date": "2021-08-30"
+    },
+    {
+      "id": "cffex_params_20210913",
+      "url": "http://www.cffex.com.cn/sj/jscs/202109/13/20210913_1.csv",
+      "title": "结算业务参数表（20210913）",
+      "publish": null,
+      "effective": "2021-09-13",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210913.csv",
+      "snapshot_label_date": "2021-09-13"
+    },
+    {
+      "id": "cffex_params_20210922",
+      "url": "http://www.cffex.com.cn/sj/jscs/202109/22/20210922_1.csv",
+      "title": "结算业务参数表（20210922）",
+      "publish": null,
+      "effective": "2021-09-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20210922.csv",
+      "snapshot_label_date": "2021-09-22"
+    },
+    {
+      "id": "cffex_params_20211018",
+      "url": "http://www.cffex.com.cn/sj/jscs/202110/18/20211018_1.csv",
+      "title": "结算业务参数表（20211018）",
+      "publish": null,
+      "effective": "2021-10-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211018.csv",
+      "snapshot_label_date": "2021-10-18"
+    },
+    {
+      "id": "cffex_params_20211122",
+      "url": "http://www.cffex.com.cn/sj/jscs/202111/22/20211122_1.csv",
+      "title": "结算业务参数表（20211122）",
+      "publish": null,
+      "effective": "2021-11-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211122.csv",
+      "snapshot_label_date": "2021-11-22"
+    },
+    {
+      "id": "cffex_params_20211129",
+      "url": "http://www.cffex.com.cn/sj/jscs/202111/29/20211129_1.csv",
+      "title": "结算业务参数表（20211129）",
+      "publish": null,
+      "effective": "2021-11-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211129.csv",
+      "snapshot_label_date": "2021-11-29"
+    },
+    {
+      "id": "cffex_params_20211213",
+      "url": "http://www.cffex.com.cn/sj/jscs/202112/13/20211213_1.csv",
+      "title": "结算业务参数表（20211213）",
+      "publish": null,
+      "effective": "2021-12-13",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211213.csv",
+      "snapshot_label_date": "2021-12-13"
+    },
+    {
+      "id": "cffex_params_20211220",
+      "url": "http://www.cffex.com.cn/sj/jscs/202112/20/20211220_1.csv",
+      "title": "结算业务参数表（20211220）",
+      "publish": null,
+      "effective": "2021-12-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211220.csv",
+      "snapshot_label_date": "2021-12-20"
+    },
+    {
+      "id": "cffex_params_20211227",
+      "url": "http://www.cffex.com.cn/sj/jscs/202112/27/20211227_1.csv",
+      "title": "结算业务参数表（20211227）",
+      "publish": null,
+      "effective": "2021-12-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20211227.csv",
+      "snapshot_label_date": "2021-12-27"
+    },
+    {
+      "id": "cffex_params_20220124",
+      "url": "http://www.cffex.com.cn/sj/jscs/202201/24/20220124_1.csv",
+      "title": "结算业务参数表（20220124）",
+      "publish": null,
+      "effective": "2022-01-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220124.csv",
+      "snapshot_label_date": "2022-01-24"
+    },
+    {
+      "id": "cffex_params_20220221",
+      "url": "http://www.cffex.com.cn/sj/jscs/202202/21/20220221_1.csv",
+      "title": "结算业务参数表（20220221）",
+      "publish": null,
+      "effective": "2022-02-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220221.csv",
+      "snapshot_label_date": "2022-02-21"
+    },
+    {
+      "id": "cffex_params_20220225",
+      "url": "http://www.cffex.com.cn/sj/jscs/202202/25/20220225_1.csv",
+      "title": "结算业务参数表（20220225）",
+      "publish": null,
+      "effective": "2022-02-25",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220225.csv",
+      "snapshot_label_date": "2022-02-25"
+    },
+    {
+      "id": "cffex_params_20220314",
+      "url": "http://www.cffex.com.cn/sj/jscs/202203/14/20220314_1.csv",
+      "title": "结算业务参数表（20220314）",
+      "publish": null,
+      "effective": "2022-03-14",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220314.csv",
+      "snapshot_label_date": "2022-03-14"
+    },
+    {
+      "id": "cffex_params_20220321",
+      "url": "http://www.cffex.com.cn/sj/jscs/202203/21/20220321_1.csv",
+      "title": "结算业务参数表（20220321）",
+      "publish": null,
+      "effective": "2022-03-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220321.csv",
+      "snapshot_label_date": "2022-03-21"
+    },
+    {
+      "id": "cffex_params_20220418",
+      "url": "http://www.cffex.com.cn/sj/jscs/202204/18/20220418_1.csv",
+      "title": "结算业务参数表（20220418）",
+      "publish": null,
+      "effective": "2022-04-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220418.csv",
+      "snapshot_label_date": "2022-04-18"
+    },
+    {
+      "id": "cffex_params_20220428",
+      "url": "http://www.cffex.com.cn/sj/jscs/202204/28/20220428_1.csv",
+      "title": "结算业务参数表（20220428）",
+      "publish": null,
+      "effective": "2022-04-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220428.csv",
+      "snapshot_label_date": "2022-04-28"
+    },
+    {
+      "id": "cffex_params_20220505",
+      "url": "http://www.cffex.com.cn/sj/jscs/202205/05/20220505_1.csv",
+      "title": "结算业务参数表（20220505）",
+      "publish": null,
+      "effective": "2022-05-05",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220505.csv",
+      "snapshot_label_date": "2022-05-05"
+    },
+    {
+      "id": "cffex_params_20220523",
+      "url": "http://www.cffex.com.cn/sj/jscs/202205/23/20220523_1.csv",
+      "title": "结算业务参数表（20220523）",
+      "publish": null,
+      "effective": "2022-05-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220523.csv",
+      "snapshot_label_date": "2022-05-23"
+    },
+    {
+      "id": "cffex_params_20220530",
+      "url": "http://www.cffex.com.cn/sj/jscs/202205/30/20220530_1.csv",
+      "title": "结算业务参数表（20220530）",
+      "publish": null,
+      "effective": "2022-05-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220530.csv",
+      "snapshot_label_date": "2022-05-30"
+    },
+    {
+      "id": "cffex_params_20220613",
+      "url": "http://www.cffex.com.cn/sj/jscs/202206/13/20220613_1.csv",
+      "title": "结算业务参数表（20220613）",
+      "publish": null,
+      "effective": "2022-06-13",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220613.csv",
+      "snapshot_label_date": "2022-06-13"
+    },
+    {
+      "id": "cffex_params_20220620",
+      "url": "http://www.cffex.com.cn/sj/jscs/202206/20/20220620_1.csv",
+      "title": "结算业务参数表（20220620）",
+      "publish": null,
+      "effective": "2022-06-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220620.csv",
+      "snapshot_label_date": "2022-06-20"
+    },
+    {
+      "id": "cffex_params_20220718",
+      "url": "http://www.cffex.com.cn/sj/jscs/202207/18/20220718_1.csv",
+      "title": "结算业务参数表（20220718）",
+      "publish": null,
+      "effective": "2022-07-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220718.csv",
+      "snapshot_label_date": "2022-07-18"
+    },
+    {
+      "id": "cffex_params_20220722",
+      "url": "http://www.cffex.com.cn/sj/jscs/202207/22/20220722_1.csv",
+      "title": "结算业务参数表（20220722）",
+      "publish": null,
+      "effective": "2022-07-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220722.csv",
+      "snapshot_label_date": "2022-07-22"
+    },
+    {
+      "id": "cffex_params_20220822",
+      "url": "http://www.cffex.com.cn/sj/jscs/202208/22/20220822_1.csv",
+      "title": "结算业务参数表（20220822）",
+      "publish": null,
+      "effective": "2022-08-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220822.csv",
+      "snapshot_label_date": "2022-08-22"
+    },
+    {
+      "id": "cffex_params_20220830",
+      "url": "http://www.cffex.com.cn/sj/jscs/202208/30/20220830_1.csv",
+      "title": "结算业务参数表（20220830）",
+      "publish": null,
+      "effective": "2022-08-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220830.csv",
+      "snapshot_label_date": "2022-08-30"
+    },
+    {
+      "id": "cffex_params_20220913",
+      "url": "http://www.cffex.com.cn/sj/jscs/202209/13/20220913_1.csv",
+      "title": "结算业务参数表（20220913）",
+      "publish": null,
+      "effective": "2022-09-13",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220913.csv",
+      "snapshot_label_date": "2022-09-13"
+    },
+    {
+      "id": "cffex_params_20220919",
+      "url": "http://www.cffex.com.cn/sj/jscs/202209/19/20220919_1.csv",
+      "title": "结算业务参数表（20220919）",
+      "publish": null,
+      "effective": "2022-09-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20220919.csv",
+      "snapshot_label_date": "2022-09-19"
+    },
+    {
+      "id": "cffex_params_20221024",
+      "url": "http://www.cffex.com.cn/sj/jscs/202210/24/20221024_1.csv",
+      "title": "结算业务参数表（20221024）",
+      "publish": null,
+      "effective": "2022-10-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221024.csv",
+      "snapshot_label_date": "2022-10-24"
+    },
+    {
+      "id": "cffex_params_20221121",
+      "url": "http://www.cffex.com.cn/sj/jscs/202211/21/20221121_1.csv",
+      "title": "结算业务参数表（20221121）",
+      "publish": null,
+      "effective": "2022-11-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221121.csv",
+      "snapshot_label_date": "2022-11-21"
+    },
+    {
+      "id": "cffex_params_20221129",
+      "url": "http://www.cffex.com.cn/sj/jscs/202211/29/20221129_1.csv",
+      "title": "结算业务参数表（20221129）",
+      "publish": null,
+      "effective": "2022-11-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221129.csv",
+      "snapshot_label_date": "2022-11-29"
+    },
+    {
+      "id": "cffex_params_20221212",
+      "url": "http://www.cffex.com.cn/sj/jscs/202212/12/20221212_1.csv",
+      "title": "结算业务参数表（20221212）",
+      "publish": null,
+      "effective": "2022-12-12",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221212.csv",
+      "snapshot_label_date": "2022-12-12"
+    },
+    {
+      "id": "cffex_params_20221219",
+      "url": "http://www.cffex.com.cn/sj/jscs/202212/19/20221219_1.csv",
+      "title": "结算业务参数表（20221219）",
+      "publish": null,
+      "effective": "2022-12-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221219.csv",
+      "snapshot_label_date": "2022-12-19"
+    },
+    {
+      "id": "cffex_params_20221226",
+      "url": "http://www.cffex.com.cn/sj/jscs/202212/26/20221226_1.csv",
+      "title": "结算业务参数表（20221226）",
+      "publish": null,
+      "effective": "2022-12-26",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20221226.csv",
+      "snapshot_label_date": "2022-12-26"
+    },
+    {
+      "id": "cffex_params_20230130",
+      "url": "http://www.cffex.com.cn/sj/jscs/202301/30/20230130_1.csv",
+      "title": "结算业务参数表（20230130）",
+      "publish": null,
+      "effective": "2023-01-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230130.csv",
+      "snapshot_label_date": "2023-01-30"
+    },
+    {
+      "id": "cffex_params_20230220",
+      "url": "http://www.cffex.com.cn/sj/jscs/202302/20/20230220_1.csv",
+      "title": "结算业务参数表（20230220）",
+      "publish": null,
+      "effective": "2023-02-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230220.csv",
+      "snapshot_label_date": "2023-02-20"
+    },
+    {
+      "id": "cffex_params_20230227",
+      "url": "http://www.cffex.com.cn/sj/jscs/202302/27/20230227_1.csv",
+      "title": "结算业务参数表（20230227）",
+      "publish": null,
+      "effective": "2023-02-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230227.csv",
+      "snapshot_label_date": "2023-02-27"
+    },
+    {
+      "id": "cffex_params_20230313",
+      "url": "http://www.cffex.com.cn/sj/jscs/202303/13/20230313_1.csv",
+      "title": "结算业务参数表（20230313）",
+      "publish": null,
+      "effective": "2023-03-13",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230313.csv",
+      "snapshot_label_date": "2023-03-13"
+    },
+    {
+      "id": "cffex_params_20230320",
+      "url": "http://www.cffex.com.cn/sj/jscs/202303/20/20230320_1.csv",
+      "title": "结算业务参数表（20230320）",
+      "publish": null,
+      "effective": "2023-03-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230320.csv",
+      "snapshot_label_date": "2023-03-20"
+    },
+    {
+      "id": "cffex_params_20230421",
+      "url": "http://www.cffex.com.cn/sj/jscs/202304/21/20230421_1.csv",
+      "title": "结算业务参数表（20230421）",
+      "publish": null,
+      "effective": "2023-04-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230421.csv",
+      "snapshot_label_date": "2023-04-21"
+    },
+    {
+      "id": "cffex_params_20230424",
+      "url": "http://www.cffex.com.cn/sj/jscs/202304/24/20230424_1.csv",
+      "title": "结算业务参数表（20230424）",
+      "publish": null,
+      "effective": "2023-04-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230424.csv",
+      "snapshot_label_date": "2023-04-24"
+    },
+    {
+      "id": "cffex_params_20230427",
+      "url": "http://www.cffex.com.cn/sj/jscs/202304/27/20230427_1.csv",
+      "title": "结算业务参数表（20230427）",
+      "publish": null,
+      "effective": "2023-04-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230427.csv",
+      "snapshot_label_date": "2023-04-27"
+    },
+    {
+      "id": "cffex_params_20230504",
+      "url": "http://www.cffex.com.cn/sj/jscs/202305/04/20230504_1.csv",
+      "title": "结算业务参数表（20230504）",
+      "publish": null,
+      "effective": "2023-05-04",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230504.csv",
+      "snapshot_label_date": "2023-05-04"
+    },
+    {
+      "id": "cffex_params_20230522",
+      "url": "http://www.cffex.com.cn/sj/jscs/202305/22/20230522_1.csv",
+      "title": "结算业务参数表（20230522）",
+      "publish": null,
+      "effective": "2023-05-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230522.csv",
+      "snapshot_label_date": "2023-05-22"
+    },
+    {
+      "id": "cffex_params_20230530",
+      "url": "http://www.cffex.com.cn/sj/jscs/202305/30/20230530_1.csv",
+      "title": "结算业务参数表（20230530）",
+      "publish": null,
+      "effective": "2023-05-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230530.csv",
+      "snapshot_label_date": "2023-05-30"
+    },
+    {
+      "id": "cffex_params_20230612",
+      "url": "http://www.cffex.com.cn/sj/jscs/202306/12/20230612_1.csv",
+      "title": "结算业务参数表（20230612）",
+      "publish": null,
+      "effective": "2023-06-12",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230612.csv",
+      "snapshot_label_date": "2023-06-12"
+    },
+    {
+      "id": "cffex_params_20230619",
+      "url": "http://www.cffex.com.cn/sj/jscs/202306/19/20230619_1.csv",
+      "title": "结算业务参数表（20230619）",
+      "publish": null,
+      "effective": "2023-06-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230619.csv",
+      "snapshot_label_date": "2023-06-19"
+    },
+    {
+      "id": "cffex_params_20230724",
+      "url": "http://www.cffex.com.cn/sj/jscs/202307/24/20230724_1.csv",
+      "title": "结算业务参数表（20230724）",
+      "publish": null,
+      "effective": "2023-07-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230724.csv",
+      "snapshot_label_date": "2023-07-24"
+    },
+    {
+      "id": "cffex_params_20230821",
+      "url": "http://www.cffex.com.cn/sj/jscs/202308/21/20230821_1.csv",
+      "title": "结算业务参数表（20230821）",
+      "publish": null,
+      "effective": "2023-08-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230821.csv",
+      "snapshot_label_date": "2023-08-21"
+    },
+    {
+      "id": "cffex_params_20230830",
+      "url": "http://www.cffex.com.cn/sj/jscs/202308/30/20230830_1.csv",
+      "title": "结算业务参数表（20230830）",
+      "publish": null,
+      "effective": "2023-08-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230830.csv",
+      "snapshot_label_date": "2023-08-30"
+    },
+    {
+      "id": "cffex_params_20230911",
+      "url": "http://www.cffex.com.cn/sj/jscs/202309/11/20230911_1.csv",
+      "title": "结算业务参数表（20230911）",
+      "publish": null,
+      "effective": "2023-09-11",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230911.csv",
+      "snapshot_label_date": "2023-09-11"
+    },
+    {
+      "id": "cffex_params_20230918",
+      "url": "http://www.cffex.com.cn/sj/jscs/202309/18/20230918_1.csv",
+      "title": "结算业务参数表（20230918）",
+      "publish": null,
+      "effective": "2023-09-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20230918.csv",
+      "snapshot_label_date": "2023-09-18"
+    },
+    {
+      "id": "cffex_params_20231023",
+      "url": "http://www.cffex.com.cn/sj/jscs/202310/23/20231023_1.csv",
+      "title": "结算业务参数表（20231023）",
+      "publish": null,
+      "effective": "2023-10-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20231023.csv",
+      "snapshot_label_date": "2023-10-23"
+    },
+    {
+      "id": "cffex_params_20231120",
+      "url": "http://www.cffex.com.cn/sj/jscs/202311/20/20231120_1.csv",
+      "title": "结算业务参数表（20231120）",
+      "publish": null,
+      "effective": "2023-11-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20231120.csv",
+      "snapshot_label_date": "2023-11-20"
+    },
+    {
+      "id": "cffex_params_20231129",
+      "url": "http://www.cffex.com.cn/sj/jscs/202311/29/20231129_1.csv",
+      "title": "结算业务参数表（20231129）",
+      "publish": null,
+      "effective": "2023-11-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20231129.csv",
+      "snapshot_label_date": "2023-11-29"
+    },
+    {
+      "id": "cffex_params_20231211",
+      "url": "http://www.cffex.com.cn/sj/jscs/202312/11/20231211_1.csv",
+      "title": "结算业务参数表（20231211）",
+      "publish": null,
+      "effective": "2023-12-11",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20231211.csv",
+      "snapshot_label_date": "2023-12-11"
+    },
+    {
+      "id": "cffex_params_20231218",
+      "url": "http://www.cffex.com.cn/sj/jscs/202312/18/20231218_1.csv",
+      "title": "结算业务参数表（20231218）",
+      "publish": null,
+      "effective": "2023-12-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20231218.csv",
+      "snapshot_label_date": "2023-12-18"
+    },
+    {
+      "id": "cffex_params_20240108",
+      "url": "http://www.cffex.com.cn/sj/jscs/202401/08/20240108_1.csv",
+      "title": "结算业务参数表（20240108）",
+      "publish": null,
+      "effective": "2024-01-08",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240108.csv",
+      "snapshot_label_date": "2024-01-08"
+    },
+    {
+      "id": "cffex_params_20240122",
+      "url": "http://www.cffex.com.cn/sj/jscs/202401/22/20240122_1.csv",
+      "title": "结算业务参数表（20240122）",
+      "publish": null,
+      "effective": "2024-01-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240122.csv",
+      "snapshot_label_date": "2024-01-22"
+    },
+    {
+      "id": "cffex_params_20240220",
+      "url": "http://www.cffex.com.cn/sj/jscs/202402/20/20240220_1.csv",
+      "title": "结算业务参数表（20240220）",
+      "publish": null,
+      "effective": "2024-02-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240220.csv",
+      "snapshot_label_date": "2024-02-20"
+    },
+    {
+      "id": "cffex_params_20240228",
+      "url": "http://www.cffex.com.cn/sj/jscs/202402/28/20240228_1.csv",
+      "title": "结算业务参数表（20240228）",
+      "publish": null,
+      "effective": "2024-02-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240228.csv",
+      "snapshot_label_date": "2024-02-28"
+    },
+    {
+      "id": "cffex_params_20240311",
+      "url": "http://www.cffex.com.cn/sj/jscs/202403/11/20240311_1.csv",
+      "title": "结算业务参数表（20240311）",
+      "publish": null,
+      "effective": "2024-03-11",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240311.csv",
+      "snapshot_label_date": "2024-03-11"
+    },
+    {
+      "id": "cffex_params_20240318",
+      "url": "http://www.cffex.com.cn/sj/jscs/202403/18/20240318_1.csv",
+      "title": "结算业务参数表（20240318）",
+      "publish": null,
+      "effective": "2024-03-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240318.csv",
+      "snapshot_label_date": "2024-03-18"
+    },
+    {
+      "id": "cffex_params_20240422",
+      "url": "http://www.cffex.com.cn/sj/jscs/202404/22/20240422_1.csv",
+      "title": "结算业务参数表（20240422）",
+      "publish": null,
+      "effective": "2024-04-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240422.csv",
+      "snapshot_label_date": "2024-04-22"
+    },
+    {
+      "id": "cffex_params_20240520",
+      "url": "http://www.cffex.com.cn/sj/jscs/202405/20/20240520_1.csv",
+      "title": "结算业务参数表（20240520）",
+      "publish": null,
+      "effective": "2024-05-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240520.csv",
+      "snapshot_label_date": "2024-05-20"
+    },
+    {
+      "id": "cffex_params_20240530",
+      "url": "http://www.cffex.com.cn/sj/jscs/202405/30/20240530_1.csv",
+      "title": "结算业务参数表（20240530）",
+      "publish": null,
+      "effective": "2024-05-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240530.csv",
+      "snapshot_label_date": "2024-05-30"
+    },
+    {
+      "id": "cffex_params_20240617",
+      "url": "http://www.cffex.com.cn/sj/jscs/202406/17/20240617_1.csv",
+      "title": "结算业务参数表（20240617）",
+      "publish": null,
+      "effective": "2024-06-17",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240617.csv",
+      "snapshot_label_date": "2024-06-17"
+    },
+    {
+      "id": "cffex_params_20240624",
+      "url": "http://www.cffex.com.cn/sj/jscs/202406/24/20240624_1.csv",
+      "title": "结算业务参数表（20240624）",
+      "publish": null,
+      "effective": "2024-06-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240624.csv",
+      "snapshot_label_date": "2024-06-24"
+    },
+    {
+      "id": "cffex_params_20240722",
+      "url": "http://www.cffex.com.cn/sj/jscs/202407/22/20240722_1.csv",
+      "title": "结算业务参数表（20240722）",
+      "publish": null,
+      "effective": "2024-07-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240722.csv",
+      "snapshot_label_date": "2024-07-22"
+    },
+    {
+      "id": "cffex_params_20240819",
+      "url": "http://www.cffex.com.cn/sj/jscs/202408/19/20240819_1.csv",
+      "title": "结算业务参数表（20240819）",
+      "publish": null,
+      "effective": "2024-08-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240819.csv",
+      "snapshot_label_date": "2024-08-19"
+    },
+    {
+      "id": "cffex_params_20240829",
+      "url": "http://www.cffex.com.cn/sj/jscs/202408/29/20240829_1.csv",
+      "title": "结算业务参数表（20240829）",
+      "publish": null,
+      "effective": "2024-08-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240829.csv",
+      "snapshot_label_date": "2024-08-29"
+    },
+    {
+      "id": "cffex_params_20240918",
+      "url": "http://www.cffex.com.cn/sj/jscs/202409/18/20240918_1.csv",
+      "title": "结算业务参数表（20240918）",
+      "publish": null,
+      "effective": "2024-09-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240918.csv",
+      "snapshot_label_date": "2024-09-18"
+    },
+    {
+      "id": "cffex_params_20240923",
+      "url": "http://www.cffex.com.cn/sj/jscs/202409/23/20240923_1.csv",
+      "title": "结算业务参数表（20240923）",
+      "publish": null,
+      "effective": "2024-09-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20240923.csv",
+      "snapshot_label_date": "2024-09-23"
+    },
+    {
+      "id": "cffex_params_20241021",
+      "url": "http://www.cffex.com.cn/sj/jscs/202410/21/20241021_1.csv",
+      "title": "结算业务参数表（20241021）",
+      "publish": null,
+      "effective": "2024-10-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241021.csv",
+      "snapshot_label_date": "2024-10-21"
+    },
+    {
+      "id": "cffex_params_20241118",
+      "url": "http://www.cffex.com.cn/sj/jscs/202411/18/20241118_1.csv",
+      "title": "结算业务参数表（20241118）",
+      "publish": null,
+      "effective": "2024-11-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241118.csv",
+      "snapshot_label_date": "2024-11-18"
+    },
+    {
+      "id": "cffex_params_20241128",
+      "url": "http://www.cffex.com.cn/sj/jscs/202411/28/20241128_1.csv",
+      "title": "结算业务参数表（20241128）",
+      "publish": null,
+      "effective": "2024-11-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241128.csv",
+      "snapshot_label_date": "2024-11-28"
+    },
+    {
+      "id": "cffex_params_20241216",
+      "url": "http://www.cffex.com.cn/sj/jscs/202412/16/20241216_1.csv",
+      "title": "结算业务参数表（20241216）",
+      "publish": null,
+      "effective": "2024-12-16",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241216.csv",
+      "snapshot_label_date": "2024-12-16"
+    },
+    {
+      "id": "cffex_params_20241223",
+      "url": "http://www.cffex.com.cn/sj/jscs/202412/23/20241223_1.csv",
+      "title": "结算业务参数表（20241223）",
+      "publish": null,
+      "effective": "2024-12-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241223.csv",
+      "snapshot_label_date": "2024-12-23"
+    },
+    {
+      "id": "cffex_params_20241230",
+      "url": "http://www.cffex.com.cn/sj/jscs/202412/30/20241230_1.csv",
+      "title": "结算业务参数表（20241230）",
+      "publish": null,
+      "effective": "2024-12-30",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20241230.csv",
+      "snapshot_label_date": "2024-12-30"
+    },
+    {
+      "id": "cffex_params_20250120",
+      "url": "http://www.cffex.com.cn/sj/jscs/202501/20/20250120_1.csv",
+      "title": "结算业务参数表（20250120）",
+      "publish": null,
+      "effective": "2025-01-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250120.csv",
+      "snapshot_label_date": "2025-01-20"
+    },
+    {
+      "id": "cffex_params_20250224",
+      "url": "http://www.cffex.com.cn/sj/jscs/202502/24/20250224_1.csv",
+      "title": "结算业务参数表（20250224）",
+      "publish": null,
+      "effective": "2025-02-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250224.csv",
+      "snapshot_label_date": "2025-02-24"
+    },
+    {
+      "id": "cffex_params_20250227",
+      "url": "http://www.cffex.com.cn/sj/jscs/202502/27/20250227_1.csv",
+      "title": "结算业务参数表（20250227）",
+      "publish": null,
+      "effective": "2025-02-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250227.csv",
+      "snapshot_label_date": "2025-02-27"
+    },
+    {
+      "id": "cffex_params_20250317",
+      "url": "http://www.cffex.com.cn/sj/jscs/202503/17/20250317_1.csv",
+      "title": "结算业务参数表（20250317）",
+      "publish": null,
+      "effective": "2025-03-17",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250317.csv",
+      "snapshot_label_date": "2025-03-17"
+    },
+    {
+      "id": "cffex_params_20250324",
+      "url": "http://www.cffex.com.cn/sj/jscs/202503/24/20250324_1.csv",
+      "title": "结算业务参数表（20250324）",
+      "publish": null,
+      "effective": "2025-03-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250324.csv",
+      "snapshot_label_date": "2025-03-24"
+    },
+    {
+      "id": "cffex_params_20250421",
+      "url": "http://www.cffex.com.cn/sj/jscs/202504/21/20250421_1.csv",
+      "title": "结算业务参数表（20250421）",
+      "publish": null,
+      "effective": "2025-04-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250421.csv",
+      "snapshot_label_date": "2025-04-21"
+    },
+    {
+      "id": "cffex_params_20250519",
+      "url": "http://www.cffex.com.cn/sj/jscs/202505/19/20250519_1.csv",
+      "title": "结算业务参数表（20250519）",
+      "publish": null,
+      "effective": "2025-05-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250519.csv",
+      "snapshot_label_date": "2025-05-19"
+    },
+    {
+      "id": "cffex_params_20250529",
+      "url": "http://www.cffex.com.cn/sj/jscs/202505/29/20250529_1.csv",
+      "title": "结算业务参数表（20250529）",
+      "publish": null,
+      "effective": "2025-05-29",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250529.csv",
+      "snapshot_label_date": "2025-05-29"
+    },
+    {
+      "id": "cffex_params_20250616",
+      "url": "http://www.cffex.com.cn/sj/jscs/202506/16/20250616_1.csv",
+      "title": "结算业务参数表（20250616）",
+      "publish": null,
+      "effective": "2025-06-16",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250616.csv",
+      "snapshot_label_date": "2025-06-16"
+    },
+    {
+      "id": "cffex_params_20250623",
+      "url": "http://www.cffex.com.cn/sj/jscs/202506/23/20250623_1.csv",
+      "title": "结算业务参数表（20250623）",
+      "publish": null,
+      "effective": "2025-06-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250623.csv",
+      "snapshot_label_date": "2025-06-23"
+    },
+    {
+      "id": "cffex_params_20250721",
+      "url": "http://www.cffex.com.cn/sj/jscs/202507/21/20250721_1.csv",
+      "title": "结算业务参数表（20250721）",
+      "publish": null,
+      "effective": "2025-07-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250721.csv",
+      "snapshot_label_date": "2025-07-21"
+    },
+    {
+      "id": "cffex_params_20250818",
+      "url": "http://www.cffex.com.cn/sj/jscs/202508/18/20250818_1.csv",
+      "title": "结算业务参数表（20250818）",
+      "publish": null,
+      "effective": "2025-08-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250818.csv",
+      "snapshot_label_date": "2025-08-18"
+    },
+    {
+      "id": "cffex_params_20250828",
+      "url": "http://www.cffex.com.cn/sj/jscs/202508/28/20250828_1.csv",
+      "title": "结算业务参数表（20250828）",
+      "publish": null,
+      "effective": "2025-08-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250828.csv",
+      "snapshot_label_date": "2025-08-28"
+    },
+    {
+      "id": "cffex_params_20250915",
+      "url": "http://www.cffex.com.cn/sj/jscs/202509/15/20250915_1.csv",
+      "title": "结算业务参数表（20250915）",
+      "publish": null,
+      "effective": "2025-09-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250915.csv",
+      "snapshot_label_date": "2025-09-15"
+    },
+    {
+      "id": "cffex_params_20250922",
+      "url": "http://www.cffex.com.cn/sj/jscs/202509/22/20250922_1.csv",
+      "title": "结算业务参数表（20250922）",
+      "publish": null,
+      "effective": "2025-09-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20250922.csv",
+      "snapshot_label_date": "2025-09-22"
+    },
+    {
+      "id": "cffex_params_20251020",
+      "url": "http://www.cffex.com.cn/sj/jscs/202510/20/20251020_1.csv",
+      "title": "结算业务参数表（20251020）",
+      "publish": null,
+      "effective": "2025-10-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251020.csv",
+      "snapshot_label_date": "2025-10-20"
+    },
+    {
+      "id": "cffex_params_20251124",
+      "url": "http://www.cffex.com.cn/sj/jscs/202511/24/20251124_1.csv",
+      "title": "结算业务参数表（20251124）",
+      "publish": null,
+      "effective": "2025-11-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251124.csv",
+      "snapshot_label_date": "2025-11-24"
+    },
+    {
+      "id": "cffex_params_20251127",
+      "url": "http://www.cffex.com.cn/sj/jscs/202511/27/20251127_1.csv",
+      "title": "结算业务参数表（20251127）",
+      "publish": null,
+      "effective": "2025-11-27",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251127.csv",
+      "snapshot_label_date": "2025-11-27"
+    },
+    {
+      "id": "cffex_params_20251215",
+      "url": "http://www.cffex.com.cn/sj/jscs/202512/15/20251215_1.csv",
+      "title": "结算业务参数表（20251215）",
+      "publish": null,
+      "effective": "2025-12-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251215.csv",
+      "snapshot_label_date": "2025-12-15"
+    },
+    {
+      "id": "cffex_params_20251222",
+      "url": "http://www.cffex.com.cn/sj/jscs/202512/22/20251222_1.csv",
+      "title": "结算业务参数表（20251222）",
+      "publish": null,
+      "effective": "2025-12-22",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251222.csv",
+      "snapshot_label_date": "2025-12-22"
+    },
+    {
+      "id": "cffex_params_20251223",
+      "url": "http://www.cffex.com.cn/sj/jscs/202512/23/20251223_1.csv",
+      "title": "结算业务参数表（20251223）",
+      "publish": null,
+      "effective": "2025-12-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20251223.csv",
+      "snapshot_label_date": "2025-12-23"
+    },
+    {
+      "id": "cffex_params_20260119",
+      "url": "http://www.cffex.com.cn/sj/jscs/202601/19/20260119_1.csv",
+      "title": "结算业务参数表（20260119）",
+      "publish": null,
+      "effective": "2026-01-19",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260119.csv",
+      "snapshot_label_date": "2026-01-19"
+    },
+    {
+      "id": "cffex_params_20260225",
+      "url": "http://www.cffex.com.cn/sj/jscs/202602/25/20260225_1.csv",
+      "title": "结算业务参数表（20260225）",
+      "publish": null,
+      "effective": "2026-02-25",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260225.csv",
+      "snapshot_label_date": "2026-02-25"
+    },
+    {
+      "id": "cffex_params_20260226",
+      "url": "http://www.cffex.com.cn/sj/jscs/202602/26/20260226_1.csv",
+      "title": "结算业务参数表（20260226）",
+      "publish": null,
+      "effective": "2026-02-26",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260226.csv",
+      "snapshot_label_date": "2026-02-26"
+    },
+    {
+      "id": "cffex_params_20260316",
+      "url": "http://www.cffex.com.cn/sj/jscs/202603/16/20260316_1.csv",
+      "title": "结算业务参数表（20260316）",
+      "publish": null,
+      "effective": "2026-03-16",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260316.csv",
+      "snapshot_label_date": "2026-03-16"
+    },
+    {
+      "id": "cffex_params_20260323",
+      "url": "http://www.cffex.com.cn/sj/jscs/202603/23/20260323_1.csv",
+      "title": "结算业务参数表（20260323）",
+      "publish": null,
+      "effective": "2026-03-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260323.csv",
+      "snapshot_label_date": "2026-03-23"
+    },
+    {
+      "id": "cffex_params_20260420",
+      "url": "http://www.cffex.com.cn/sj/jscs/202604/20/20260420_1.csv",
+      "title": "结算业务参数表（20260420）",
+      "publish": null,
+      "effective": "2026-04-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260420.csv",
+      "snapshot_label_date": "2026-04-20"
+    },
+    {
+      "id": "cffex_params_20260518",
+      "url": "http://www.cffex.com.cn/sj/jscs/202605/18/20260518_1.csv",
+      "title": "结算业务参数表（20260518）",
+      "publish": null,
+      "effective": "2026-05-18",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260518.csv",
+      "snapshot_label_date": "2026-05-18"
+    },
+    {
+      "id": "cffex_params_20260528",
+      "url": "http://www.cffex.com.cn/sj/jscs/202605/28/20260528_1.csv",
+      "title": "结算业务参数表（20260528）",
+      "publish": null,
+      "effective": "2026-05-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260528.csv",
+      "snapshot_label_date": "2026-05-28"
+    },
+    {
+      "id": "cffex_params_20260615",
+      "url": "http://www.cffex.com.cn/sj/jscs/202606/15/20260615_1.csv",
+      "title": "结算业务参数表（20260615）",
+      "publish": null,
+      "effective": "2026-06-15",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260615.csv",
+      "snapshot_label_date": "2026-06-15"
+    },
+    {
+      "id": "cffex_params_20260623",
+      "url": "http://www.cffex.com.cn/sj/jscs/202606/23/20260623_1.csv",
+      "title": "结算业务参数表（20260623）",
+      "publish": null,
+      "effective": "2026-06-23",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260623.csv",
+      "snapshot_label_date": "2026-06-23"
+    },
+    {
+      "id": "cffex_params_20260720",
+      "url": "http://www.cffex.com.cn/sj/jscs/202607/20/20260720_1.csv",
+      "title": "结算业务参数表（20260720）",
+      "publish": null,
+      "effective": "2026-07-20",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260720.csv",
+      "snapshot_label_date": "2026-07-20"
+    },
+    {
+      "id": "cffex_params_20260824",
+      "url": "http://www.cffex.com.cn/sj/jscs/202608/24/20260824_1.csv",
+      "title": "结算业务参数表（20260824）",
+      "publish": null,
+      "effective": "2026-08-24",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260824.csv",
+      "snapshot_label_date": "2026-08-24"
+    },
+    {
+      "id": "cffex_params_20260828",
+      "url": "http://www.cffex.com.cn/sj/jscs/202608/28/20260828_1.csv",
+      "title": "结算业务参数表（20260828）",
+      "publish": null,
+      "effective": "2026-08-28",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260828.csv",
+      "snapshot_label_date": "2026-08-28"
+    },
+    {
+      "id": "cffex_params_20260914",
+      "url": "http://www.cffex.com.cn/sj/jscs/202609/14/20260914_1.csv",
+      "title": "结算业务参数表（20260914）",
+      "publish": null,
+      "effective": "2026-09-14",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260914.csv",
+      "snapshot_label_date": "2026-09-14"
+    },
+    {
+      "id": "cffex_params_20260921",
+      "url": "http://www.cffex.com.cn/sj/jscs/202609/21/20260921_1.csv",
+      "title": "结算业务参数表（20260921）",
+      "publish": null,
+      "effective": "2026-09-21",
+      "evidence": "官方日期标记参数快照。金额/系数为合约系列级；精确网页发布时刻未取得。",
+      "status": "official_csv_parsed",
+      "local_file": "sources/cffex_settlement_20260921.csv",
+      "snapshot_label_date": "2026-09-21"
+    }
+  ],
+  "fees": [
+    {
+      "id": "IO_trade",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2019-12-23",
+      "effective_to": "2026-09-22",
+      "event": "actual_fill",
+      "official_cny_per_contract": "15",
+      "research_net_commission_cny_per_contract": "5",
+      "total_cny_per_contract": "20",
+      "close_today_multiplier": "1",
+      "conditions": [
+        "ordinary_account",
+        "all_buy_sell_open_close",
+        "charge_actual_filled_quantity_once",
+        "not_market_maker_offset_waiver"
+      ],
+      "source_ids": [
+        "cffex_io_launch",
+        "cffex_fees_2024"
+      ],
+      "evidence_detail": "All 151 official snapshots indexed since launch were parsed; product rows consistently 15 and close-today 100%.",
+      "status": "verified_official_notice_and_all_indexed_parameter_snapshots_within_horizon"
+    },
+    {
+      "id": "IO_report_before_20260601",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2019-12-23",
+      "effective_to": "2026-06-01",
+      "event": "order_report_or_cancel",
+      "rate": "0",
+      "conditions": [
+        "ordinary_account",
+        "temporary_no_charge_until_2026_new_notice"
+      ],
+      "source_ids": [
+        "cffex_io_launch",
+        "cffex_order_fee_2026"
+      ],
+      "status": "verified_official_transition"
+    },
+    {
+      "id": "MO_trade",
+      "product_ids": [
+        "MO"
+      ],
+      "effective_from": "2022-07-22",
+      "effective_to": "2026-09-22",
+      "event": "actual_fill",
+      "official_cny_per_contract": "15",
+      "research_net_commission_cny_per_contract": "5",
+      "total_cny_per_contract": "20",
+      "close_today_multiplier": "1",
+      "conditions": [
+        "ordinary_account",
+        "all_buy_sell_open_close",
+        "charge_actual_filled_quantity_once",
+        "not_market_maker_offset_waiver"
+      ],
+      "source_ids": [
+        "cffex_mo_launch",
+        "cffex_fees_2024"
+      ],
+      "evidence_detail": "All 151 official snapshots indexed since launch were parsed; product rows consistently 15 and close-today 100%.",
+      "status": "verified_official_notice_and_all_indexed_parameter_snapshots_within_horizon"
+    },
+    {
+      "id": "MO_report_before_20260601",
+      "product_ids": [
+        "MO"
+      ],
+      "effective_from": "2022-07-22",
+      "effective_to": "2026-06-01",
+      "event": "order_report_or_cancel",
+      "rate": "0",
+      "conditions": [
+        "ordinary_account",
+        "temporary_no_charge_until_2026_new_notice"
+      ],
+      "source_ids": [
+        "cffex_mo_launch",
+        "cffex_order_fee_2026"
+      ],
+      "status": "verified_official_transition"
+    },
+    {
+      "id": "HO_trade",
+      "product_ids": [
+        "HO"
+      ],
+      "effective_from": "2022-12-19",
+      "effective_to": "2026-09-22",
+      "event": "actual_fill",
+      "official_cny_per_contract": "15",
+      "research_net_commission_cny_per_contract": "5",
+      "total_cny_per_contract": "20",
+      "close_today_multiplier": "1",
+      "conditions": [
+        "ordinary_account",
+        "all_buy_sell_open_close",
+        "charge_actual_filled_quantity_once",
+        "not_market_maker_offset_waiver"
+      ],
+      "source_ids": [
+        "cffex_ho_launch",
+        "cffex_fees_2024"
+      ],
+      "evidence_detail": "All 151 official snapshots indexed since launch were parsed; product rows consistently 15 and close-today 100%.",
+      "status": "verified_official_notice_and_all_indexed_parameter_snapshots_within_horizon"
+    },
+    {
+      "id": "HO_report_before_20260601",
+      "product_ids": [
+        "HO"
+      ],
+      "effective_from": "2022-12-19",
+      "effective_to": "2026-06-01",
+      "event": "order_report_or_cancel",
+      "rate": "0",
+      "conditions": [
+        "ordinary_account",
+        "temporary_no_charge_until_2026_new_notice"
+      ],
+      "source_ids": [
+        "cffex_ho_launch",
+        "cffex_order_fee_2026"
+      ],
+      "status": "verified_official_transition"
+    },
+    {
+      "id": "index_exercise_base",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from_by_product": {
+        "IO": "2019-12-23",
+        "MO": "2022-07-22",
+        "HO": "2022-12-19"
+      },
+      "effective_to": "2026-09-22",
+      "event": "exercise_or_assignment",
+      "official_cny_per_contract": "2",
+      "research_net_commission_cny_per_contract": null,
+      "conditions": [
+        "base_only_apply_dated_discount_first",
+        "research_5_yuan_is_for_fills_not_implicitly_for_exercise"
+      ],
+      "source_ids": [
+        "cffex_io_launch",
+        "cffex_mo_launch",
+        "cffex_ho_launch",
+        "cffex_fees_2024"
+      ],
+      "status": "base_verified_exercise_outside_current_two_day_buffer_core"
+    },
+    {
+      "id": "index_exercise_discount_2023",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from": null,
+      "effective_to": null,
+      "event": "exercise_or_assignment",
+      "official_cny_per_contract": "1",
+      "conditions": [
+        "2023_contract_series_observed_in_official_parameter_rows",
+        "annual_notice_effective_boundaries_not_primary_source_verified_in_this_stage"
+      ],
+      "source_ids": [
+        "cffex_params_20221226",
+        "cffex_params_20230130",
+        "cffex_params_20231120"
+      ],
+      "status": "official_series_rates_verified_annual_generalization_not_enabled"
+    },
+    {
+      "id": "index_exercise_discount_2024",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from": "2024-01-08",
+      "effective_to": "2025-01-01",
+      "event": "exercise_or_assignment",
+      "official_cny_per_contract": "1",
+      "conditions": [
+        "actual_exercise_date_in_interval"
+      ],
+      "source_ids": [
+        "cffex_exercise_discount_2024"
+      ],
+      "status": "verified_official"
+    },
+    {
+      "id": "index_exercise_discount_2025",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from": "2025-01-01",
+      "effective_to": "2026-01-01",
+      "event": "exercise_or_assignment",
+      "official_cny_per_contract": "1",
+      "conditions": [
+        "exchange_recognized_high_frequency_trader_is_false",
+        "if_true_base_2_applies",
+        "if_unknown_do_not_silently_assume_discount"
+      ],
+      "source_ids": [
+        "cffex_exercise_discount_2025"
+      ],
+      "status": "verified_official_conditional"
+    },
+    {
+      "id": "index_exercise_discount_2026",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from": null,
+      "effective_to": null,
+      "event": "exercise_or_assignment",
+      "official_cny_per_contract": "1",
+      "conditions": [
+        "2026_expiry_series_observed_in_official_parameter_rows",
+        "2025_59_notice_direct_url_returned_error_page_so_general_rule_not_enabled",
+        "secondary_reprint_says_2026_calendar_year_excluding_recognized_HFT_but_not_primary_verified"
+      ],
+      "source_ids": [
+        "cffex_params_20251223",
+        "cffex_params_20260921"
+      ],
+      "status": "official_series_rates_verified_annual_generalization_not_enabled"
+    },
+    {
+      "id": "index_gradient_report_2026",
+      "product_ids": [
+        "IO",
+        "MO",
+        "HO"
+      ],
+      "effective_from": "2026-06-01",
+      "effective_to": "2026-09-22",
+      "event": "daily_reporting_fee",
+      "grouping": [
+        "trading_day",
+        "client_and_actual_control_group",
+        "product_id",
+        "contract_month"
+      ],
+      "information_count": "number_of_submitted_buy_sell_orders_plus_cancellations_including_FOK_IOC_generated_cancels",
+      "denominator": "distinct_orders_with_any_fill_not_fill_records_not_contract_quantity",
+      "otr": "information_count / max(orders_with_fill, 1) - 1",
+      "low_bucket": "0 <= OTR <= 2",
+      "high_bucket": "OTR > 2",
+      "aggregation": "progressive_sum_per_band",
+      "bands": [
+        {
+          "first": 1,
+          "last": 4000,
+          "low": "0",
+          "high": "0"
+        },
+        {
+          "first": 4001,
+          "last": 8000,
+          "low": "0",
+          "high": "0.1"
+        },
+        {
+          "first": 8001,
+          "last": 12000,
+          "low": "0.1",
+          "high": "0.2"
+        },
+        {
+          "first": 12001,
+          "last": null,
+          "low": "0.2",
+          "high": "0.4"
+        }
+      ],
+      "conditions": [
+        "ordinary_account",
+        "market_maker_exempt_only_for_approved_market_making_product"
+      ],
+      "source_ids": [
+        "cffex_order_fee_2026"
+      ],
+      "status": "verified_official",
+      "examples": [
+        {
+          "information_count": 6000,
+          "orders_with_fill": 2000,
+          "otr": "2",
+          "fee_cny": "0"
+        },
+        {
+          "information_count": 9000,
+          "orders_with_fill": 3000,
+          "otr": "2",
+          "fee_cny": "100"
+        },
+        {
+          "information_count": 9000,
+          "orders_with_fill": 1000,
+          "otr": "8",
+          "fee_cny": "600"
+        },
+        {
+          "information_count": 13000,
+          "orders_with_fill": 0,
+          "otr": "12999",
+          "fee_cny": "1600"
+        }
+      ]
+    }
+  ],
+  "margins": [
+    {
+      "id": "IO_2019-12-23",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2019-12-23",
+      "effective_from_phase": "open",
+      "effective_to": "2020-09-29",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.10",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_io_launch",
+        "cffex_params_20191223"
+      ],
+      "confirmation_snapshot_count": 16,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2020-09-29",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2020-09-29",
+      "effective_from_phase": "settlement",
+      "effective_to": "2020-10-09",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.13",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20200927",
+        "cffex_params_20200929"
+      ],
+      "confirmation_snapshot_count": 1,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2020-10-09",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2020-10-09",
+      "effective_from_phase": "settlement",
+      "effective_to": "2020-12-30",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.11",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20200927",
+        "cffex_params_20201009"
+      ],
+      "confirmation_snapshot_count": 6,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2020-12-30",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2020-12-30",
+      "effective_from_phase": "settlement",
+      "effective_to": "2022-04-28",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20201228",
+        "cffex_params_20201230"
+      ],
+      "confirmation_snapshot_count": 29,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2022-04-28",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2022-04-28",
+      "effective_from_phase": "settlement",
+      "effective_to": "2022-05-05",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.13",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20220426",
+        "cffex_params_20220428"
+      ],
+      "confirmation_snapshot_count": 1,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2022-05-05",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2022-05-05",
+      "effective_from_phase": "settlement",
+      "effective_to": "2023-04-27",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20220426",
+        "cffex_params_20220505"
+      ],
+      "confirmation_snapshot_count": 24,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2023-04-27",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2023-04-27",
+      "effective_from_phase": "settlement",
+      "effective_to": "2023-05-04",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.13",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20230425",
+        "cffex_params_20230427"
+      ],
+      "confirmation_snapshot_count": 1,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "IO_2023-05-04",
+      "product_ids": [
+        "IO"
+      ],
+      "effective_from": "2023-05-04",
+      "effective_from_phase": "settlement",
+      "effective_to": "2026-09-22",
+      "effective_to_phase": "open",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20230425",
+        "cffex_params_20230504"
+      ],
+      "confirmation_snapshot_count": 73,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "MO_2022-07-22",
+      "product_ids": [
+        "MO"
+      ],
+      "effective_from": "2022-07-22",
+      "effective_from_phase": "open",
+      "effective_to": "2023-05-04",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.15",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_mo_launch",
+        "cffex_params_20220722"
+      ],
+      "confirmation_snapshot_count": 19,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "MO_2023-05-04",
+      "product_ids": [
+        "MO"
+      ],
+      "effective_from": "2023-05-04",
+      "effective_from_phase": "settlement",
+      "effective_to": "2026-09-22",
+      "effective_to_phase": "open",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20230425",
+        "cffex_params_20230504"
+      ],
+      "confirmation_snapshot_count": 73,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "HO_2022-12-19",
+      "product_ids": [
+        "HO"
+      ],
+      "effective_from": "2022-12-19",
+      "effective_from_phase": "open",
+      "effective_to": "2023-04-27",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_ho_launch",
+        "cffex_params_20221219"
+      ],
+      "confirmation_snapshot_count": 9,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "HO_2023-04-27",
+      "product_ids": [
+        "HO"
+      ],
+      "effective_from": "2023-04-27",
+      "effective_from_phase": "settlement",
+      "effective_to": "2023-05-04",
+      "effective_to_phase": "settlement",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.13",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20230425",
+        "cffex_params_20230427"
+      ],
+      "confirmation_snapshot_count": 1,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    },
+    {
+      "id": "HO_2023-05-04",
+      "product_ids": [
+        "HO"
+      ],
+      "effective_from": "2023-05-04",
+      "effective_from_phase": "settlement",
+      "effective_to": "2026-09-22",
+      "effective_to_phase": "open",
+      "formula_id": "cffex_naked_option_v1",
+      "alpha": "0.12",
+      "beta": "0.5",
+      "multiplier": "100",
+      "broker_multiplier": "1.0",
+      "source_ids": [
+        "cffex_margin_20230425",
+        "cffex_params_20230504"
+      ],
+      "confirmation_snapshot_count": 73,
+      "status": "verified_notice_effective_phase_and_official_parameter_snapshots",
+      "rule_formula_version": "2019_original_then_2022_revisions_same_margin_formula"
+    }
+  ],
+  "formulae": {
+    "cffex_naked_option_v1": {
+      "units": "option and index quotes in index points; result CNY per short contract",
+      "call": "m * (P + max(alpha*S - max(K-S, 0), beta*alpha*S))",
+      "put": "m * (P + max(alpha*S - max(S-K, 0), beta*alpha*K))",
+      "long": "0 exchange seller margin; pay premium and fees",
+      "intraday_opening": "Use previous exchange trading day SETTLEMENT margin standard and currently applicable notice; do not substitute execution bid/ask or live index for P and S.",
+      "intraday_positions": "Multiply applicable per-contract margin by remaining short quantity after every actual fill; unchanged market quote alone does not replace settlement inputs.",
+      "daily_settlement": "After official values are available, P=that day official option settlement; S=that day index close; choose alpha effective at that settlement event.",
+      "closing": "Release margin of closed short quantity at the same fill that pays close-out premium/fees.",
+      "source_ids": [
+        "cffex_rules_2019",
+        "cffex_rules_20220718",
+        "cffex_rules_20221214"
+      ],
+      "inputs": [
+        "contract_id",
+        "product_id",
+        "option_type",
+        "strike",
+        "multiplier",
+        "exchange_trading_calendar",
+        "previous_official_option_settlement",
+        "previous_official_index_close",
+        "current_official_option_settlement_for_after_close_only",
+        "current_official_index_close_for_after_close_only",
+        "dated_alpha_beta_and_effective_phase"
+      ],
+      "rounding": {
+        "index_close": "round half up to 2 decimals, explicit article34",
+        "single_contract_margin_cents": "NOT established by read official documents; retain Decimal exact arithmetic. A project cent rounding rule must not be labelled verified official."
+      },
+      "first_listing_gap": "Need authoritative opening per-contract margin or authoritative settlement-reference convention; do not silently assume listing basis is previous settlement based solely on the price-limit article."
+    }
+  },
+  "combination_margin": {
+    "enabled": false,
+    "calculation": "sum verified standalone margin for actual outstanding short contracts; long protection premium remains asset but creates no automatic margin offset",
+    "reason": "No executable CFFEX ordinary-customer option-combination discount standard and historical eligibility located in the bounded review. Rule allowing exchange to prescribe combinations is not itself a discount formula.",
+    "not_equivalent_to": "futures large-side margin or market-maker same-contract offset; neither transfers to option verticals/iron condors"
+  },
+  "price_input_inventory": [
+    {
+      "field": "option bid1/ask1, quote times, depth1",
+      "frequency": "intraday",
+      "status": "existing_cleaned_option_tick_schema;this_agent_did_not_scan_tick",
+      "use": "cashflow/valuation/disposal estimates; not official settlement"
+    },
+    {
+      "field": "strike, multiplier, option type, dated contract identity",
+      "frequency": "dated_contract_reference",
+      "status": "reuse_prior_stage_historical_terms",
+      "use": "formula and premium units"
+    },
+    {
+      "field": "official option previous settlement and day settlement",
+      "frequency": "daily_per_contract",
+      "status": "separate_series_coverage_not_counted_here;do_not_assume_from_last_price",
+      "use": "intraday opening and after-close margin"
+    },
+    {
+      "field": "official index prior/current close",
+      "frequency": "daily_per_index",
+      "status": "not_delivered_as_of_prior_stage_user_confirmation",
+      "use": "required official margin input; index trades not needed"
+    },
+    {
+      "field": "live index reference",
+      "frequency": "intraday",
+      "status": "not_delivered;not_required_for_official_intraday_CFFEX_margin_formula",
+      "use": "still required by currently approved ATM/Greeks protocol, separate from margin"
+    },
+    {
+      "field": "alpha,beta,fees,close_today_ratio",
+      "frequency": "dated_rules_and_contract_series_snapshots",
+      "status": "151_official_snapshots_downloaded_and_normalized",
+      "use": "13 margin regimes; no trade-fee rate changes observed"
+    }
+  ],
+  "split_treatment": {
+    "train": "Each product launch through2024-12-19; time-specific alpha changes and 2024 exercise discount apply only once effective.",
+    "validation": "2024-12-20 through2025-06-30; alpha12%; date/qualification-sensitive exercise; ordinary trade fee20 including research.",
+    "test": "2025-07-01 through2025-12-31; same standard alpha12%; keep identical input convention; no rule fitting on test.",
+    "external_2026": "Only available historical snapshot dates are supported; fromJune1 report fee requires order/cancel counters; do not back-propagate these rules to training."
+  },
+  "coverage": {
+    "official_parameter_files": 151,
+    "failed_parameter_files": 0,
+    "normalized_product_series_rows": 1956,
+    "rows_by_product": {
+      "IO": 906,
+      "MO": 552,
+      "HO": 498
+    },
+    "margin_regimes": 13,
+    "rules_horizon_end_exclusive": "2026-09-22",
+    "not_claimed": [
+      "all market daily prices have arrived",
+      "intraday website publication timestamps",
+      "unpublished member/account ad-hoc margin calls",
+      "dates after last available official table",
+      "combination margin privileges",
+      "official per-contract cent rounding"
+    ]
+  },
+  "open_items": [
+    "Obtain/validate daily option settlement and index closes. No real short episode is funding-ready without them.",
+    "First-listed contract opening settlement/margin convention requires explicit authoritative field or rule.",
+    "2023/2026 annual exercise notice full primary text not fetched; actual series rates remain documented; no automatic exercise simulation enabled in present two-day expiry-buffer scope.",
+    "2025 exercise discount requires exchange HFT-recognition status; unknown is not false.",
+    "Potential future combination margin eligibility requires a separately evidenced dated protocol; disabled now.",
+    "Keep settlement-phase margin changes separate from morning. 2023-04-27 daytime uses earlier12% forIO/HO; that settlement uses13%; next morning opens against new standard.",
+    "Account level emergency risk actions do not create imaginary exchange variation PnL on option contracts."
+  ]
+}

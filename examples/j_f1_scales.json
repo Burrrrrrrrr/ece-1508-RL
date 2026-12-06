@@ -1,0 +1,129 @@
+{
+  "version": "HD-J194-F1-ENGINEERING-SCALES-20261120-v1",
+  "fold": "F1",
+  "F1_cutoff_exclusive": "2023-12-30 00:00:00+08:00",
+  "unit": "fraction_of_original_episode_E0",
+  "risk_order": [
+    "delta",
+    "gamma",
+    "vega"
+  ],
+  "products": {
+    "159915": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.02906241896783321,
+          0.0013732197631512418,
+          0.007165045180003024
+        ],
+        "cost_scale": 4.2712756144663376e-05,
+        "stress_scale": 0.04138858412405209,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "159919": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.021099761257615132,
+          0.0009935277847840584,
+          0.0035429204480895878
+        ],
+        "cost_scale": 6.661746623879309e-05,
+        "stress_scale": 0.03885589210991916,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "159922": {
+      "status": "scale_unresolved",
+      "runtime_config": null
+    },
+    "510050": {
+      "status": "scale_unresolved",
+      "runtime_config": null
+    },
+    "510300": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.14767592893328196,
+          0.009596358082194615,
+          0.040612534959859156
+        ],
+        "cost_scale": 3.414965398942538e-05,
+        "stress_scale": 0.2029351281814944,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "510500": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.006674614521019358,
+          0.0013129408155412975,
+          0.0016213098150168657
+        ],
+        "cost_scale": 2.2315555274298142e-05,
+        "stress_scale": 0.025376883552281484,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "588000": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.022247515590266546,
+          0.0015917759236697949,
+          0.004412137946291127
+        ],
+        "cost_scale": 4.416075970972328e-05,
+        "stress_scale": 0.044876323592596135,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "588080": {
+      "status": "ready_engineering",
+      "runtime_config": {
+        "risk_scales": [
+          0.004437574204000734,
+          0.00033528289034981363,
+          0.0008093725640465547
+        ],
+        "cost_scale": 3.300665210988676e-05,
+        "stress_scale": 0.009707168042069564,
+        "intervention_max": 10.0,
+        "stress_max": 4.0,
+        "margin_max": 4.0,
+        "epsilon": 1e-06
+      }
+    },
+    "HO": {
+      "status": "scale_unresolved",
+      "runtime_config": null
+    },
+    "IO": {
+      "status": "scale_unresolved",
+      "runtime_config": null
+    },
+    "MO": {
+      "status": "scale_unresolved",
+      "runtime_config": null
+    }
+  }
+}
