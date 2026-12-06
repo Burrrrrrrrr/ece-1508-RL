@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive guide to dynamic option hedging, with J/H trade replay, reinforcement learning, and the H team handoff.">
+<title>Dynamic Option Hedging · J/H Interactive Guide</title>
+<style>
+:root{color-scheme:light;--body:#f0f3f9;--surface:#fff;--ink:#17223a;--muted:#4b5b72;--edge:#d8e0ef;--navy:#111b31;--paper:#f5f8ff;--j:#7148dc;--jd:#4e2ab2;--jl:#eee9ff;--h:#08786b;--hl:#def6ef;--blue:#2555b0;--cyan:#7be9d9;--accent:#3837a4;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Cascadia Mono",Consolas,monospace;font-family:var(--sans);font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--body);color:var(--ink);line-height:1.5}button,select,input{font:inherit}button,select{color:inherit}button{cursor:pointer}button[disabled]{opacity:.35;cursor:default}a{color:var(--blue);text-underline-offset:.17em}h1,h2,h3,h4,p,dl,dd{margin:0}h1,h2,h3,h4{line-height:1.18}code,kbd{font: .9em var(--mono)}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #24abdd;outline-offset:3px}button,select{touch-action:manipulation}
+.skip{position:absolute;top:.3rem;left:.5rem;z-index:6;transform:translateY(-180%);padding:.5rem;background:#fff}.skip:focus{transform:none}
+.head{position:sticky;top:0;z-index:3;background:#fcfdff;border-bottom:1px solid var(--edge)}.head-inner{max-width:1400px;margin:auto;min-height:4.1rem;padding:.55rem clamp(.85rem,4vw,2.7rem);display:flex;justify-content:space-between;align-items:center;gap:.8rem}.wordmark{white-space:nowrap;display:flex;align-items:center;gap:.58rem;font-size:.95rem;font-weight:800}.wordmark .mark{display:inline-grid;place-items:center;color:#fff;background:#253b83;border-radius:.48rem;width:2rem;height:2rem;font:800 .76rem var(--mono)}.wordmark small{font-weight:600;color:var(--muted)}.nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}.nav button{padding:.48rem .7rem}.nav button[aria-current=page]{background:#e5ecff;color:#243679}.fullscreen{white-space:nowrap}
+.wrap{max-width:1400px;margin:auto;padding:0 clamp(.85rem,4vw,2.7rem) 2rem}.scene{padding-top:clamp(1rem,3vw,2.15rem);animation:reveal .38s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.intro{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}.intro h1,.intro h2{font-size:clamp(1.8rem,4.2vw,3.65rem);letter-spacing:-.05em}.intro p{color:var(--muted);font-size:1rem;margin-top:.38rem}.eyebrow{font-size:.82rem;font-weight:850;color:var(--blue);letter-spacing:.08em}.badge{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--edge);background:#f9fbff;border-radius:1rem;padding:.32rem .65rem;font-size:.85rem;font-weight:750;white-space:nowrap}.badge.dot::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#6d50cf}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:.5rem;border-radius:.53rem;border:1px solid #b9c8e2;background:#fff;padding:.47rem .75rem;font-weight:720;line-height:1.4;min-height:2.42rem;white-space:nowrap}.btn:hover{background:#eef3ff}.btn.subtle{border-color:transparent;background:transparent}.btn.subtle:hover{background:#e8eefc}.btn.main{color:#fff;background:#293d87;border-color:#293d87}.btn.main:hover{background:#202e69}.btn[aria-pressed=true]{border-color:#6751c5;background:#ebe8ff;color:#412a91}.btn.main[aria-pressed=true]{background:#293d87;color:#fff}.btn.mini{font-size:.87rem;min-height:2.2rem;padding:.33rem .54rem}.btn.icon{width:2.45rem;padding:.4rem}.btn.ghost{background:#1d2e4b;border-color:#475c7f;color:#f4f8ff}.btn.ghost:hover{background:#293e60}.btn.ghost[aria-pressed=true]{background:#33487a;color:#fff;border-color:#a2b4ff}
+.board{overflow:hidden;border-radius:1rem;border:1px solid #213554;background:#111c33;color:var(--paper);box-shadow:0 16px 36px #15264b16}.board-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1px solid #354466}.board-top h3{font-size:1rem}.board-top .legend{display:flex;gap:.75rem;flex-wrap:wrap;color:#c0cee9;font-size:.86rem}.legend i{display:inline-block;width:.53rem;height:.53rem;border-radius:50%;margin-right:.24rem;background:#b39aff}.legend .h i{background:#66e3cf}
+.map{position:relative;height:360px;background-color:#121e36;background-image:radial-gradient(#839bd342 1px,transparent 1px),radial-gradient(ellipse at 58% 40%,#24385d 0,transparent 73%);background-size:18px 18px,100% 100%;padding:0}.map canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}.node{--tone:#a8c1ff;--fill:#233753;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;gap:.19rem;align-content:center;justify-items:start;width:clamp(6.5rem,14vw,10.6rem);padding:.63rem .75rem;min-height:4.2rem;border:1px solid #637ca7;border-radius:.72rem;background:#1b2b46;color:#f3f7ff;text-align:left;text-wrap:balance;transition:background .25s,border-color .25s,box-shadow .25s}.node .num{font:700 .76rem var(--mono);color:var(--tone);line-height:1}.node .label{font-size:clamp(.88rem,1.85vw,1.13rem);font-weight:800}.node.j{--tone:#c6b2ff;--fill:#3b2b71}.node.h{--tone:#83f6df;--fill:#194b50}.node.route{min-height:3.05rem;padding:.41rem .68rem}.node:hover,.node[aria-current=step]{border-color:var(--tone);background:var(--fill);box-shadow:0 0 0 2px #d4e0ff18,0 0 24px #90a8ff35}.node[aria-current=step] .num{color:#f1f6ff}.node:active{scale:.98}.map-caption{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.7rem;padding:.73rem 1rem;border-top:1px solid #354466;background:#182844;color:#dce8ff;min-height:4.2rem}.caption-copy b{display:block;color:#fff}.caption-copy span{font-size:.92rem}.map-caption .actions{display:flex;gap:.42rem;flex-wrap:wrap;justify-content:flex-end}
+.transport{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;margin-top:.8rem;padding:.7rem .82rem;background:#fff;border-radius:.78rem;border:1px solid var(--edge)}.transport .cluster{display:flex;gap:.35rem;align-items:center}.transport input{width:100%;min-width:0;accent-color:#553bc2}.transport .located{font:650 .85rem var(--mono);color:#334a76;white-space:nowrap}.scenebottom{display:flex;justify-content:flex-end;margin-top:.8rem}
+.chart{background:#14203a;color:#edf4ff;border:1px solid #233856;border-radius:.96rem;padding:.72rem .85rem .55rem;display:grid;grid-template-columns:8rem 1fr auto;align-items:center;gap:.7rem}.chart strong{display:block;font-size:1.15rem}.chart small{font-size:.84rem;color:#c0cfe9}.chart .quote{font:750 1.2rem var(--mono);color:#81f1dc}.chart canvas{width:100%;height:112px;display:block;min-width:0}.chart output{color:#eaf0ff;font:650 .97rem var(--mono);white-space:nowrap}.chart-wrap{min-width:0}
+.timebar{display:flex;gap:.35rem;margin:.58rem 0;overflow-x:auto;scrollbar-width:thin;padding:.1rem .15rem .3rem}.timebar button{font-size:.86rem;flex:1;min-width:5.7rem}.timebar .btn[aria-current=step]{background:#e7edff;color:#2a3a79;border-color:#87a1e0}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.lane{--route:#5837b5;--wash:#f0ebff;--bar:#8463ed;overflow:hidden;border:1px solid var(--edge);border-radius:.87rem;background:#fff;min-width:0}.lane.h{--route:#0a6e63;--wash:#e5f7f1;--bar:#149e8b}.lane h3{padding:.65rem .9rem;background:var(--wash);color:var(--route);font-size:1.02rem;display:flex;gap:.56rem;align-items:center}.lane h3 b{font:850 1.15rem var(--mono)}.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.57rem;padding:.65rem .86rem .4rem;position:relative}.pipe::before{content:"";height:2px;position:absolute;left:12%;right:12%;top:1.45rem;background:#dce4f4}.pipe span{z-index:1;display:grid;place-items:center;text-align:center;position:relative;padding:.25rem .22rem;min-height:1.65rem;border-radius:.35rem;border:1px solid #d9e3f3;background:#f5f7fc;color:#405172;font-size:.8rem;font-weight:700;line-height:1.11}.pipe span.hot{background:var(--wash);border-color:var(--bar);color:var(--route);animation:pulse .65s ease-out}.pipe span.done{color:var(--route)}@keyframes pulse{from{box-shadow:0 0 0 8px #8b76e44d}to{box-shadow:0 0 0 0 #8b76e400}}.lane-content{min-height:10rem;padding:.65rem .9rem .9rem}.swaps{animation:reveal .28s ease-out}.lane-content h4{font-size:1rem}.hint{font-size:.85rem;color:var(--muted);margin-top:.37rem}.choices{display:flex;gap:.36rem;flex-wrap:wrap;margin:.5rem 0 .15rem}.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.45rem 0}.chip{display:inline-block;padding:.14rem .38rem;border:1px solid #dee7f5;border-radius:.33rem;background:#f4f7fb;color:#2d405e;font-size:.8rem}.chip b{font:700 .82rem var(--mono)}.candidate-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.36rem;margin-top:.46rem}.candidate{border:1px solid #cbdedc;border-radius:.45rem;padding:.35rem .3rem;text-align:left;background:#f7fcfa;min-width:0;font-size:.85rem}.candidate span{display:block;font-size:.77rem;color:#325b56}.candidate[aria-pressed=true]{border-color:#08786b;background:#d7f5eb;box-shadow:inset 0 0 0 1px #08786b}.candidate:disabled{background:#f2f4f8}.intensity{display:grid;grid-template-columns:auto minmax(3rem,1fr) auto;align-items:center;gap:.5rem;margin-top:.48rem;font-size:.86rem;font-weight:700}.intensity input{min-width:0;width:100%;accent-color:#6347d2}.intensity output{font:700 .83rem var(--mono)}.tickets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.ticket{background:var(--wash);border:1px solid #d4deed;padding:.37rem .5rem;border-radius:.45rem;font-size:.88rem;font-weight:750;animation:ticket .47s ease-out backwards;animation-delay:var(--delay,0s)}.ticket span{display:block;font-size:.77rem;color:#445473;font-weight:600}@keyframes ticket{from{opacity:0;transform:translateX(-17px) scale(.94)}to{opacity:1;transform:none}}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.45rem}.meters>div{background:#f4f7fc;border:1px solid #e1e9f6;border-radius:.48rem;padding:.42rem .48rem}.meters span{display:block;color:var(--muted);font-size:.77rem}.meters b{font:700 clamp(.8rem,2vw,1.02rem) var(--mono)}.meter{display:flex;align-items:center;gap:.35rem;margin-top:.47rem;font-size:.8rem}.meter .track{flex:1;min-width:4rem;background:#e8edf7;border-radius:.25rem;overflow:hidden;height:.43rem}.meter i{display:block;height:100%;background:var(--bar);transform-origin:left;animation:grow .65s cubic-bezier(.2,.7,.33,1) both}.meter b{font:700 .81rem var(--mono)}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.result{font:800 clamp(1.25rem,3vw,2rem) var(--mono);color:var(--route);margin:.36rem 0}.replay-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.48rem}.replay-foot span{font-size:.9rem;color:var(--muted)}
+.chooser{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin;padding:.22rem .15rem .5rem;margin-bottom:.45rem}.chooser .btn[aria-pressed=true]{color:#31217c;background:#e7e1ff;border-color:#8f76db;font-weight:800}.chooser .btn:first-child[aria-pressed=true]{background:#e9e4ff}.chooser .btn.h[aria-pressed=true]{color:#065e52;background:#dcefe9;border-color:#62a99b}
+.split-review{display:grid;grid-template-columns:1.15fr .85fr;gap:.8rem}.box{border:1px solid var(--edge);border-radius:.85rem;background:#fff;padding:.85rem;min-width:0}.box h3{margin-bottom:.45rem;font-size:1.12rem}.review-tabs{display:flex;flex-wrap:wrap;gap:.33rem;padding:.14rem}.review-charts{min-height:12.9rem;padding:.35rem .18rem}.result-row{display:grid;grid-template-columns:8rem 1fr 4.9rem;align-items:center;gap:.6rem;padding:.38rem 0}.result-row b{white-space:nowrap;font:650 .9rem var(--mono);text-align:right}.result-row .name{font-size:.89rem;font-weight:720}.result-row .track{height:.56rem;border-radius:.3rem;background:#e9edf7;overflow:hidden}.result-row i{display:block;height:100%;border-radius:.3rem;background:#9aabc9;transform-origin:left;animation:grow .55s ease-out}.result-row.win i{background:#0c977e}.result-row.win b{color:#086a60}.short-note{font-size:.88rem;color:var(--muted)}.check{display:grid;gap:.36rem;margin-top:.63rem}.check label{display:flex;align-items:baseline;gap:.43rem;padding:.35rem .4rem;background:#f5f8fc;border-radius:.36rem;font-size:.9rem}.check input{accent-color:#0c7e6e}.code-chips{display:flex;flex-wrap:wrap;gap:.37rem;margin:.55rem 0 .25rem}.code-chips a{display:inline-block;border:1px solid #d2deee;border-radius:.36rem;text-decoration:none;padding:.23rem .37rem;background:#f9fbff;font-size:.82rem}
+dialog{border:1px solid var(--edge);border-radius:.9rem;padding:0;box-shadow:0 18px 60px #0a163d5e;color:var(--ink);width:min(91vw,700px);max-height:84vh;background:#fff}dialog::backdrop{background:#0a101fb7}.modal-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#f1f5fe;border-bottom:1px solid var(--edge);padding:.8rem 1rem}.modal-content{padding:.85rem 1.1rem 1rem}.modal-content p+p,.modal-content h4+p{margin-top:.42rem}.modal-content ul,.modal-content ol{padding-left:1.35rem}.modal-content li+li{margin-top:.4rem}.eq{margin:.6rem 0;background:#edf3fc;padding:.54rem .65rem;border-radius:.38rem;font: .9rem/1.55 var(--mono);overflow-wrap:anywhere}.modal-content dl{display:grid;gap:.38rem;margin:.45rem 0}.modal-content dt{font-weight:800}.modal-content dd{margin-bottom:.32rem;color:#334663}.modal-content table{border-collapse:collapse;width:100%;font-size:.88rem}.modal-content td,.modal-content th{border-bottom:1px solid var(--edge);padding:.3rem;text-align:left}
+@media(max-width:980px){.head-inner{gap:.35rem}.intro h1,.intro h2{font-size:clamp(1.65rem,4.3vw,3rem)}}
+@media(max-width:730px){.head-inner{display:grid;grid-template-columns:1fr auto}.nav{grid-column:1/-1;grid-row:2}.nav .btn{min-height:2.05rem;padding:.27rem .53rem}.fullscreen{grid-column:2;grid-row:1}.intro{align-items:start}.intro>.badge{display:none}.map{height:550px}.node{width:clamp(5rem,35vw,9.75rem);min-height:3.45rem;padding:.43rem .55rem}.map-caption{grid-template-columns:1fr}.map-caption .actions{justify-content:flex-start}.chart{grid-template-columns:1fr auto;row-gap:.2rem}.chart-wrap{grid-row:2;grid-column:1/-1}.chart canvas{height:84px}.lanes,.split-review{grid-template-columns:1fr}.transport{gap:.48rem;padding:.48rem .52rem}.replay-foot{flex-wrap:wrap}.result-row{grid-template-columns:6.5rem 1fr 4.1rem}}
+@media(max-width:370px){.transport .cluster{gap:.18rem}.transport .btn{padding:.3rem .42rem}.transport .btn.icon{width:1.95rem}.transport .located{font-size:.75rem}.candidate-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.scene{animation-name:scene-in}
+@keyframes scene-in{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:none}}
+.swaps{animation-name:panel-in}
+@keyframes panel-in{from{opacity:.78;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pipe{padding-bottom:.76rem}.pipe .trace-dot{position:absolute;z-index:2;pointer-events:none;top:2.53rem;left:var(--stop);width:.37rem;height:.37rem;min-height:0;border:0;padding:0;border-radius:50%;background:var(--bar);box-shadow:0 0 .43rem var(--bar);animation:route-dot .52s ease-out both}
+@keyframes route-dot{from{left:var(--start);opacity:.2}to{left:var(--stop);opacity:1}}
+#flow-controls,#replay-controls,#learn-controls{margin-bottom:.72rem}
+#flow-controls .transport,#learn-controls .transport{margin-top:0}
+#replay-controls .transport{margin-top:.18rem}
+#learning .intro h2{font-size:clamp(1.8rem,4vw,3.3rem)}
+.rl-board{--rl:#baa5ff;--rl-strong:#dacbff;--rl-pale:#2d2956;--payout:#ffcf79;background:radial-gradient(ellipse at 25% 10%,#293866 0,transparent 68%),#111c34}
+.rl-board.h{--rl:#73e6d2;--rl-strong:#a4f1df;--rl-pale:#17494c;background:radial-gradient(ellipse at 58% 19%,#1f464e 0,transparent 68%),#111c34}
+.rl-board .board-top{padding:.62rem 1rem}
+.rl-tape{position:relative;padding:.76rem 1rem 3.1rem}
+.rl-tape canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rl-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.36rem,2vw,1.8rem);position:relative;z-index:1}
+.rl-nodes button{display:grid;align-content:center;justify-items:start;min-width:0;min-height:4.2rem;gap:.24rem;padding:.48rem .63rem;border:1px solid #52668e;border-radius:.6rem;color:#edf4ff;background:#202f4b;text-align:left}
+.rl-nodes button .ep-time{font:600 .77rem var(--mono);color:#c0d0ed;white-space:nowrap}
+.rl-nodes button .ep-label{font-size:1rem;font-weight:800;line-height:1.16}
+.rl-nodes button .ep-r{font:.77rem var(--mono);color:#c0d0ed;white-space:nowrap}
+.rl-nodes button[aria-current=step]{background:var(--rl-pale);border-color:var(--rl);box-shadow:inset 0 0 0 1px var(--rl),0 0 20px #a5b8fc20}
+.rl-nodes button.complete{border-color:#7293ae}
+.rl-nodes button.reward-ready{border-color:#ddac63;background:#3a3027}
+.rl-nodes button.reward-ready .ep-r{color:var(--payout)}
+.rl-path-label{position:absolute;z-index:1;left:1rem;bottom:.39rem;color:#c5d2ee;font-size:.77rem;line-height:1.2}
+.rl-body{display:grid;grid-template-columns:.78fr 1.22fr;gap:.78rem;padding:0 1rem 1rem;min-height:15.4rem}
+.rl-event,.rl-model{border:1px solid #455f8b;border-radius:.7rem;padding:.75rem;background:#1a2944;min-width:0}
+.rl-event h4,.rl-model h4{font-size:.92rem;line-height:1.23;color:#d0ddf8}
+.rl-event-main{font-size:clamp(1.25rem,3.3vw,2.6rem);font-weight:820;line-height:1.11;margin:.62rem 0 .54rem;overflow-wrap:anywhere}
+.rl-event-main strong{color:var(--payout)}
+.rl-kpis{display:flex;flex-wrap:wrap;gap:.38rem}
+.rl-kpis span{background:#263957;color:#dde9ff;border:1px solid #4a6084;border-radius:.35rem;padding:.19rem .38rem;font-size:.79rem}
+.rl-kpis b{font:750 .83rem var(--mono);color:#f7faff}
+.rl-delta{display:grid;gap:.27rem;margin-top:.72rem}
+.rl-delta-line{display:grid;grid-template-columns:2.45rem 1fr 3.2rem;align-items:center;gap:.42rem;font-size:.79rem}
+.rl-track{background:#2e4166;border-radius:10px;height:.39rem;overflow:hidden}
+.rl-track i{display:block;height:100%;border-radius:10px;background:var(--rl);transform-origin:left;animation:grow .7s ease-out}
+.rl-delta-line b{text-align:right;font:750 .84rem var(--mono)}
+.rl-model{background:#182640}
+.rl-model-head{display:flex;gap:.42rem .7rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:.65rem}
+.rl-model-head h4{font-size:1rem}
+.rl-step-buttons{display:flex;gap:.3rem}
+.rl-step-buttons .btn{font-size:.78rem;min-height:1.98rem;padding:.22rem .42rem}
+.rl-step-buttons .btn[aria-current=step]{background:var(--rl-pale);border-color:var(--rl);color:var(--rl-strong)}
+.rl-memory{min-height:7.55rem;display:grid;align-content:center;gap:.55rem}
+.rl-memory strong{font-size:clamp(1rem,2.25vw,1.45rem);line-height:1.14}
+.rl-memory .rl-path{color:var(--rl-strong);font-size:.86rem}
+.rl-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.2rem),1fr));gap:.48rem}
+.rl-module{display:grid;gap:.3rem;align-content:center;min-height:6.35rem;padding:.47rem .54rem;border:1px solid #577092;border-radius:.48rem;background:#213453;min-width:0}
+.rl-module .eyeline{font-size:.74rem;font-weight:750;color:#b9cce9}
+.rl-module strong{font-size:clamp(.98rem,2.4vw,1.5rem);line-height:1.1;overflow-wrap:anywhere}
+.rl-module small{font-size:.79rem;color:#d7e3f9;line-height:1.26}
+.rl-module.changing{border-color:var(--rl);background:var(--rl-pale);animation:rl-charge .75s ease-out both;animation-delay:var(--d,0ms)}
+@keyframes rl-charge{from{box-shadow:0 0 0 5px #b3a7fc48;transform:translateY(3px)}to{box-shadow:none;transform:none}}
+.rl-module.next{border-style:dashed}
+.rl-module.clip{border-color:var(--payout);background:#3c3028}
+.rl-module .eqline{font:750 .86rem var(--mono);color:var(--rl-strong)}
+.rl-qdist{display:grid;gap:.29rem;margin:.56rem 0 .12rem}
+.rl-qdist .qrow{display:grid;grid-template-columns:3.15rem 1fr;align-items:center;gap:.39rem}
+.rl-qdist .qrow span{font-size:.76rem;color:#cbdaf3}
+.rl-qdist .qbars{height:1.18rem;display:flex;align-items:end;gap:1px}
+.rl-qdist .qbars i{flex:1;border-radius:.14rem .14rem 0 0;background:#6088a8;transform-origin:bottom;animation:grow-bar .56s ease-out both;animation-delay:var(--d)}
+.rl-qdist .qrow+.qrow i{background:var(--rl)}@keyframes grow-bar{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.rl-bottom{display:flex;justify-content:space-between;align-items:center;gap:.55rem;padding:.58rem 1rem;border-top:1px solid #465f8d;background:#172641}
+.rl-bottom #learn-line{font-size:.91rem;line-height:1.4}
+@media(max-width:730px){
+ #algo-picker{flex-wrap:wrap;overflow:visible}
+ #learning .intro{margin-bottom:.5rem}.rl-board .board-top{padding:.52rem .64rem}.rl-board .board-top .legend{font-size:.75rem}.rl-tape{padding:.65rem .58rem 2.95rem}.rl-nodes{gap:.28rem}.rl-nodes button{min-height:3.65rem;padding:.3rem .23rem;text-align:center;justify-items:center}.rl-nodes button .ep-time,.rl-nodes button .ep-r{font-size:.66rem}.rl-nodes button .ep-label{font-size:.84rem}.rl-path-label{left:.62rem}
+ .rl-body{grid-template-columns:1fr;padding:0 .58rem .69rem;gap:.48rem;min-height:0}.rl-event,.rl-model{padding:.57rem}.rl-event-main{margin:.32rem 0 .39rem}.rl-memory{min-height:4.5rem}.rl-module{min-height:4.45rem}.rl-bottom{padding:.52rem .6rem}
+}
+@media(max-width:365px){.rl-nodes button .ep-time,.rl-nodes button .ep-r{font-size:.58rem}.rl-nodes button .ep-label{font-size:.76rem}.rl-bottom{flex-wrap:wrap}.rl-model-head{margin-bottom:.43rem}}
+@media(max-width:730px){
+ .head .head-inner{grid-template-columns:minmax(0,1fr) auto}
+ .head .nav{min-width:0;flex-wrap:wrap;overflow:visible}
+ .head .nav .btn{font-size:.82rem;padding-inline:.43rem}
+ .rl-tape{padding-bottom:3.75rem}
+ .rl-path-label{right:.62rem}
+ .rl-nodes button .ep-r{white-space:normal;text-wrap:balance}
+}
+@media(max-width:365px){
+ .wordmark{font-size:.82rem;white-space:normal}
+ .head .fullscreen{font-size:.8rem;padding-inline:.42rem}
+ .head .nav .btn{font-size:.75rem;padding-inline:.27rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header class="head"><div class="head-inner">
+<div class="wordmark"><span class="mark" aria-hidden="true">J/H</span> Dynamic Option Hedging</div>
+<nav class="nav" aria-label="Guide sections">
+<button type="button" class="btn subtle" data-scene="flow">Workflow</button>
+<button type="button" class="btn subtle" data-scene="replay">Replay</button>
+<button type="button" class="btn subtle" data-scene="learning">RL Training</button>
+<button type="button" class="btn subtle" data-scene="review">Results &amp; Handoff</button>
+</nav>
+<button type="button" class="btn mini fullscreen" id="full">Fullscreen</button>
+</div></header>
+
+<main class="wrap" id="main">
+<section class="scene" id="flow" aria-labelledby="flow-title">
+<div class="intro"><div><div class="eyebrow">Chinese ETF and Stock Index Options</div><h1 id="flow-title">From Market Data to Hedge Decisions</h1><p>Select a step or play the whole workflow.</p></div><span class="badge">ECE 1508 RL</span></div>
+<div id="flow-controls"></div>
+<div class="board">
+<header class="board-top"><h3>One Trading Environment, Two Decision Paths</h3><div class="legend"><span><i></i>J sets risk targets first</span><span class="h"><i></i>H sizes candidate trades first</span></div></header>
+<div class="map" id="flow-map" aria-label="Interactive project workflow"><canvas id="flow-wire" aria-hidden="true"></canvas></div>
+<div class="map-caption"><div class="caption-copy" id="flow-copy" aria-live="polite"></div><div class="actions"><button type="button" class="btn mini ghost" id="flow-detail">Step Details</button><button type="button" class="btn mini ghost" data-scene="replay">Open Trade Replay</button></div></div>
+</div>
+</section>
+
+<section class="scene" id="replay" aria-labelledby="replay-title" hidden>
+<div class="intro"><div><div class="eyebrow">One Shared Market Path</div><h2 id="replay-title">The Market Rises. How Do J and H Hedge?</h2><p>Same starting account · Short 5 calls and 5 puts · Initial capital ¥1,000,000</p></div><span class="badge dot">Illustrative Data</span></div>
+<div class="chart"><div><small>Underlying Price</small><strong class="quote" id="spot-val"></strong></div><div class="chart-wrap"><canvas id="price-line" aria-label="The underlying rises from 100 to 104 and ends at 108.50" role="img"></canvas></div><output id="replay-clock" aria-live="off"></output></div>
+<div id="replay-jumps" class="timebar" aria-label="Replay steps"></div>
+<div id="replay-controls"></div>
+<div class="lanes" aria-label="Side-by-side short straddle replays">
+<article class="lane"><h3><b>J</b>Set Risk Targets First</h3><div id="j-pipe" class="pipe" aria-hidden="true"></div><div id="j-content" class="lane-content"></div></article>
+<article class="lane h"><h3><b>H</b>Size Candidates First</h3><div id="h-pipe" class="pipe" aria-hidden="true"></div><div id="h-content" class="lane-content"></div></article>
+</div>
+<div class="replay-foot"><span id="replay-caption" aria-live="polite"></span><button type="button" class="btn subtle mini" id="replay-detail">View Ledger</button></div>
+</section>
+
+<section class="scene" id="learning" aria-labelledby="learn-title" hidden>
+<div class="intro"><div><h2 id="learn-title">One Short Straddle Episode, Six Learners</h2><p>Play the episode or switch algorithms to compare the same update step.</p></div><span class="badge dot">Shared Demo Episode</span></div>
+<div class="chooser" id="algo-picker" aria-label="Switch learning algorithms"></div>
+<div id="learn-controls"></div>
+<div class="board rl-board" id="train-board">
+<header class="board-top"><h3 id="algo-title"></h3><div id="algo-kind" class="legend"></div></header>
+<div id="rl-tape" class="rl-tape" aria-label="From action to terminal reward">
+<canvas id="rl-wire" aria-hidden="true"></canvas>
+<div id="learn-map" class="rl-nodes" aria-label="Episode events"></div>
+<div class="rl-path-label" id="rl-path-label"></div>
+</div>
+<div class="rl-body">
+<article class="rl-event" id="rl-event" aria-label="Current event"></article>
+<article class="rl-model">
+<header class="rl-model-head"><h4 id="rl-model-title">Learner</h4><div class="rl-step-buttons"><button class="btn mini ghost" type="button" id="credit-jump" data-learn-step="5">Reward Feedback</button><button class="btn mini ghost" type="button" id="update-jump" data-learn-step="6">Model Update</button></div></header>
+<div id="learn-graphic"></div>
+</article>
+</div>
+<div class="rl-bottom"><span id="learn-line" aria-live="polite"></span><button type="button" class="btn mini ghost" id="learn-detail">Formulas &amp; Code</button></div>
+</div>
+</section>
+
+<section class="scene" id="review" aria-labelledby="review-title" hidden>
+<div class="intro"><div><div class="eyebrow">From Demo to Research</div><h2 id="review-title">Results and Next Steps</h2><p>Switch experiments and metrics. Historical development and controlled simulations use different samples.</p></div></div>
+<div class="split-review">
+<article class="box"><h3>Experiments</h3>
+<div class="review-tabs" id="experiment-picker" aria-label="Switch experiments"></div>
+<div class="review-tabs" id="metric-picker" aria-label="Switch metrics"></div>
+<div id="experiment-chart" class="review-charts" aria-live="polite"></div>
+<p id="experiment-note" class="short-note"></p>
+<div class="scenebottom"><button type="button" class="btn mini subtle" id="results-detail">View Full Table</button></div>
+</article>
+<article class="box"><h3>Team H Handoff Checklist</h3><p class="short-note" id="check-status" aria-live="polite">0 / 5 complete</p>
+<div class="check" id="handoff-list">
+<label><input type="checkbox"> Validate candidate menus and masks on historical data</label>
+<label><input type="checkbox"> Check trade sizing and funding by enumerating small integer cases</label>
+<label><input type="checkbox"> Replay fixed policies through overnight events and settlement</label>
+<label><input type="checkbox"> Compare all five learners with the same training budget</label>
+<label><input type="checkbox"> Compare J, H, HOLD, and Delta on matched paths</label>
+</div>
+<div id="handoff-code" class="code-chips"></div>
+<div class="scenebottom"><button type="button" class="btn mini subtle" id="handoff-detail">View Handoff Steps</button></div>
+</article>
+</div>
+</section>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+<form method="dialog" class="modal-head"><h3 id="detail-title"></h3><button type="submit" class="btn mini" autofocus>Close</button></form>
+<div class="modal-content" id="detail-body"></div>
+</dialog>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const money=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const cny=v=>(v<0?"−":"")+"¥"+money.format(Math.abs(v));
+const fixed=(x,n=2)=>Number(x).toFixed(n);
+const signed=(x,n=2)=>(x<0?"−":"+")+fixed(Math.abs(x),n);
+const codeRoot="https://github.com/Burrrrrrrrr/ece-1508-RL/";
+const link=(path,text)=>'<a href="'+codeRoot+(path.endsWith("/")?"tree/main/"+path.slice(0,-1):"blob/main/"+path)+'" target="_blank" rel="noopener">'+text+'</a>';
+function modal(title,body) {
+  $("detail-title").textContent=title;
+  $("detail-body").innerHTML=body;
+  if(!$("detail").open) $("detail").showModal();
+  $("detail").scrollTop=0;
+}
+const scenes=["flow","replay","learning","review"];
+let scene="flow";
+const modes={};
+const nav=[...document.querySelectorAll(".nav [data-scene]")];
+function showScene(name,write=true,scroll=true) {
+  if(!scenes.includes(name)) name="flow";
+  if(name!==scene) modes[scene]?.pause();
+  scene=name;
+  for(const id of scenes) $(id).hidden=id!==name;
+  nav.forEach(b=>{
+    if(b.dataset.scene===name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  if(write&&location.hash!=="#"+name) history.replaceState(null,"","#"+name);
+  if(scroll) window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const button=e.target.closest("[data-scene]");
+  if(button) showScene(button.dataset.scene);
+});
+window.addEventListener("hashchange",()=>showScene(location.hash.slice(1),false));
+$("full").addEventListener("click",async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else if(root.requestFullscreen) await root.requestFullscreen();
+  }catch{
+    modal("Fullscreen","<p>Fullscreen is unavailable from this page. Use your browser's fullscreen shortcut.</p>");
+  }
+});
+document.addEventListener("fullscreenchange",()=>{
+  $("full").textContent=document.fullscreenElement?"Exit fullscreen":"Fullscreen";
+});
+function transport(id,total,speed,paint) {
+  const mount=$(id);
+  mount.innerHTML='<div class="transport"><div class="cluster"><button type="button" class="btn main" data-act="play">Play</button><button type="button" class="btn icon" aria-label="Previous step" data-act="back">‹</button><button type="button" class="btn icon" aria-label="Next step" data-act="next">›</button></div><input type="range" min="0" max="'+(total-1)+'" value="0" aria-label="Scrub playback"><span class="located"></span></div>';
+  const input=mount.querySelector("input");
+  const number=mount.querySelector(".located");
+  const btn=mount.querySelector('[data-act="play"]');
+  const back=mount.querySelector('[data-act="back"]');
+  const next=mount.querySelector('[data-act="next"]');
+  let index=0,timer=null;
+  function refresh() {
+    input.value=index;
+    number.textContent=String(index+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
+    btn.textContent=timer!==null?"Pause":index===total-1?"Replay":"Play";
+    btn.setAttribute("aria-pressed",String(timer!==null));
+    back.disabled=index===0;
+    next.disabled=index===total-1;
+  }
+  function render(i) {
+    index=clamp(i,0,total-1);
+    refresh();
+    paint(index);
+  }
+  function pause() {clearInterval(timer);timer=null;refresh()}
+  function seek(i) {pause();render(i)}
+  function toggle() {
+    if(timer!==null){pause();return}
+    if(index===total-1) render(0);
+    timer=setInterval(()=>{
+      render(index+1);
+      if(index===total-1) pause();
+    },speed);
+    refresh();
+  }
+  mount.addEventListener("click",e=>{
+    const action=e.target.closest("button")?.dataset.act;
+    if(action==="play") toggle();
+    if(action==="back") seek(index-1);
+    if(action==="next") seek(index+1);
+  });
+  input.addEventListener("input",()=>seek(Number(input.value)));
+  return {pause,seek,toggle,back:()=>seek(index-1),next:()=>seek(index+1),index:()=>index,refresh:()=>render(index)};
+}
+function rowButtons(id,items,active,callback) {
+  const list=$(id);
+  list.innerHTML=items.map((name,i)=>'<button type="button" data-index="'+i+'" class="btn mini'+(id==="algo-picker"&&i?" h":"")+'" aria-pressed="'+(i===active)+'">'+name+'</button>').join("");
+  list.onclick=e=>{
+    const b=e.target.closest("button");
+    if(!b) return;
+    const i=Number(b.dataset.index);
+    for(const item of list.children) item.setAttribute("aria-pressed",String(item===b));
+    callback(i);
+  };
+}
+const flow = [
+  ["Process Ticks","Normalize market data","Historical option CSVs by period and product, 2026 snapshots, a source manifest, and contract lookup data.","Filter products, normalize timestamps, contract IDs, bids and asks, and flag data quality issues. Then merge sources.","Standardized option quotes for replay by product, trading date, and contract.",[["README.md","Upstream Pipeline Archive"]]],
+  ["Sample Historical Requests","Fix samples and constraints","Product universe, trading calendar, historical splits, and distributions for starting capital and holding periods.","Sample the product, date, session, horizon, structure, and capital. Keep each path inside its split. Feature warm-up can use earlier available data.","A reusable request list shared by J, H, and the evaluation baselines.",[["README.md","Historical Replay Guide"]]],
+  ["Select and Open Legs","Build the opening account","An external request, effective contract terms, the underlying reference price, and quotes available at entry.","Check the expiry buffer and lock the initial legs. Review capacity, fills, and completion leg by leg. Record opening equity, holdings, and fees.","Opening accounts, failed-entry records, or unpaired legs awaiting cleanup. Accounts with a completed handoff enter replay.",[["hedging/core/README.md","Opening Snapshot Format"]]],
+  ["Build Market Features","Use information available at the time","Historical one-minute data, contract-level option quotes, expiries, and dated contract terms.","Compute returns, realized variance, IV and Greeks, volatility surface summaries by expiry, order-book liquidity, and availability masks.","Timestamped features that combine with the live account state to form an observation.",[["hedging/features/","Feature Modules"],["hedging/features/encoding.py","Feature Encoder"]]],
+  ["Shared Replay","Provide observations to the policy","Opening account, contract and funding rules, time-ordered quotes, and risk checkpoints.","Advance events, update visible quotes, and align market information with cash, positions, margin, and pending orders.","A shared decision timeline and account ledger for J and H.",[["hedging/core/replay.py","replay.py"],["hedging/core/observation.py","observation.py"]]],
+  ["J/H Hedging","Choose a decision path","The same market timestamp, account, and trading constraints.","J chooses exit or supplies six controls for joint sizing. H first builds and sizes candidates, then uses a masked discrete policy to pick one.","Whole-contract quantities, contract IDs, trade sides, and order sequence.",[["hedging/j/planning.py","J Trade Planner"],["hedging/h/menu.py","H Candidate Menu"]]],
+  ["Execute and Settle","Move from orders to terminal equity","Order intents, quotes at order activation, available funds, risk checks, and expiry schedules.","Check and book eligible fills at order arrival. Update available cash and margin. In the demo, exit starts at 14:50 and scoring is at 14:55.","Net return, costs, position history, and residual valuations or failure reasons.",[["hedging/core/execution.py","Execution Adapter"],["hedging/core/option_account.py","Option Account"]]],
+  ["Train and Evaluate","Learn from the full episode","Scorable training episodes, action records, terminal outcomes, and fixed validation and test requests.","Train on the training split and select on validation. Use matched test paths to compare net return, tail risk, and cost.","Policy weights, reproducible episodes, and matched-path metrics.",[["hedging/j/learner.py","J Training"],["hedging/h/learning.py","H Training"],["hedging/evaluation.py","Shared Scoring"]]]
+];
+
+const algs = [
+  {
+    tab:"MC PG + V",title:"Masked Monte Carlo Policy Gradient + V",
+    summary:"Compare the full episode return with the value expected at each state.",
+    steps:[
+      ["Collect","Sample from a softmax over feasible candidates, such as buying a call wing. Save the menu, chosen action, and probability, then replay through settlement."],
+      ["Compute Advantages","Intermediate rewards are zero. Every decision receives the terminal utility U and subtracts its own state value V(s)."],
+      ["Update","A positive advantage raises the log probability of the sampled action. A negative advantage lowers it. Fit the critic to U and take one policy-gradient step per batch."]
+    ],
+    formula:"Advantage Aₜ = U − V(sₜ)<br>Policy gradient ∝ Aₜ × ∇ log π(aₜ | sₜ)",
+    example:"A hedge can earn a positive advantage on a losing path if the critic expected a larger loss. The same terminal utility also reaches later actions, so learning which decisions helped requires multiple episodes."
+  },
+  {
+    tab:"PPO",title:"Masked PPO",
+    summary:"Use full-episode returns and clip the probability ratio to limit the effect of a batch.",
+    steps:[
+      ["Collect","Sample from the current feasible menu and save the original menu, action probability, and episode."],
+      ["Freeze Targets","Compute advantages from U and the pre-update value V(s). Reuse the frozen advantages across epochs."],
+      ["Update","Recompute the probability of each sampled action, use the clipped ratio to update the policy, and fit the critic to U. The default uses a clip of 0.1 and four update passes per batch."]
+    ],
+    formula:"ρ = π_new(a | s) / π_old(a | s)<br>Objective = min(ρ × A, clip(ρ, 1−ε, 1+ε) × A)",
+    example:"With a positive advantage and an old probability of 30%, this sample stops pushing the probability higher once it exceeds 33%. Other samples can still change the policy."
+  },
+  {
+    tab:"Double DQN",title:"Masked Double DQN",
+    summary:"Estimate the long-term value of each feasible action. The online network selects the next action and the target network values it.",
+    steps:[
+      ["Collect and Sample","Usually choose the highest-Q feasible action, with ε-greedy exploration during training. Store the state, action, reward, and next menu in replay memory."],
+      ["Build the TD Target","Choose the best feasible action on the next menu with online Q. Evaluate that action with the slowly updated target Q. The terminal transition uses U directly."],
+      ["Update","Fit current Q(s,a) to the target. Move the target parameters a small fixed fraction toward the online parameters."]
+    ],
+    formula:"a* = argmax of online Q over feasible next actions<br>Target = r + Q_target(s′, a*). At termination, target = U.",
+    example:"The protection trade has zero immediate reward. Its Q-value can still rise if the next state has better feasible choices. Separating action selection from evaluation reduces overestimation."
+  },
+  {
+    tab:"Discrete SAC",title:"Discrete Soft Actor-Critic",
+    summary:"A discrete actor and two Q critics balance long-term value with exploration.",
+    steps:[
+      ["Collect and Sample","The actor samples feasible candidates and stores executed transitions in replay memory. Both critics assign a value to each candidate."],
+      ["Build the Soft Target","Take the lower target Q for each next action. Average with the actor probabilities and add entropy. The terminal transition uses U directly."],
+      ["Update","Fit both critics to the same target. The actor favors higher-value actions and uses entropy to preserve exploration. Temperature is fixed at 0.04."]
+    ],
+    formula:"Target = r + Σ π(a′ | s′) × [min(Q₁_target, Q₂_target) − τ log π(a′ | s′)]",
+    example:"If the critics give the same hedge 0.6 and 0.4, use 0.4 for that candidate. Combine it with the values and probabilities of other feasible choices."
+  },
+  {
+    tab:"QR-DQN",title:"Masked Quantile Regression DQN",
+    summary:"Estimate the distribution of long-term utility for each candidate and select actions by the mean of the predicted quantiles.",
+    steps:[
+      ["Collect and Sample","The online model predicts 32 quantiles per candidate by default. Choose greedily by mean, with ε-greedy exploration in training."],
+      ["Build the Distributional Target","Choose a feasible next action by the mean of its online quantiles. Add its target-network quantiles to r. At termination, all target quantiles equal U."],
+      ["Update","Use quantile Huber loss to fit the predictions and learn the distribution of typical and adverse outcomes."]
+    ],
+    formula:"a* = argmax of mean quantiles over feasible next actions<br>Target quantiles = r + Z_target(s′, a*)",
+    example:"Holding and buying protection can have similar means and different downside quantiles. The model learns the distribution of risk-adjusted U and selects by its mean."
+  }
+];
+
+const evidence = [
+  {tab:"J Historical Development",title:"J · 44 Historical Development Requests",body:"The development comparison uses the same historical starting accounts. The center policy runs once per request, and the sampled policy runs twice with weights. The comparison measures change from initialization.",
+   rows:[["Center · Trained",-15.825,82.497,-98.321],["Center · Initial",-15.943,82.641,-98.584],["Sampled · Trained",-26.692,108.557,-135.249],["Sampled · Initial",-27.847,119.339,-147.186],["HOLD",-21.668,302.392,-324.060]],
+   note:"Against their respective initializations, the center and sampled policies gained 0.263 bp and 11.937 bp in composite score. Generalization requires evaluation with frozen policies on separate dates.",refs:[["hedging/j/training.py","J Historical Training"]]},
+  {tab:"J/H Four-Way Simulation",title:"Four-Way Comparison · 10,000 Held-Out Simulated Paths",body:"Each method starts with the same short straddle and has two hedge decisions. J uses two-control Gaussian PPO. H uses masked categorical PPO. The baselines are HOLD and a feasible minimum-absolute-delta option hedge.",
+   rows:[["J",-5.680,43.368,-49.048],["H",-4.565,21.374,-25.939],["HOLD",-7.635,59.141,-66.776],["Delta",-5.678,30.366,-36.044]],
+   note:"H leads on all three metrics in this simulated market. All four methods have negative mean net returns. The historical architectures use different candidates and controls and require a separate matched evaluation.",refs:[["hedging/benchmarks/paired/protocol.json","Experiment Protocol"],["hedging/benchmarks/paired/audit.py","Scoring Audit"]]},
+  {tab:"H Five-Learner Protection Experiment",title:"H · Five Learners in a Simulated Protection Task",body:"This simplified market offers two decisions over protection size. All five learners use the same 10,000 evaluation paths. Metrics are averaged over three training seeds.",
+   rows:[["MC PG + V",4.570,47.568,-42.998],["Masked PPO",4.662,47.728,-43.066],["Double DQN",3.488,46.968,-43.480],["Discrete SAC",4.225,47.148,-42.923],["QR-DQN",3.993,47.608,-43.615]],
+   note:"SAC has the highest composite score among the five learners. A fixed maximum-protection rule scores −42.335 bp and leads SAC in this market. H still needs validation on historical chains and fills.",refs:[["hedging/benchmarks/protection.py","Five-Learner Simulator"]]}
+];
+
+const ticks = [
+  ["10:30:00","Observe Account","Quotes update. Both accounts start with identical holdings, funds, and risk."],
+  ["10:30:00","Policy Decision","J chooses exit or continuation. H builds the feasible menu and selects a candidate. Both choices can be changed in this demo."],
+  ["10:30:00","Create Orders","J sizes trades jointly and checks whole contracts. H retrieves the orders for the selected candidate. Both preview orders using decision-time quotes."],
+  ["10:30:01","Activate Orders","After one second, check the new ask and available funds. Fills update cash and positions, and margin is recomputed on short positions."],
+  ["14:50","Scheduled Exit","Each route closes its remaining positions. Buying back a short releases the corresponding margin."],
+  ["14:55","Terminal Scoring","Both routes are flat. Net P&amp;L is terminal cash minus starting capital, expressed in basis points of starting capital."]
+];
+
+
+const mapNodes=[
+  ["Process Ticks","Normalize historical CSVs and quote snapshots.",[13,23],[25,8],0],
+  ["Sample Requests","Set the product, date, horizon, and starting capital.",[38,23],[75,8],1],
+  ["Open Positions","Choose contracts and enter matched groups.",[63,23],[75,27],2],
+  ["Build Features","Calculate risk and liquidity from available quotes.",[87,23],[25,27],3],
+  ["Shared Replay","Combine the visible market with the current account.",[87,71],[25,45],4],
+  ["J · Hybrid PPO","Choose exit or output six controls for joint sizing.",[63,59],[25,62],5,"j"],
+  ["H · Masked RL","Size candidates before the discrete policy chooses.",[63,84],[75,62],5,"h"],
+  ["Execute & Settle","Fill using fresh quotes, then update cash, positions, and margin.",[38,71],[50,79],6],
+  ["Train and Evaluate","Feed the full episode outcome back to the learner.",[13,71],[50,93],7]
+];
+const edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[5,7],[6,7],[7,8]];
+const map=$("flow-map");
+const mapBtns=mapNodes.map(([name,,, , ,route],i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="node"+(route?" route "+route:"");
+  b.innerHTML='<span class="num">'+(route?route.toUpperCase():String(i>=7?i:i+1).padStart(2,"0"))+'</span><span class="label">'+name+'</span>';
+  b.addEventListener("click",()=>modes.flow.seek(i));
+  map.append(b);
+  return b;
+});
+let desktopPositions;
+const breakpoint=matchMedia("(max-width: 730px)");
+function placeNodes() {
+  desktopPositions=!breakpoint.matches;
+  mapBtns.forEach((b,i)=>{
+    const [x,y]=mapNodes[i][desktopPositions?2:3];
+    b.style.setProperty("--x",x+"%");b.style.setProperty("--y",y+"%");
+  });
+}
+breakpoint.addEventListener("change",placeNodes);
+placeNodes();
+function flowStep(i){
+  mapBtns.forEach((b,j)=>{
+    if(i===j) b.setAttribute("aria-current","step");
+    else b.removeAttribute("aria-current");
+  });
+  const [name,hint]=mapNodes[i];
+  $("flow-copy").innerHTML="<b>"+name+"</b><span>"+hint+"</span>";
+}
+modes.flow=transport("flow-controls",mapNodes.length,1320,flowStep);
+modes.flow.refresh();
+$("flow-detail").addEventListener("click",()=>{
+  const entry=mapNodes[modes.flow.index()];
+  const [,,input,work,out,refs]=flow[entry[4]];
+  modal(entry[0],'<dl><dt>Inputs</dt><dd>'+input+'</dd><dt>Processing</dt><dd>'+work+'</dd><dt>Outputs</dt><dd>'+out+'</dd></dl><div class="code-chips">'+refs.map(([p,t])=>link(p,t)).join("")+"</div>");
+});
+const surfaces=new WeakMap();
+function canvasContext(el,width,height) {
+  if(width<=0||height<=0) return null;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const pixelWidth=Math.round(width*dpr),pixelHeight=Math.round(height*dpr);
+  if(el.width!==pixelWidth||el.height!==pixelHeight){el.width=pixelWidth;el.height=pixelHeight}
+  let ctx=surfaces.get(el);
+  if(!ctx){ctx=el.getContext("2d");surfaces.set(el,ctx)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  return ctx;
+}
+function wireCanvas(t) {
+  const bounds=map.getBoundingClientRect();
+  const ctx=canvasContext($("flow-wire"),bounds.width,bounds.height);
+  if(!ctx) return;
+  const points=mapBtns.map(b=>{
+    const p=b.getBoundingClientRect();
+    return {x:p.left-bounds.left+p.width/2,y:p.top-bounds.top+p.height/2,w:p.width/2,h:p.height/2};
+  });
+  const active=modes.flow.index();
+  for(const [a,b] of edges){
+    const from=points[a],to=points[b],dx=to.x-from.x,dy=to.y-from.y;
+    const start=Math.min((from.w+2)/Math.max(Math.abs(dx),.01),(from.h+2)/Math.max(Math.abs(dy),.01));
+    const end=Math.min((to.w+4)/Math.max(Math.abs(dx),.01),(to.h+4)/Math.max(Math.abs(dy),.01));
+    if(start+end>=1) continue;
+    const x0=from.x+start*dx,y0=from.y+start*dy,x1=to.x-end*dx,y1=to.y-end*dy;
+    const color=a===5||b===5?"#b79bff":a===6||b===6?"#78edda":"#a0bfff";
+    const hot=a===active||b===active;
+    ctx.strokeStyle=hot?color:b<active?"#7894bc":"#49658c";
+    ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=hot?2.2:1.5;
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+    const angle=Math.atan2(y1-y0,x1-x0);
+    ctx.beginPath();ctx.moveTo(x1,y1);
+    ctx.lineTo(x1-7*Math.cos(angle-.47),y1-7*Math.sin(angle-.47));
+    ctx.lineTo(x1-7*Math.cos(angle+.47),y1-7*Math.sin(angle+.47));
+    ctx.closePath();ctx.fill();
+    if(hot&&!reduced.matches){
+      const p=((t/1430+a*.21)%1);
+      ctx.fillStyle=color;ctx.shadowBlur=12;ctx.shadowColor=color;
+      ctx.beginPath();ctx.arc(x0+(x1-x0)*p,y0+(y1-y0)*p,3.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    }
+  }
+}
+
+let jAmount=.75;
+let jChoice="balance";
+let hChoice="single";
+const E0=1000000, reserve=50000, openingCash=1003690;
+const contracts={
+  coreC:{name:"Core Call",mark:640,quote:650,fill:652,settle:830,margin:7200},
+  coreP:{name:"Core Put",mark:180,quote:188,fill:190,settle:130,margin:5400},
+  wingC:{name:"Call Wing",mark:200,quote:210,fill:212,settle:320,margin:0},
+  wingP:{name:"Put Wing",mark:128,quote:135,fill:137,settle:65,margin:0},
+  distant:{name:"Longer-Dated Call Wing",mark:0,quote:null,fill:null,settle:0,margin:0}
+};
+const jPresets={
+  balance:{label:"Continue · Balanced",target:[-.13,-.34,-.28],u:.75,stress:.35,margin:.1},
+  light:{label:"Continue · Low Intervention",target:[-.37,-.48,-.4],u:.28,stress:.2,margin:.1},
+  exit:{label:"Exit Now"}
+};
+const startingRisk=[-.76,-.63,-.52], riskC=[.18,.09,.10],riskP=[-.07,.105,.09];
+const toyCost=(quantity,slope)=>slope*quantity+.014*Math.pow(Math.max(0,quantity-2),1.5);
+function exposure(c,p,closed=0) {
+  return startingRisk.map((v,i)=>v+c*riskC[i]+p*riskP[i]+closed*[.16,.06,.05][i]);
+}
+function jObjective(c,p,a) {
+  const mismatch=exposure(c,p).reduce((sum,v,i)=>sum+(v-a.target[i])**2,0)/3;
+  const stress=Math.max(0,.44-.08*c-.024*p);
+  return toyCost(c,.034)+toyCost(p,.026)+a.u*(mismatch+a.stress*stress+a.margin*.126)+.0008*(c*c+p*p);
+}
+function boundedMin(f,max=4) {
+  let lo=0,hi=max;
+  for(let i=0;i<40;i++){
+    const a=(2*lo+hi)/3,b=(lo+2*hi)/3;
+    if(f(a)<f(b)) hi=b; else lo=a;
+  }
+  const x=(lo+hi)/2;
+  return x<.00001?0:x;
+}
+const order=(id,n)=>({id,n});
+function optimizeJ() {
+  if(jChoice==="exit") return {orders:[order("coreC",5),order("coreP",5)],continuous:null};
+  const pref={...jPresets.balance,u:jAmount};
+  let c=0,p=0;
+  for(let i=0;i<12;i++){
+    c=boundedMin(x=>jObjective(x,p,pref));
+    p=boundedMin(y=>jObjective(c,y,pref));
+  }
+  const near=x=>[...new Set([0,Math.floor(x),Math.ceil(x)])];
+  let score=Infinity,out=[0,0];
+  for(const x of near(c)) for(const y of near(p)){
+    const cost=jObjective(x,y,pref);
+    if(cost<score){score=cost;out=[x,y]}
+  }
+  return {orders:[order("wingC",out[0]),order("wingP",out[1])].filter(o=>o.n),continuous:[c,p]};
+}
+function hSized(both) {
+  const target=both?2.7:2.1;
+  const score=q=>(q-target)**2*.22+toyCost(q,.034)+(both?toyCost(q,.026):0);
+  const q=boundedMin(score);
+  const options=[Math.max(1,Math.floor(q)),Math.max(1,Math.ceil(q))];
+  const n=options.reduce((a,b)=>score(b)<score(a)?b:a);
+  return {orders:[order("wingC",n),...(both?[order("wingP",n)]:[])],continuous:q};
+}
+const menu=[
+  {id:"hold",name:"Hold",orders:[],why:"Keep the current position"},
+  {id:"single",name:"Buy Call Wing",...hSized(false),why:"Reduce directional risk on a rally"},
+  {id:"pair",name:"Buy Both Wings",...hSized(true),why:"Add protection on both tails"},
+  {id:"reduce",name:"Buy Back a Core Call",orders:[order("coreC",1)],why:"Reduce the short position by one contract"},
+  {id:"invalid",name:"Buy Longer-Dated Call",orders:[],why:"No valid ask",invalid:true}
+];
+const account=()=>({cash:openingCash,lots:{coreC:-5,coreP:-5,wingC:0,wingP:0},fees:10});
+const margin=a=>Object.entries(a.lots).reduce((s,[id,n])=>s+Math.max(-n,0)*contracts[id].margin,0);
+const marked=a=>a.cash+Object.entries(a.lots).reduce((s,[id,n])=>s+contracts[id].mark*n,0);
+const impact=(id,n)=>id.startsWith("wing")?Array.from({length:Math.max(0,n-2)},(_,i)=>Math.sqrt((i+1)/2)).reduce((a,b)=>a+b,0):0;
+const rounded=x=>Math.round(x*100)/100;
+function netCost(orders,quote) {
+  return orders.reduce((s,o)=>s+rounded((contracts[o.id][quote]+1)*o.n+impact(o.id,o.n)),0);
+}
+function buy(orders) {
+  const a=account();
+  for(const o of orders){a.cash=rounded(a.cash-netCost([o],"fill"));a.lots[o.id]+=o.n;a.fees+=o.n}
+  return a;
+}
+function settle(after) {
+  const a={...after,lots:{...after.lots},closing:[]};
+  for(const [id,n] of Object.entries(after.lots)){
+    if(!n) continue;
+    const flow=n*contracts[id].settle-Math.abs(n);
+    a.cash+=flow;
+    a.fees+=Math.abs(n);
+    a.closing.push({id,n,flow});
+    a.lots[id]=0;
+  }
+  a.cash=rounded(a.cash);
+  return a;
+}
+
+let previousReplay=0, priceAt=0, priceFrom=0, priceStart=0, initializedReplay=false;
+const timelineLabels=["Observe","Policy Decision","Create Orders","Confirm Fills","Scheduled Exit","Terminal Return"];
+const spots=[104,104,104,104.08,108.50,108.50];
+const notes=[
+  "J and H see the same account and market.",
+  "Try exiting, adjust J's intervention strength, or pick an H candidate.",
+  "J turns risk targets into lots. H retrieves the orders already sized in its menu.",
+  "Both sides use the quotes visible when the orders become active.",
+  "Buy back shorts and sell longs. Closing shorts releases margin.",
+  "Returns are in basis points of starting capital. Use the timeline to revisit a decision."
+];
+const controlLabels=["Target Δ","Target Γ","Target Vega","Intervention","Stress","Margin"];
+const positionsText=a=>Object.entries(a.lots).filter(([,n])=>n!==0).map(([id,n])=>contracts[id].name+" "+signed(n,0)).join(" · ")||"Flat";
+const demoDelta=a=>.16*a.lots.coreC-.008*a.lots.coreP+.18*a.lots.wingC-.07*a.lots.wingP;
+function metersView(a,showDelta=true){
+  const rows=[["Cash",cny(a.cash)],["Margin",cny(margin(a))]];
+  const d=demoDelta(a);
+  return '<div class="meters">'+rows.map(([n,v])=>'<div><span>'+n+'</span><b>'+v+'</b></div>').join("")+'</div>'+
+    (showDelta?'<div class="meter"><span>Portfolio Δ</span><span class="track" aria-hidden="true"><i style="width:'+Math.min(Math.abs(d)*100,100)+'%"></i></span><b>'+signed(d,2)+'</b></div>':'');
+}
+function pipe(id,labels,active){
+  const rail=$(id), centers=[13,38,63,86], previous=Number(rail.dataset.active ?? 0);
+  rail.innerHTML=labels.map((lab,i)=>'<span class="'+(i===active?"hot":i<active?"done":"")+'">'+lab+"</span>").join("")+
+    '<span class="trace-dot" style="--start:'+centers[previous]+'%;--stop:'+centers[active]+'%"></span>';
+  rail.dataset.active=active;
+}
+function tickets(orders,field){
+  if(!orders.length) return '<div class="tickets"><span class="ticket">Hold Current Position</span></div>';
+  return '<div class="tickets">'+orders.map(({id,n},i)=>{
+    const c=contracts[id];
+    return '<div class="ticket" style="--delay:'+i*.1+'s">'+(id.startsWith("core")?"Buy Back ":"Buy ")+c.name+' × '+n+'<span>'+cny(c[field])+' per contract</span></div>';
+  }).join("")+"</div>";
+}
+function laneAt(i,which){
+  const j=which==="J";
+  const current=j?optimizeJ():menu.find(o=>o.id===hChoice);
+  const a=buy(current.orders),final=settle(a);
+  if(i===0) return '<h4>Same Starting Account</h4><p class="hint">'+positionsText(account())+'</p>'+metersView(account());
+  if(i===1&&j){
+    const a=jPresets.balance;
+    return '<h4>'+(jChoice==="exit"?"Close-Only Exit":"Six Continuation Controls")+'</h4>'+
+      '<div class="choices"><button type="button" class="btn mini" data-j="balance" aria-pressed="'+(jChoice==="balance")+'">Continue</button><button type="button" class="btn mini" data-j="exit" aria-pressed="'+(jChoice==="exit")+'">Exit Now</button></div>'+
+      (jChoice==="exit"?"":'<div class="intensity"><label for="j-amount">Intervention Strength</label><input type="range" id="j-amount" min="0" max="1" step=".05" value="'+jAmount+'"><output id="j-amount-val">'+fixed(jAmount)+'</output></div>'+
+      '<div class="chips">'+controlLabels.map((n,k)=>'<span class="chip">'+n+' <b id="ctl-'+k+'">'+fixed([...a.target,jAmount,a.stress,a.margin][k])+'</b></span>').join("")+'</div>');
+  }
+  if(i===1){
+    return '<h4>Choose a Feasible Candidate</h4><div class="candidate-list">'+menu.map(a=>
+      '<button type="button" class="candidate" data-h="'+a.id+'" aria-pressed="'+(a.id===hChoice)+'"'+(a.invalid?' disabled title="No valid ask"':'')+'>'+a.name+'<span>'+(a.invalid?"Masked · No Quote":(a.orders.map(o=>o.n).join(" + ")||"0")+" contracts · "+cny(netCost(a.orders,"quote")))+'</span></button>').join("")+'</div>';
+  }
+  if(i===2) return '<h4>'+(j?(current.continuous?"Continuous Sizing → Whole Contracts":"Close-Only Orders"):"Selected · "+current.name)+'</h4>'+
+    (current.continuous?hints(current.continuous):"")+tickets(current.orders,"quote")+
+    '<p class="hint">Estimated cash outflow '+cny(netCost(current.orders,"quote"))+'</p>';
+  if(i===3) return '<h4>'+(current.orders.length?"Filled at Updated Quotes":"No Trade. Cash Is Unchanged.")+'</h4>'+tickets(current.orders,"fill")+metersView(a);
+  if(i===4){
+    return '<h4>'+(final.closing.length?"Exit Orders Filled":"Already Flat from Active Exit")+'</h4><div class="tickets">'+final.closing.map((o,k)=>'<div class="ticket" style="--delay:'+k*.1+'s">'+(o.n<0?"Buy Back ":"Sell ")+contracts[o.id].name+" × "+Math.abs(o.n)+'</div>').join("")+'</div><p class="hint">Margin released at exit '+cny(margin(a))+'</p>'+metersView(final,false);
+  }
+  const pnl=rounded(final.cash-E0);
+  return '<h4>Net Return</h4><div class="result">'+signed(pnl/E0*10000,3)+' bp</div><div class="chips"><span class="chip">Net P&amp;L <b>'+cny(pnl)+'</b></span><span class="chip">Total fees <b>'+cny(final.fees)+'</b></span></div>'+metersView(final,false);
+}
+function hints(q){
+  return '<p class="hint">Continuous size '+(Array.isArray(q)?q.map(v=>fixed(v)).join(" / "):fixed(q)+" groups")+'</p>';
+}
+const jumpMount=$("replay-jumps");
+jumpMount.innerHTML=timelineLabels.map((name,i)=>'<button type="button" class="btn mini" data-step="'+i+'">'+name+'</button>').join("");
+jumpMount.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(b) modes.replay.seek(Number(b.dataset.step));
+});
+function paintReplay(i){
+  for(const [j,b] of [...jumpMount.children].entries()){
+    if(i===j) b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  }
+  const activity=[0,1,2,3,3,3][i];
+  pipe("j-pipe",["Observe","PPO","Joint Sizing","Execute"],activity);
+  pipe("h-pipe",["Observe","Size Structures","Masked Choice","Execute"],i===1?2:activity);
+  $("j-content").innerHTML='<div class="swaps">'+laneAt(i,"J")+'</div>';
+  $("h-content").innerHTML='<div class="swaps">'+laneAt(i,"H")+'</div>';
+  $("spot-val").textContent=fixed(spots[i]);
+  $("replay-clock").textContent=ticks[i][0]+" · "+timelineLabels[i];
+  $("replay-caption").textContent=notes[i];
+  if(!initializedReplay){priceFrom=i;priceAt=i;initializedReplay=true}
+  else if(previousReplay!==i){priceFrom=priceAt;priceStart=performance.now()}
+  previousReplay=i;
+}
+modes.replay=transport("replay-controls",6,2250,paintReplay);
+modes.replay.refresh();
+$("j-content").addEventListener("click",e=>{
+  const b=e.target.closest("[data-j]");
+  if(!b)return;
+  jChoice=b.dataset.j;modes.replay.seek(1);
+  $("j-content").querySelector('[data-j="'+jChoice+'"]').focus({preventScroll:true});
+});
+$("j-content").addEventListener("input",e=>{
+  if(e.target.id!=="j-amount") return;
+  modes.replay.pause();
+  jAmount=Number(e.target.value);
+  $("j-amount-val").value=fixed(jAmount);
+  $("ctl-3").textContent=fixed(jAmount);
+});
+$("h-content").addEventListener("click",e=>{
+  const b=e.target.closest("[data-h]");
+  if(!b||b.disabled)return;
+  hChoice=b.dataset.h;modes.replay.seek(1);
+  $("h-content").querySelector('[data-h="'+hChoice+'"]').focus({preventScroll:true});
+});
+$("replay-detail").addEventListener("click",()=>{
+  modes.replay.pause();
+  const rows=[["Observe",cny(openingCash),"Marked at mid. Margin used: "+cny(margin(account()))],
+    ["J Fills",cny(buy(optimizeJ().orders).cash),positionsText(buy(optimizeJ().orders))],
+    ["H Fills",cny(buy(menu.find(x=>x.id===hChoice).orders).cash),positionsText(buy(menu.find(x=>x.id===hChoice).orders))]];
+  modal("Illustrative Ledger",'<table><thead><tr><th>Event</th><th>Cash</th><th>Ledger Note</th></tr></thead><tbody>'+rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+'</tbody></table><p>Option quotes are in yuan per contract. The opening sale collects ¥3,700 and pays ¥10 in fees, leaving ¥1,003,690 in cash. Each fill costs ¥1 per contract. Wing orders beyond two contracts incur square-root marginal impact. Net return is calculated from final cash after exit.</p><div class="code-chips">'+link("hedging/core/option_account.py","Account Ledger")+link("hedging/core/replay.py","Replay Driver")+"</div>");
+});
+const pre=[100,100.65,100.5,101.95,101.65,102.8,103.25];
+function drawTape(t) {
+  const el=$("price-line"), w=el.clientWidth,h=el.clientHeight;
+  const ctx=canvasContext(el,w,h);
+  if(!ctx) return;
+  const target=modes.replay.index();
+  const smooth=reduced.matches?1:clamp((t-priceStart)/580,0,1);
+  priceAt=priceFrom+(target-priceFrom)*(1-(1-smooth)**3);
+  const prices=[...pre,...spots];
+  const d=(w-22)/(prices.length-1),yp=v=>h-9-(v-99.4)/(109.2-99.4)*(h-18);
+  const point=i=>[11+i*d,yp(prices[i])];
+  ctx.lineWidth=1;ctx.strokeStyle="#324568";
+  for(const v of [100,103,106,109]) {
+    ctx.beginPath();ctx.moveTo(5,yp(v));ctx.lineTo(w-5,yp(v));ctx.stroke();
+  }
+  ctx.beginPath();prices.forEach((_,i)=>i?ctx.lineTo(...point(i)):ctx.moveTo(...point(i)));ctx.lineWidth=2;ctx.strokeStyle="#5b7597";ctx.stroke();
+  const part=clamp(pre.length+priceAt,0,prices.length-1);
+  const lo=Math.floor(part),hi=Math.min(lo+1,prices.length-1);
+  const x=11+part*d,y=yp(prices[lo]+(prices[hi]-prices[lo])*(part-lo));
+  ctx.beginPath();ctx.moveTo(...point(0));
+  for(let i=1;i<=lo;i++)ctx.lineTo(...point(i));
+  ctx.lineTo(x,y);
+  ctx.strokeStyle="#7be9d9";ctx.lineWidth=3;ctx.stroke();
+  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,"#70ead43b");grad.addColorStop(1,"#70ead400");
+  ctx.lineTo(x,h);ctx.lineTo(11,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();ctx.moveTo(x,7);ctx.lineTo(x,h-5);ctx.strokeStyle="#9bb4d1";ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(x,y,4.3,0,Math.PI*2);ctx.fillStyle="#e1fff8";ctx.fill();
+}
+
+const episodeOrders=[order("wingC",2)];
+const episodeFill=buy(episodeOrders);
+const episodeClose=settle(episodeFill);
+const episodeHold=settle(account());
+const episodeReturn=10000*(episodeClose.cash-E0)/E0;
+const holdReturn=10000*(episodeHold.cash-E0)/E0;
+const lossThreshold=8;
+const toUtility=r=>r-(lossThreshold+Math.max(-r-lossThreshold,0)/.05);
+const reward=toUtility(episodeReturn);
+const holdReward=toUtility(holdReturn);
+const jDeltaUtility=reward-holdReward;
+const v0=-52, v1=-44;
+const bp=v=>signed(v)+" bp";
+const episode=[
+  {time:"10:30:00",name:"Choose",r:"r₀ = 0",title:"Selected Order",value:"Buy 2 Protective Calls"},
+  {time:"10:30:01",name:"Fill",r:"No reward",title:"Filled at the Ask · 2 Contracts",value:"¥212 per contract"},
+  {time:"10:35",name:"Hold",r:"Last decision",title:"Next Decision",value:"Hold Position"},
+  {time:"14:50",name:"Close",r:"Close positions",title:"Cash at Settlement",value:cny(episodeClose.cash)},
+  {time:"14:55",name:"Reward",r:"r₁ = U",title:"Terminal Utility",value:bp(reward)}
+];
+const learners=[
+  {
+    name:"J · Hybrid PPO",badge:"Discrete + Continuous",
+    select:["Continue with six controls","Joint sizing → buy 2 calls"],
+    path:"The same U feeds both decisions",
+    note:"One PPO updates the exit decision, six control distributions, and the value baseline.",
+    credit:[
+      ["Actor · Episode Advantage","U − Vₜ",[bp(reward-v0)+" (buy)",bp(reward-v1)+" (hold)"].join(" / ")],
+      ["Critic · Matched HOLD","U − Uᴴᴼᴸᴰ",bp(jDeltaUtility)]
+    ],
+    update:[
+      ["Actor","Exit / Continue","Continue probability: 80% → 82%","changing"],
+      ["Actor","Six Means and Scales","Joint ratio 1.05","changing"],
+      ["Critic","Relative Value VΔ","Target "+bp(jDeltaUtility),"changing"]
+    ]
+  },
+  {
+    name:"H · Masked MC Policy Gradient + V",badge:"Full Episode · Policy Gradient",
+    select:["Masked Candidate Menu","Selected: buy 2 protective calls"],
+    path:"The same U feeds both decisions",
+    note:"Each decision uses its own value baseline. The policy takes one gradient step per batch.",
+    credit:[
+      ["10:30 · Buy Protection","A₀ "+bp(reward-v0),"U − V₀, V₀ = "+bp(v0)],
+      ["10:35 · Hold","A₁ "+bp(reward-v1),"U − V₁, V₁ = "+bp(v1)]
+    ],
+    update:[
+      ["Actor","Action Probabilities","Positive advantage favors the sampled action","changing"],
+      ["Critic","State Value V","Fit both steps to "+bp(reward),"changing"]
+    ]
+  },
+  {
+    name:"H · Masked PPO",badge:"Full Episode · Clipped Update",
+    select:["Sample the Old Policy","Buy call wing · Old probability: 30%"],
+    path:"The same U feeds both decisions with frozen advantages",
+    note:"This positive-advantage sample stops pushing the actor beyond a ratio of 1.10. The critic still fits terminal utility.",
+    credit:[
+      ["Frozen Advantage A₀",bp(reward-v0),"Terminal U minus old V₀"],
+      ["New vs. Old Action Probability","36% ÷ 30%","Ratio: 1.20 → 1.10 (clip ceiling)"]
+    ],
+    update:[
+      ["Actor","Sample Is Clipped","Actor gradient from this sample is zero","clip"],
+      ["Critic","State Value V","Fit to "+bp(reward),"changing"]
+    ]
+  },
+  {
+    name:"H · Masked Double DQN",badge:"Online Selection · Target Evaluation",
+    select:["Feasible ε-Greedy Action","Buy call wing · Save transition"],
+    path:"U trains the last step. A next-state Q target trains the first.",
+    note:"Online Q selects the next action. Target Q evaluates it and tracks online Q slowly.",
+    credit:[
+      ["10:35 · Terminal Transition","Target "+bp(reward),"Use terminal U directly"],
+      ["10:30 · Bootstrap Target","0 + "+bp(-42),"Online Q selects HOLD. Target Q values it."]
+    ],
+    update:[
+      ["Online Q","Q(state, chosen action)","Fit −52.00 bp toward −42.00 bp","changing"],
+      ["Target Q","Slow Sync","Used in the next bootstrap target","next"]
+    ]
+  },
+  {
+    name:"H · Discrete SAC",badge:"Twin Q Critics · Entropy",
+    select:["Masked Softmax","Buy call wing · Save transition"],
+    path:"U trains the last step. The next menu's soft value trains the first.",
+    note:"Both critics fit one soft target. The actor updates legal-action probabilities using the lower Q and entropy.",
+    credit:[
+      ["Lower Q per Candidate","HOLD −44 / Wing −46","Both critics value the same candidate, in bp"],
+      ["Weighted by Policy Probability","−44.80 bp + Entropy","60% × (−44) + 40% × (−46)"]
+    ],
+    update:[
+      ["Critic 1","Q₁ Fits Soft Target","Estimate each candidate's value","changing"],
+      ["Critic 2","Q₂ Fits Same Target","Use the lower estimate next time","changing"],
+      ["Actor","Feasible Action Probabilities","Lower Q + entropy, τ = 0.04","changing"]
+    ]
+  },
+  {
+    name:"H · Masked QR-DQN",badge:"32 Return Quantiles",
+    select:["Score by Quantile Mean","Buy call wing · Save transition"],
+    path:"All terminal targets equal U. The first step gets the next action's full distribution.",
+    note:"Online mean selects the next action. The target network supplies quantiles for the quantile Huber update.",
+    credit:[
+      ["Last Step","32 × U","All 32 targets equal "+bp(reward)],
+      ["Previous Action","0 + Z_target","Use target quantiles for the highest-online-mean action"]
+    ],
+    update:[
+      ["Quantile Head","Update 32 Predictions","Fit the target distribution with quantile Huber loss","changing"],
+      ["Target Network","Slow Sync","Select actions by mean quantile at deployment","next"]
+    ]
+  }
+];
+const controlsGloss=["Directional exposure","Sensitivity of delta to changes in the underlying","Sensitivity to implied volatility","Willingness to pay for risk adjustment","Weight on adverse scenarios and expiry-pool exposure","Weight on margin usage"];
+let algIndex=0,trainStep=0,trainClock=0;
+const trainTape=$("rl-tape"),stepsMount=$("learn-map");
+stepsMount.innerHTML=episode.map(({time,name})=>'<button type="button"><span class="ep-time">'+time+'</span><span class="ep-label">'+name+'</span><span class="ep-r">·</span></button>').join("");
+const trainNodes=[...stepsMount.children];
+function tiles(entries) {
+  return '<div class="rl-modules">'+entries.map(([name,value,desc,flag],i)=>
+    '<div class="rl-module '+(flag||"")+'" style="--d:'+i*95+'ms"><span class="eyeline">'+name+'</span><strong>'+value+'</strong><small>'+desc+'</small></div>').join("")+'</div>';
+}
+function kpis(rows) {
+  return '<div class="rl-kpis">'+rows.map(([label,value])=>'<span>'+label+' <b>'+value+'</b></span>').join("")+'</div>';
+}
+function deltaBars(before,after) {
+  return '<div class="rl-delta">'+[["Before",before],["After",after]].map(([label,value])=>
+    '<div class="rl-delta-line"><span>'+label+'</span><span class="rl-track" aria-hidden="true"><i style="width:'+Math.abs(value)*100+'%"></i></span><b>'+signed(value)+'</b></div>').join("")+'</div>';
+}
+function quantileBars() {
+  return '<div class="rl-qdist" role="img" aria-label="Illustrative comparison of 32 current and 32 target quantiles from low to high">'+
+    ["Current","Target"].map((label,row)=>'<div class="qrow"><span>'+label+'</span><div class="qbars" aria-hidden="true">'+
+    Array.from({length:32},(_,i)=>{
+      const q=i/31;
+      const h=row?12+82*Math.pow(q,.58):8+86*Math.pow(q,1.42);
+      return '<i style="height:'+h+'%;--d:'+i*13+'ms"></i>';
+    }).join("")+'</div></div>').join("")+'</div>';
+}
+const eventDetails=[
+  ()=>kpis([["Opening Position","Short 5 Calls · Short 5 Puts"],["Opening Cash",cny(openingCash)]]),
+  ()=>kpis([["Cash Outflow",cny(openingCash-episodeFill.cash)],["Cash After Fill",cny(episodeFill.cash)]])+deltaBars(-.76,-.40),
+  ()=>kpis([["Orders","0 Contracts"],["Current Cash",cny(episodeFill.cash)]]),
+  ()=>kpis([["Shorts Closed","10 Contracts"],["Wings Sold","2 Contracts"],["Remaining Position","0 Contracts"]]),
+  ()=>kpis([["Net Return R",bp(episodeReturn)],["Tail Threshold ζ",lossThreshold+" bp"]])
+];
+function updateGraphic(i) {
+  trainStep=i;trainClock=performance.now();
+  const a=learners[algIndex],event=episode[Math.min(i,4)];
+  $("train-board").classList.toggle("h",algIndex>0);
+  $("algo-title").textContent=a.name;
+  $("algo-kind").textContent=a.badge+" · Illustrative Values";
+  trainNodes.forEach((b,j)=>{
+    if(j===i) b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+    b.classList.toggle("complete",j<i);
+    b.classList.toggle("reward-ready",j===4&&i>=4);
+    b.querySelector(".ep-r").textContent=j<=i?episode[j].r:"·";
+  });
+  for(const [id,k] of [["credit-jump",5],["update-jump",6]]) {
+    if(i===k) $(id).setAttribute("aria-current","step");else $(id).removeAttribute("aria-current");
+  }
+  $("rl-path-label").textContent=i<4?"From action to settlement":i===4?"Terminal reward ready":a.path;
+  $("rl-event").innerHTML='<div class="swaps"><h4>'+event.title+'</h4><div class="rl-event-main">'+
+    (i>=4?"<strong>"+event.value+"</strong>":event.value)+'</div>'+eventDetails[Math.min(i,4)]()+'</div>';
+  $("rl-model-title").textContent=i<5?"Record for Training":i===5?"How Reward Feeds Back":"What Gets Updated";
+  let content,caption;
+  if(i===0){
+    content='<div class="rl-memory"><strong>'+a.select[0]+'</strong><div class="rl-path">'+a.select[1]+'</div></div>';
+    caption="Orders and fills stay fixed. Switch learners to compare update rules on the same episode.";
+  } else if(i<5) {
+    const traces=[
+      ["10:30 Action Record","State + buy 2 protective calls","Book the fill · r₀ = 0"],
+      ["10:35 Action Record","State + hold","Save both decisions through settlement"],
+      ["Complete Episode","Two Decisions Recorded","Calculate U from cash after liquidation"],
+      ["Terminal Reward",bp(reward),"Build the learning target before updating"]
+    ];
+    const [title,value,note]=traces[i-1];
+    content='<div class="rl-memory"><span>'+title+'</span><strong>'+value+'</strong><div class="rl-path">'+note+'</div></div>';
+    caption=["","The fill updates the account. The learner updates after the episode.","The policy holds. Scheduled exit and scoring follow.","All positions are closed. Final cash determines net return.","The environment pays U at the end. See how each learner uses it next."][i];
+  }else{
+    content=tiles(i===5?a.credit:a.update)+(algIndex===5&&i===6?quantileBars():"");
+    caption=i===5?a.path.replace(/\.?$/, "."):a.note;
+  }
+  $("learn-graphic").innerHTML='<div class="swaps">'+content+'</div>';
+  $("learn-line").textContent=caption;
+}
+const teach=modes.learning=transport("learn-controls",7,2050,updateGraphic);
+teach.refresh();
+rowButtons("algo-picker",["J Hybrid PPO","H MC PG + V","H PPO","H Double DQN","H Discrete SAC","H QR-DQN"],0,i=>{
+  algIndex=i;teach.refresh();
+});
+trainNodes.forEach((b,i)=>b.addEventListener("click",()=>teach.seek(i)));
+$("credit-jump").addEventListener("click",()=>teach.seek(5));
+$("update-jump").addEventListener("click",()=>teach.seek(6));
+
+function drawTrain(t) {
+  const bounds=trainTape.getBoundingClientRect(),w=bounds.width,h=bounds.height;
+  const ctx=canvasContext($("rl-wire"),w,h);
+  if(!ctx)return;
+  const p=trainNodes.map(b=>{
+    const r=b.getBoundingClientRect();
+    return {l:r.left-bounds.left,r:r.right-bounds.left,x:r.left-bounds.left+r.width/2,y:r.top-bounds.top+r.height/2,base:r.bottom-bounds.top};
+  });
+  const color=algIndex?"#73e6d2":"#baa5ff",amber="#ffcf79";
+  const progress=reduced.matches?1:clamp((t-trainClock)/1050,0,1);
+  function arrow(x,y,angle,stroke) {
+    ctx.fillStyle=stroke;ctx.beginPath();ctx.moveTo(x,y);
+    ctx.lineTo(x-6.4*Math.cos(angle-.50),y-6.4*Math.sin(angle-.50));
+    ctx.lineTo(x-6.4*Math.cos(angle+.50),y-6.4*Math.sin(angle+.50));
+    ctx.closePath();ctx.fill();
+  }
+  function dot(x,y,stroke) {
+    if(reduced.matches)return;
+    ctx.fillStyle=stroke;ctx.shadowBlur=13;ctx.shadowColor=stroke;
+    ctx.beginPath();ctx.arc(x,y,3.45,0,2*Math.PI);ctx.fill();ctx.shadowBlur=0;
+  }
+  for(let j=0;j<4;j++){
+    const start=p[j].r+1,end=p[j+1].l-1,y=p[j].y;
+    const stroke=j<trainStep?(j===3?amber:color):"#546988";
+    ctx.strokeStyle=stroke;ctx.lineWidth=j<trainStep?2.2:1.5;
+    ctx.beginPath();ctx.moveTo(start,y);ctx.lineTo(end,y);ctx.stroke();
+    arrow(end,y,0,stroke);
+    if(trainStep===j+1&&progress<1)dot(start+(end-start)*progress,y,stroke);
+  }
+  if(trainStep<5)return;
+  const arc=(from,to,depth,stroke,f)=>{
+    const a=p[from],b=p[to],x0=a.x,x1=b.x,y=a.base+4,control=y+depth;
+    ctx.strokeStyle=stroke;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x0,y);ctx.quadraticCurveTo((x0+x1)/2,control,x1,y);ctx.stroke();
+    arrow(x1,y,Math.atan2(y-control,(x1-x0)/2),stroke);
+    const amt=clamp(f,0,1);
+    if(f>=0&&f<1)dot(x0+(x1-x0)*amt,y+2*depth*amt*(1-amt),stroke);
+  };
+  arc(4,2,31,amber,progress*1.85);
+  if(algIndex<=2) arc(4,0,60,amber,progress*1.6-.45);
+  else arc(2,0,44,color,progress*2.4-1.24);
+}
+$("learn-detail").addEventListener("click",()=>{
+  teach.pause();
+  const shared='<h4>Shared Demo Episode</h4><p>At 10:30, buy two protective calls. At 10:35, hold. Terminal cash: '+cny(episodeClose.cash)+'. With starting capital of ¥1,000,000, R = '+bp(episodeReturn)+', ζ = 8 bp, α = 95%, and β = 1. Thus U = '+bp(reward)+'.</p><div class="eq">U = R − β × [ζ + max(−R − ζ, 0)/(1−α)]</div><p>The two decision transitions carry rewards r₀ = 0 and r₁ = U. The demo reuses this path to compare update rules. On-policy training uses paths sampled by the current policy and records the original action probabilities.</p>';
+  if(algIndex===0){
+    modal(learners[0].name,shared+
+      '<h4>Two Outputs from One Policy</h4><p>Sample exit or continuation from a Bernoulli distribution. On continuation, sample six controls from a diagonal Gaussian. The fixed convex optimizer converts those controls to orders.</p><div class="eq">Continuation density = p(continue) × f(six controls given continuation)<br>Example ratio = (0.82 × 0.41) / (0.80 × 0.40) ≈ 1.05</div><p>PPO updates the actor with the new-to-old joint likelihood ratio. In this example, the matched HOLD utility is '+bp(holdReward)+', so the relative-value critic fits '+bp(jDeltaUtility)+'. For exit or a continuation state with no effective continuous action, only the branch probability enters the update.</p><table><tbody>'+
+      controlLabels.map((n,k)=>'<tr><th scope="row">'+n+'</th><td>'+controlsGloss[k]+'</td></tr>').join("")+'</tbody></table><div class="code-chips">'+link("hedging/j/actor.py","Actor")+link("hedging/j/effective_probability.py","Joint Likelihood")+link("hedging/j/learner.py","Critic and PPO")+"</div>");
+  }else{
+    const a=algs[algIndex-1];
+    modal(a.title,shared+'<ol>'+a.steps.map(([topic,text])=>'<li><b>'+topic+'.</b> '+text+'</li>').join("")+'</ol><div class="eq">'+a.formula+'</div><div class="code-chips">'+link("hedging/h/learning.py","Five Learners")+link("hedging/h/menu.py","Candidate Menu and Mask")+link("hedging/h/historical.py","Episode Collection")+"</div>");
+  }
+});
+
+let expIndex=0,metric=2;
+const metrics=["Mean Net Return","95% Tail Loss","Composite Score"];
+function experiment() {
+  const e=evidence[expIndex], col=metric+1;
+  const values=e.rows.map(r=>r[col]);
+  const best=metric===1?Math.min(...values):Math.max(...values);
+  const low=Math.min(...values),high=Math.max(...values);
+  $("experiment-chart").innerHTML=e.rows.map(r=>{
+    const v=r[col], span=high===low?1:((metric===1?high-v:v-low)/(high-low));
+    return '<div class="result-row'+(v===best?' win':'')+'"><span class="name">'+r[0]+'</span><span class="track" aria-hidden="true"><i style="width:'+(16+84*span)+'%"></i></span><b aria-label="'+fixed(v,3)+' bp'+(v===best?", best in this group":"")+'">'+fixed(v,3)+"</b></div>";
+  }).join("")+'<p class="short-note" style="margin-top:.25rem">Units: bp. Longer bars indicate better performance within this experiment.</p>';
+  $("experiment-note").textContent=[
+    "44 historical development requests. Each policy is compared with its own initialization.",
+    "10,000 simulated paths. J and H use simplified policies for this experiment.",
+    "10,000 simulated paths and three training seeds. The fixed maximum-protection rule scored −42.335 bp."
+  ][expIndex];
+}
+rowButtons("experiment-picker",["Historical J · 44","Simulated J/H · 10k","Five H Learners"],expIndex,i=>{expIndex=i;experiment()});
+rowButtons("metric-picker",metrics,metric,i=>{metric=i;experiment()});
+experiment();
+$("results-detail").addEventListener("click",()=>{
+  const e=evidence[expIndex];
+  modal(e.title,"<p>"+e.body+'</p><table><thead><tr><th>Method</th><th>Mean Net Return</th><th>Tail Loss</th><th>Composite Score</th></tr></thead><tbody>'+
+    e.rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(v=>"<td>"+fixed(v,3)+"</td>").join("")+"</tr>").join("")+'</tbody></table><p>'+e.note+'</p><div class="code-chips">'+e.refs.map(([p,t])=>link(p,t)).join("")+"</div>");
+});
+const handoffLinks=[["hedging/h/menu.py","menu.py"],["hedging/h/learning.py","learning.py"],["hedging/h/historical.py","historical.py"],["hedging/h/archive.py","archive.py"],["hedging/core/README.md","Replay Format"]];
+$("handoff-code").innerHTML=handoffLinks.map(([path,text])=>link(path,text)).join("");
+$("handoff-list").addEventListener("change",()=>{
+  $("check-status").textContent=$("handoff-list").querySelectorAll("input:checked").length+" / 5 complete";
+});
+$("handoff-detail").addEventListener("click",()=>{
+  modal("Team H Handoff Steps",'<ol><li><b>Trace one candidate.</b> Read menu.py and trace how a candidate selects legs, sizes the order, checks funding, and receives its action mask.</li><li><b>Load full historical option chains.</b> Load contracts, as-of quotes, IV and Greeks, and historical funding rules for fixed samples. Enumerate small accounts to verify integer quantities and isolated previews.</li><li><b>Replay full episodes.</b> Start with HOLD and a fixed hedge. Check quote activation, overnight events, scheduled exit, and settlement.</li><li><b>Compare all five learners.</b> Match training requests, menus, fees, budgets, and seeds. Save policy updates, executions, and ledger traces.</li><li><b>Run a held-out matched evaluation.</b> Select on validation, freeze policies, and compare J, H, HOLD, and a feasible delta hedge on common test requests. Report net return, CVaR, trading costs, and residual positions.</li></ol><div class="code-chips">'+handoffLinks.map(([p,t])=>link(p,t)).join("")+link("README.md","Project README")+"</div>");
+});
+
+function keyControls(e) {
+  if(e.altKey||e.ctrlKey||e.metaKey||$("detail").open||e.target.closest("button,a,input,select,textarea"))return;
+  if(e.key===" "&&modes[scene]){e.preventDefault();modes[scene].toggle()}
+  if(e.key==="ArrowLeft"&&modes[scene]){e.preventDefault();modes[scene].back()}
+  if(e.key==="ArrowRight"&&modes[scene]){e.preventDefault();modes[scene].next()}
+}
+document.addEventListener("keydown",keyControls);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)modes[scene]?.pause()});
+let lastFrame=0;
+function animate(t) {
+  if(t-lastFrame>=27) {
+    if(scene==="flow") wireCanvas(t);
+    if(scene==="replay") drawTape(t);
+    if(scene==="learning") drawTrain(t);
+    lastFrame=t;
+  }
+  requestAnimationFrame(animate);
+}
+showScene(location.hash.slice(1),false,false);
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
