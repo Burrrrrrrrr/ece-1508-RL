@@ -1,16 +1,22 @@
 # Dynamic option hedging · V3
 
-[Open the standalone notebook](Dynamic_Hedging_V3_Final.ipynb) · [Open in Colab](https://colab.research.google.com/github/Burrrrrrrrr/ece-1508-RL/blob/main/experiments/v3/Dynamic_Hedging_V3_Final.ipynb)
+**[Read the full experiment report and all 11 plots](report/README.md)** · [Results notebook](V3_Experiment_Record.ipynb)
+
+The report covers 50,000 shared simulated requests and five training seeds. All charts and tables are visible in the browser. The results notebook also contains the data tables needed to redraw them on a CPU. Neither option requires the original archive or a training run.
+
+[Training notebook](Dynamic_Hedging_V3_Final.ipynb) · [Open the training notebook in Colab](https://colab.research.google.com/github/Burrrrrrrrr/ece-1508-RL/blob/main/experiments/v3/Dynamic_Hedging_V3_Final.ipynb)
 
 This experiment compares six policies on the same simulated option portfolios. J Hybrid PPO chooses a voluntary exit or six controls for a convex sizing problem. Five H policies select legal trades from a menu. These are Masked Monte Carlo with a value baseline, Masked PPO, Double DQN, Discrete SAC and QR-DQN.
 
-## Review an existing run on CPU
+## Rebuild the original figures from a training export
+
+If you have the original archive and want to reproduce the training notebook's ten figures, use the following steps. The [results notebook](V3_Experiment_Record.ipynb) adds the eleventh figure on behavior by seed.
 
 1. Keep `RUN_TRAINING = False`, the default. Use the combined `HD_V3_results.zip` exported by the training run. The individual seed backups lack the final paired tables.
 2. In Colab, run all cells and select the ZIP when prompted. In Jupyter, place the archive beside the notebook, in Downloads, or set `RESULTS_ZIP` to its location.
 3. Inspect the ranking, paired intervals, exit comparisons, validation curves and learning diagnostics. The notebook prints a fresh output directory containing ten PNG files and a multi-page PDF.
 
-This mode uses Python 3.11+, IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables from the archive. It requires neither model weights nor a GPU. The public repository contains the experiment code. The results archive is distributed separately.
+This mode uses Python 3.11+, IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables from the archive. It requires neither model weights nor a GPU. Model weights and individual test rows remain in the separate training export.
 
 ## Run a new experiment
 
