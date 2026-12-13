@@ -1,4 +1,9 @@
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+.env
 .ipynb_checkpoints/
 hd_v3_review_*/
 hd_v3_train_*/

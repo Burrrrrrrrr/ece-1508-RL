@@ -28,7 +28,9 @@ All policies face the same simulated requests, execution rules and risk checks.
 | Train from scratch | Choose an NVIDIA A100 runtime. Set `RUN_TRAINING = True` and run all cells. No input archive is needed. | Check the simulator, tune J, fit five seeds, lock checkpoints, evaluate on fresh requests and export archives. The reference run took about two hours on an A100 with 80 GB. |
 
 **Local Jupyter.** Use Python 3.11+ with IPython, NumPy, pandas and Matplotlib.
-For review, put the ZIP in the working directory or Downloads, or set `RESULTS_ZIP` below.
+For review in a clone, keep the two notebooks together. The default reads the tables
+embedded in `V3_Experiment_Record.ipynb` if the local ZIP is absent. To review a
+different export, set `RESULTS_ZIP` to its path.
 Training also needs a CUDA build of PyTorch, NVRTC, SciPy, CVXPY and Clarabel.
 In Colab, the setup cell installs missing analysis or solver packages for training.
 For local training from the source directory, use `python -Bu final.py --train`.
@@ -167,6 +169,7 @@ archives the results.""",
 ]
 
 REVIEW = """\
+import base64
 from collections import Counter
 from contextlib import contextmanager
 from io import BytesIO
@@ -177,6 +180,15 @@ import stat
 def open_results_archive(path):
     path = Path(path).expanduser()
     if path == Path("HD_V3_results.zip") and not path.is_file():
+        for folder in (Path.cwd(), Path("experiments/v3")):
+            record = folder / "V3_Experiment_Record.ipynb"
+            if record.is_file():
+                print("Reading embedded tables from", record)
+                meta = json.loads(record.read_text(encoding="utf-8"))["metadata"]
+                payload = base64.b64decode(meta["hd_v3_records"]["payload"])
+                with zipfile.ZipFile(BytesIO(payload)) as archive:
+                    yield archive
+                return
         path = Path.home() / "Downloads" / path.name
     if path.is_file():
         print("Reading", path)
@@ -210,9 +222,10 @@ def read_plot_inputs(archive, root):
     ]
     required += [f"analysis/{name}.csv" for name in ("overall", "primary", "by_seed", "subgroups")]
     counts = Counter(archive.namelist())
+    prefix = "results/" if "results/training/11.csv" in counts else ""
     limit = 8 * 1024 * 1024  # Largest CSV in the reference run is under 3 MiB.
     for relative in required:
-        name = "results/" + relative
+        name = prefix + relative
         if counts[name] != 1:
             raise ValueError(f"Missing or duplicate CSV in results ZIP: {name}")
         info = archive.getinfo(name)

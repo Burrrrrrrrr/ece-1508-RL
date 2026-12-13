@@ -167,6 +167,7 @@ def verify(p, out):
     require(end[:, 9] == elapsed, "trading minutes")
     cash_gap = money(end[:, 6], expected_cash, "final cash")
     cost_gap = money(end[:, 7], total_cost, "total friction")
+    money(out["cost_bp"].reshape(B), 1e4 * total_cost / c, "exported cost bp")
     net_gap = money(out["net_bp"].reshape(B), 1e4 * (expected_cash - c) / c, "net bp")
 
     counts = dict(

@@ -8,15 +8,25 @@ The report covers 50,000 shared simulated requests and five training seeds. All 
 
 This experiment compares six policies on the same simulated option portfolios. J Hybrid PPO chooses a voluntary exit or six controls for a convex sizing problem. Five H policies select legal trades from a menu. These are Masked Monte Carlo with a value baseline, Masked PPO, Double DQN, Discrete SAC and QR-DQN.
 
-## Rebuild the original figures from a training export
+## Rebuild the original figures on CPU
 
-If you have the original archive and want to reproduce the training notebook's ten figures, use the following steps. The [results notebook](V3_Experiment_Record.ipynb) adds the eleventh figure on behavior by seed.
+Install the [project requirements](../../requirements.txt) and open the training notebook in Jupyter. It draws the ten figures from the original run. The [results notebook](V3_Experiment_Record.ipynb) adds an eleventh figure on behavior by seed.
 
-1. Keep `RUN_TRAINING = False`, the default. Use the combined `HD_V3_results.zip` exported by the training run. The individual seed backups lack the final paired tables.
-2. In Colab, run all cells and select the ZIP when prompted. In Jupyter, place the archive beside the notebook, in Downloads, or set `RESULTS_ZIP` to its location.
+1. Keep `RUN_TRAINING = False` and run all cells. A local clone includes both notebooks. In the absence of a local ZIP the training notebook reads the embedded tables from its neighbor.
+2. To inspect a different run, set `RESULTS_ZIP` to the combined `HD_V3_results.zip`. In a standalone Colab session, upload the results notebook into the working directory or select the combined ZIP when prompted. Individual seed backups lack the final paired tables.
 3. Inspect the ranking, paired intervals, exit comparisons, validation curves and learning diagnostics. The notebook prints a fresh output directory containing ten PNG files and a multi-page PDF.
 
-This mode uses Python 3.11+, IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables from the archive. It requires neither model weights nor a GPU. Model weights and individual test rows remain in the separate training export.
+This mode uses IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables and runs on CPU. Model weights and individual test rows remain in the separate training export.
+
+## Recorded run and current code
+
+The [original source and figures](https://github.com/Burrrrrrrrr/ece-1508-RL/tree/d713dc4812186a7e1cf2c60c6fd85aa077ea6592/experiments/v3) document the A100 run. The report and results notebook preserve that run. Current code includes three subsequent changes, covered by [CPU tests](../../tests).
+
+- Resumed test blocks must match the selected and last weights, evaluation code, protocol, block allocation and saved data. A change invalidates the cached block. Use a fresh output directory when changing a training configuration.
+- Peak margin now covers the opening, post-fill positions and active minute checks through the first risk stop. The recorded run used only opening and post-fill snapshots for this diagnostic. Its minute-level stop checks were active.
+- The audit now checks exported trading costs in basis points directly against independently reconstructed cash costs.
+
+The archived scores have not been recomputed with this revision. Reviewing the embedded data redraws stored aggregates. A fresh A100 run generates new per-path records and performs the full numerical and statistical checks.
 
 ## Run a new experiment
 

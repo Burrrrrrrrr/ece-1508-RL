@@ -209,7 +209,13 @@ def economics(p, out):
     fills = changed & nonexit
     margin = (p["fill_margin"] * (-post).relu()).sum(-1)
     opening = (p["margin"][0] * (-before[0]).relu()).sum(-1)
-    peak = (margin * valid).amax(0).maximum(opening) / p["capital"]
+    # Include the first risk-stop mark but no quotes after liquidation.
+    stop = out["evidence"][..., 6]
+    count = torch.where(stop > 0, stop, p["risk_count"])
+    live = valid[..., None] & (torch.arange(5, device=post.device) < count[..., None])
+    marks = (p["risk_margin"] * (-post).relu().unsqueeze(2)).sum(-1)
+    minute_peak = marks.masked_fill(~live, 0).amax((0, 2))
+    peak = (margin * valid).amax(0).maximum(minute_peak).maximum(opening) / p["capital"]
     end = out["final"]
     x = torch.stack(
         (

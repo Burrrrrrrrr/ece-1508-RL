@@ -2,6 +2,7 @@
 
 import argparse
 import gc
+import hashlib
 import json
 import traceback
 import zipfile
@@ -51,9 +52,39 @@ from fit import inference, train, tune, validation
 from rollout import clocks
 
 
+def evaluation_id(root, plan, params, locked):
+    """Bind resumed test blocks to the protocol, evaluator and actual fitted weights."""
+    settings = dict(protocol=V3, plan=plan, j_params=params, chosen=locked)
+    digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode())
+    for source in sorted(Path(__file__).parent.glob("*.py")):
+        if source.name != "build_notebook.py":
+            digest.update(source.name.encode())
+            digest.update(source.read_bytes())
+    for seed, choices in sorted(locked.items()):
+        for step in sorted(set(choices.values()) | {V3["batches"]}):
+            path = root / "weights" / f"{seed}_{step:03}.pt"
+            digest.update(path.name.encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def reusable_block(path, audit_path, expected):
+    if not path.is_file() or not audit_path.is_file():
+        return False
+    record = read(audit_path)
+    return all(record.get(k) == v for k, v in expected.items()) and (
+        record.get("data_sha256") == hashlib.sha256(path.read_bytes()).hexdigest()
+    )
+
+
 def test(root, plan, params):
     locked = {s: read(root / "validation" / f"{s}.json")["selected"] for s in SEEDS}
-    save(root / "locked.json", dict(j_params=params, chosen=locked))
+    # The statistics reader consumes every NPZ in this directory.
+    expected = {f"{block}.npz" for block, _ in plan["test"]}
+    if any(p.name not in expected for p in (root / "test").glob("*.npz")):
+        raise ValueError("Unexpected test blocks. Start in a fresh results directory.")
+    run_id = evaluation_id(root, plan, params, locked)
+    save(root / "locked.json", dict(j_params=params, chosen=locked, run_id=run_id))
     models = {}
     for s, which in locked.items():
         last = load(root / "weights" / f"{s}_{V3['batches']:03}.pt")
@@ -67,7 +98,8 @@ def test(root, plan, params):
         path = root / "test" / f"{block}.npz"
         audit_path = root / "test_audit" / f"{block}.json"
         processed += n
-        if path.exists() and audit_path.exists():
+        signature = dict(run_id=run_id, block=block, kept=n, generated=plan["eval_batch"])
+        if reusable_block(path, audit_path, signature):
             continue
         p, pack = tape(plan["eval_batch"], block)
         audit = {}
@@ -96,7 +128,8 @@ def test(root, plan, params):
                 np.savez(h, **data)
 
         atomic(path, write)
-        save(audit_path, dict(block=block, kept=n, generated=plan["eval_batch"], audit=audit))
+        save(audit_path, dict(**signature, audit=audit,
+                              data_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         log(
             root,
             "test",
