@@ -1,4 +1,4 @@
-"""Build the standalone V3 notebook from the adjacent, reviewed Python modules.
+"""Build the standalone V3 notebook from the maintained Python modules in src/.
 
 Run python build_notebook.py to regenerate it, or pass --check to verify the
 committed notebook. Building uses only the Python standard library. It never
@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SOURCE = HERE.parents[1] / "src"
 NOTEBOOK = HERE / "Dynamic_Hedging_V3_Final.ipynb"
 
 INTRO = """\
@@ -361,7 +362,7 @@ def build():
     for key, title, description, modules in SECTIONS:
         add("markdown", key, f"## {title}\n\n{description}\n")
         for name in modules.split():
-            path = HERE / f"{name}.py"
+            path = SOURCE / f"{name}.py"
             source = path.read_text(encoding="utf-8")
             compile(source, path.name, "exec")
             header = f'%%writefile "{{WORK_DIR}}/{path.name}"\n'

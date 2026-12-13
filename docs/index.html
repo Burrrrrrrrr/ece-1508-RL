@@ -304,14 +304,14 @@ function rowButtons(id,items,active,callback) {
   };
 }
 const flow = [
-  ["Set Protocol","Choose independent streams","Simulation settings, batch sizes and five training seeds.","Allocate independent requests to development, training, validation and testing.","A common schedule for every learner and benchmark.",[["experiments/v3/design.py","Experiment design"]]],
-  ["Simulate Markets","Sample matched requests","Six product families, 11 products and five horizons.","Generate prices, smiles and liquidity, then select long or short pairs and capital.","Shared simulated quotes and opening requests for J, H and the benchmarks.",[["experiments/v3/market.py","Market generator"]]],
-  ["Open Positions","Build the opening account","Opening call and put, initial capital, execution costs and margin.","Size the position within the funding limits, including the first leg. Unfunded requests keep zero returns.","Cash, fees and signed positions in the core pair.",[["experiments/v3/engine.py","Opening and screening"]]],
-  ["Build Features","Observe current information","Simulated option prices, Greeks, spread, depth and position history.","Combine 21 account and risk fields, two market signals and eight features per option.","71 shared inputs for six contracts.",[["experiments/v3/engine.py","Observations"]]],
-  ["Shared Replay","Align prices and account state","Current account and time-ordered simulated market events.","Each method runs its own account on the same market path. The policy can act every five trading minutes.","An observation and eligible choices at each live decision.",[["experiments/v3/rollout.py","Episode runner"]]],
-  ["J/H Hedging","Choose a decision path","The current observation, portfolio and trading limits.","J can exit or supply six controls for joint sizing. H sees five preview fields for each of 16 action IDs and picks a feasible target.","Integer target lots or an exit instruction.",[["experiments/v3/solver.py","J sizing"],["experiments/v3/engine.py","H menu"]]],
-  ["Execute and Settle","Book fills and assess risk","Target lots, updated quotes and available funds.","Recheck trades one second later. Monitor risk every minute. Repeat until an exit, stop or the final 14:50:01 deadline.","Net return after costs and a reward relative to matched HOLD.",[["experiments/v3/engine.py","Execution"],["experiments/v3/ledger.py","Ledger checks"]]],
-  ["Train and Evaluate","Learn from the full episode","512 batches of 512 requests per seed, shared across policies.","Compare checkpoints on 8,192 validation requests. Freeze the selected policies and evaluate 50,000 new requests.","Paired comparisons of net return, tail loss and trading cost.",[["experiments/v3/learning.py","Learners"],["experiments/v3/statistics_v3.py","Scoring"],["experiments/v3/report/README.md","Results"]]]
+  ["Set Protocol","Choose independent streams","Simulation settings, batch sizes and five training seeds.","Allocate independent requests to development, training, validation and testing.","A common schedule for every learner and benchmark.",[["src/design.py","Experiment design"]]],
+  ["Simulate Markets","Sample matched requests","Six product families, 11 products and five horizons.","Generate prices, smiles and liquidity, then select long or short pairs and capital.","Shared simulated quotes and opening requests for J, H and the benchmarks.",[["src/market.py","Market generator"]]],
+  ["Open Positions","Build the opening account","Opening call and put, initial capital, execution costs and margin.","Size the position within the funding limits, including the first leg. Unfunded requests keep zero returns.","Cash, fees and signed positions in the core pair.",[["src/engine.py","Opening and screening"]]],
+  ["Build Features","Observe current information","Simulated option prices, Greeks, spread, depth and position history.","Combine 21 account and risk fields, two market signals and eight features per option.","71 shared inputs for six contracts.",[["src/engine.py","Observations"]]],
+  ["Shared Replay","Align prices and account state","Current account and time-ordered simulated market events.","Each method runs its own account on the same market path. The policy can act every five trading minutes.","An observation and eligible choices at each live decision.",[["src/rollout.py","Episode runner"]]],
+  ["J/H Hedging","Choose a decision path","The current observation, portfolio and trading limits.","J can exit or supply six controls for joint sizing. H sees five preview fields for each of 16 action IDs and picks a feasible target.","Integer target lots or an exit instruction.",[["src/solver.py","J sizing"],["src/engine.py","H menu"]]],
+  ["Execute and Settle","Book fills and assess risk","Target lots, updated quotes and available funds.","Recheck trades one second later. Monitor risk every minute. Repeat until an exit, stop or the final 14:50:01 deadline.","Net return after costs and a reward relative to matched HOLD.",[["src/engine.py","Execution"],["src/ledger.py","Ledger checks"]]],
+  ["Train and Evaluate","Learn from the full episode","512 batches of 512 requests per seed, shared across policies.","Compare checkpoints on 8,192 validation requests. Freeze the selected policies and evaluate 50,000 new requests.","Paired comparisons of net return, tail loss and trading cost.",[["src/learning.py","Learners"],["src/statistics_v3.py","Scoring"],["experiments/v3/report/README.md","Results"]]]
 ];
 
 const algs = [
@@ -686,7 +686,7 @@ $("replay-detail").addEventListener("click",()=>{
   const rows=[["Observe",cny(openingCash),"Marked at mid. Margin used: "+cny(margin(account()))],
     ["J Fills",cny(buy(optimizeJ().orders).cash),positionsText(buy(optimizeJ().orders))],
     ["H Fills",cny(buy(menu.find(x=>x.id===hChoice).orders).cash),positionsText(buy(menu.find(x=>x.id===hChoice).orders))]];
-  modal("Illustrative Ledger",'<table><thead><tr><th>Event</th><th>Cash</th><th>Ledger Note</th></tr></thead><tbody>'+rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+'</tbody></table><p>Option quotes are in yuan per contract. The opening sale collects ¥3,700 and pays ¥10 in fees, leaving ¥1,003,690 in cash. Each fill costs ¥1 per contract. Wing orders beyond two contracts incur square-root marginal impact. Net return is calculated from final cash after exit.</p><div class="code-chips">'+link("experiments/v3/ledger.py","Account Ledger")+link("experiments/v3/rollout.py","Replay Driver")+"</div>");
+  modal("Illustrative Ledger",'<table><thead><tr><th>Event</th><th>Cash</th><th>Ledger Note</th></tr></thead><tbody>'+rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+'</tbody></table><p>Option quotes are in yuan per contract. The opening sale collects ¥3,700 and pays ¥10 in fees, leaving ¥1,003,690 in cash. Each fill costs ¥1 per contract. Wing orders beyond two contracts incur square-root marginal impact. Net return is calculated from final cash after exit.</p><div class="code-chips">'+link("src/ledger.py","Account Ledger")+link("src/rollout.py","Replay Driver")+"</div>");
 });
 const pre=[100,100.65,100.5,101.95,101.65,102.8,103.25];
 function drawTape(t) {
@@ -953,10 +953,10 @@ $("learn-detail").addEventListener("click",()=>{
   if(algIndex===0){
     modal(learners[0].name,shared+
       '<h4>Two Outputs from One Policy</h4><p>Sample exit or continuation from a Bernoulli distribution. On continuation, sample six controls from a diagonal Gaussian. The fixed convex optimizer converts those controls to orders.</p><div class="eq">Continuation density = p(continue) × f(six controls given continuation)<br>Example ratio = (0.82 × 0.41) / (0.80 × 0.40) ≈ 1.05</div><p>PPO updates the actor with the new-to-old joint likelihood ratio. The critic fits the same paired reward as H. On exit, only the branch probability enters the update.</p><table><tbody>'+
-      controlLabels.map((n,k)=>'<tr><th scope="row">'+n+'</th><td>'+controlsGloss[k]+'</td></tr>').join("")+'</tbody></table><div class="code-chips">'+link("experiments/v3/learning.py","Actor")+link("experiments/v3/solver.py","Convex Sizing")+link("experiments/v3/fit.py","Training")+"</div>");
+      controlLabels.map((n,k)=>'<tr><th scope="row">'+n+'</th><td>'+controlsGloss[k]+'</td></tr>').join("")+'</tbody></table><div class="code-chips">'+link("src/learning.py","Actor")+link("src/solver.py","Convex Sizing")+link("src/fit.py","Training")+"</div>");
   }else{
     const a=algs[algIndex-1];
-    modal(a.title,shared+'<ol>'+a.steps.map(([topic,text])=>'<li><b>'+topic+'.</b> '+text+'</li>').join("")+'</ol><div class="eq">'+a.formula+'</div><div class="code-chips">'+link("experiments/v3/learning.py","Five Learners")+link("experiments/v3/engine.py","Candidate Menu and Mask")+link("experiments/v3/rollout.py","Episode Collection")+"</div>");
+    modal(a.title,shared+'<ol>'+a.steps.map(([topic,text])=>'<li><b>'+topic+'.</b> '+text+'</li>').join("")+'</ol><div class="eq">'+a.formula+'</div><div class="code-chips">'+link("src/learning.py","Five Learners")+link("src/engine.py","Candidate Menu and Mask")+link("src/rollout.py","Episode Collection")+"</div>");
   }
 });
 
@@ -981,7 +981,7 @@ $("results-detail").addEventListener("click",()=>{
   modal(e.title,"<p>"+e.body+'</p><table><thead><tr><th>Method</th><th>Mean Net Return</th><th>Tail Loss</th><th>Composite Score</th></tr></thead><tbody>'+
     e.rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(v=>"<td>"+fixed(v,2)+"</td>").join("")+"</tr>").join("")+'</tbody></table><p>'+e.note+'</p><div class="code-chips">'+e.refs.map(([p,t])=>link(p,t)).join("")+"</div>");
 });
-const handoffLinks=["engine.py","learning.py","rollout.py","statistics_v3.py"].map(n=>["experiments/v3/"+n,n]);
+const handoffLinks=["engine.py","learning.py","rollout.py","statistics_v3.py"].map(n=>["src/"+n,n]);
 $("handoff-code").innerHTML=handoffLinks.map(([path,text])=>link(path,text)).join("");
 $("handoff-list").addEventListener("change",()=>{
   $("check-status").textContent=$("handoff-list").querySelectorAll("input:checked").length+" / 5 complete";

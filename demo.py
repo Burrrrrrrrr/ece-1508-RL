@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "experiments" / "v3"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 import engine
 import market
 import solver

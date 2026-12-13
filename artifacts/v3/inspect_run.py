@@ -11,7 +11,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-sys.path.insert(0, str(HERE.parents[1] / "experiments" / "v3"))
+sys.path.insert(0, str(HERE.parents[1] / "src"))
 import engine
 import learning
 

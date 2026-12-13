@@ -6,7 +6,7 @@ V3 asks how to manage an option position after entry. **J** learns which risks t
 
 ## Follow one account
 
-The [market generator](../experiments/v3/market.py) assigns six contracts in a fixed order. Positive quantities are long and negative quantities are short.
+The [market generator](../src/market.py) assigns six contracts in a fixed order. Positive quantities are long and negative quantities are short.
 
 | Slots | Contracts | Role |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Let **g** denote the number of funded opening pairs. With ten short pairs, the p
 
 ### What the policies observe
 
-Every five trading minutes the [engine](../experiments/v3/engine.py) supplies 71 scaled inputs. There are 21 account, contract, time and risk fields, the five-minute log return and trailing volatility, plus eight fields per leg. These cover inventory, moneyness, relative premium, Delta, implied volatility, relative half-spread, depth and margin.
+Every five trading minutes the [engine](../src/engine.py) supplies 71 scaled inputs. There are 21 account, contract, time and risk fields, the five-minute log return and trailing volatility, plus eight fields per leg. These cover inventory, moneyness, relative premium, Delta, implied volatility, relative half-spread, depth and margin.
 
 H also sees five values per action, bringing its total to 151. The previews show eligibility, estimated cost and resulting Delta, Vega and margin at current quotes. The engine masks infeasible proposals and duplicate targets after their first occurrence. Neither policy sees future fills or the eventual HOLD return.
 
@@ -34,7 +34,7 @@ Fills incur half-spread, fees and additional impact beyond displayed depth. Minu
 
 ## J · Hybrid PPO and joint sizing
 
-One [actor](../experiments/v3/learning.py) chooses exit or continuation. Only continuation uses six continuous controls, each bounded between −1 and 1. PPO scores the joint decision. Gradients update the actor without differentiating through the [solver](../experiments/v3/solver.py).
+One [actor](../src/learning.py) chooses exit or continuation. Only continuation uses six continuous controls, each bounded between −1 and 1. PPO scores the joint decision. Gradients update the actor without differentiating through the [solver](../src/solver.py).
 
 | Control | Meaning in the sizing objective |
 | --- | --- |
@@ -49,7 +49,7 @@ The first three targets equal twice their respective controls. A zero Delta targ
 
 ## H · Masked discrete decisions
 
-The [menu](../experiments/v3/engine.py) recomputes the following targets at each decision. Paired IDs follow the order shown.
+The [menu](../src/engine.py) recomputes the following targets at each decision. Paired IDs follow the order shown.
 
 | ID | Proposed adjustment |
 | --- | --- |
@@ -67,7 +67,7 @@ Monte Carlo policy gradient with a value baseline and masked PPO learn from comp
 
 ## Training reward and evaluation
 
-Intermediate rewards are zero. Let $r$ and $h$ be net returns in basis points for the policy and HOLD on the same path. With $d(x)=\max(-x-\zeta,0)$, the [terminal reward](../experiments/v3/learning.py) is
+Intermediate rewards are zero. Let $r$ and $h$ be net returns in basis points for the policy and HOLD on the same path. With $d(x)=\max(-x-\zeta,0)$, the [terminal reward](../src/learning.py) is
 
 $$
 G = \frac{r-h-20[d(r)-d(h)]}{100}.
@@ -75,6 +75,6 @@ $$
 
 The penalty emphasizes losses beyond a shared threshold. After scoring each batch, the learner moves the threshold 10% toward the batch’s 95th percentile of losses.
 
-[Evaluation](../experiments/v3/statistics_v3.py) subtracts the mean loss in the worst 5% of paths from mean net return for each trained policy, then averages scores across five seeds. All 50,000 shared requests count, including unfunded requests with zero return.
+[Evaluation](../src/statistics_v3.py) subtracts the mean loss in the worst 5% of paths from mean net return for each trained policy, then averages scores across five seeds. All 50,000 shared requests count, including unfunded requests with zero return.
 
 The paths are simulated. Early exits and position reductions can improve scores by shortening exposure. A higher score alone cannot tell us whether the improvement came from better hedge sizing or earlier exits.

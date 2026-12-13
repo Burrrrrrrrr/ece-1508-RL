@@ -1,6 +1,6 @@
 # Fitted models and experiment data
 
-[Project setup](../../README.md) · [Maintained code](../../experiments/v3/) · [Results and figures](../../experiments/v3/report/) · [Checkpoint selections](results/locked.json)
+[Project setup](../../README.md) · [Maintained code](../../src/) · [Results and figures](../../experiments/v3/report/) · [Checkpoint selections](results/locked.json)
 
 The [results](results/) and [source](source/) folders contain all 207 files from the final Colab export, `HD_V3_results.zip`. The export occupies about 486 MiB unpacked. A normal Git clone includes the files. No Git LFS, separate download or GPU is needed to inspect them.
 
@@ -55,7 +55,7 @@ Each [checkpoint](results/weights/) is a PyTorch dictionary containing the eight
 | [Test](results/test/) · [test audits](results/test_audit/) | 25 paired blocks, each with an audit. The first 24 contain 2,048 requests each and the last contains 848. Of 50,000 simulated requests, 48,616 opened positions. |
 | [Analysis](results/analysis/) · [plots](results/plots/) | Scores, paired comparisons, subgroups, ten training-run figures and their combined PDF |
 | [Local checks](local_audit/) | Subsequent verification, parameter diagnostics and the additional behavior figure. Kept separate from the Colab run. |
-| [Original source](source/) | The 21 source files written by the original Colab session. Use the [maintained implementation](../../experiments/v3/) for a new run. |
+| [Original source](source/) | The 21 source files written by the original Colab session. Use the [maintained implementation](../../src/) for a new run. |
 
 Each NPZ contains a `meta` matrix with one row per request. Use the pair `(block, lane)` to match outcomes. For example, `h_11` and `j_11` contain the two selected PPO policies for seed 11. The keys `hold`, `delta` and `fixed` contain shared benchmarks. Prefix `last_` indicates batch 512. The `je` and `he` series replay exit signals only and do not have independent weights.
 

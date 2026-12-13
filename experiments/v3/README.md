@@ -1,4 +1,6 @@
-# Dynamic option hedging · V3
+# V3 notebooks and experiment protocol
+
+[Project home](../../README.md) · [Maintained source](../../src/README.md) · [Weights and test outcomes](../../artifacts/v3/README.md)
 
 **[Read the full experiment report and all 11 plots](report/README.md)** · [Results notebook](V3_Experiment_Record.ipynb)
 
@@ -20,7 +22,7 @@ This mode uses IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables and
 
 ## Recorded run and current code
 
-The [original source and figures](https://github.com/Burrrrrrrrr/ece-1508-RL/tree/d713dc4812186a7e1cf2c60c6fd85aa077ea6592/experiments/v3) document the A100 run. The report and results notebook preserve that run. Current code includes three subsequent changes, covered by [CPU tests](../../tests).
+The [original source](../../artifacts/v3/source/) and [recorded figures](report/figures/) document the A100 run. The report and results notebook preserve that run. The [maintained modules](../../src/) include three subsequent changes, covered by [CPU tests](../../tests).
 
 - Resumed test blocks must match the selected and last weights, evaluation code, protocol, block allocation and saved data. A change invalidates the cached block. Use a fresh output directory when changing a training configuration.
 - Peak margin now covers the opening, post-fill positions and active minute checks through the first risk stop. The recorded run used only opening and post-fill snapshots for this diagnostic. Its minute-level stop checks were active.
@@ -35,8 +37,7 @@ In Colab, select an NVIDIA A100, set `RUN_TRAINING = True` and run all cells. Th
 For the command line, use an A100 environment with CUDA PyTorch, the driver and NVRTC, plus NumPy, SciPy, pandas, Matplotlib, CVXPY and Clarabel. From the repository root, run
 
 ```bash
-cd experiments/v3
-python -Bu final.py --train
+python -Bu src/final.py --train
 ```
 
 Run in a clean folder for each independent experiment. The CLI uses the current directory for its outputs. To continue an interrupted fit, use the same code, protocol and working directory. In a live notebook kernel, rerun only the execution cell. Repeating setup creates a new directory. Save the seed exports and the final ZIP before a temporary runtime expires.
@@ -59,15 +60,15 @@ HOLD and the integer Delta template lack the learned policies’ discretionary e
 
 ## Source map
 
-| Concern | Files |
-| --- | --- |
-| Experiment entry and schedule | [final.py](final.py), [design.py](design.py), [fit.py](fit.py) |
-| Market, funding and actions | [market.py](market.py), [engine.py](engine.py), [rollout.py](rollout.py) |
-| J convex sizing and reference checks | [solver.py](solver.py), [solver_check.py](solver_check.py) |
-| Policy and value updates | [learning.py](learning.py), [learning_checks.py](learning_checks.py) |
-| Accounting checks | [ledger.py](ledger.py), [fast_audit.py](fast_audit.py) |
-| CUDA implementations | [cuda_solver.py](cuda_solver.py), [cuda_menu.py](cuda_menu.py), [cuda_execution.py](cuda_execution.py) |
-| Hardware and numerical checks | [witness.py](witness.py), [pilot.py](pilot.py), [bench.py](bench.py) |
-| Statistics and plots | [statistics_v3.py](statistics_v3.py), [plots_v3.py](plots_v3.py) |
+The [source guide](../../src/README.md) maps all 20 modules to the stages of an episode. Follow [`engine.decision`](../../src/engine.py#L299) to compare J and H. Start at [`final.run`](../../src/final.py) to trace the full experiment from preflight checks to exported scores.
 
-Edit the Python modules first. Run `python build_notebook.py` to regenerate the notebook and `python build_notebook.py --check` to check for drift. These two commands need only Python's standard library.
+### Update the training notebook
+
+Edit the Python modules in [`src/`](../../src/). From the repository root, regenerate the standalone notebook and check that it agrees with the source files.
+
+```bash
+python experiments/v3/build_notebook.py
+python experiments/v3/build_notebook.py --check
+```
+
+The [builder](build_notebook.py) uses only the Python standard library. It writes [the training notebook](Dynamic_Hedging_V3_Final.ipynb) and leaves the [recorded notebook](V3_Experiment_Record.ipynb) untouched.
