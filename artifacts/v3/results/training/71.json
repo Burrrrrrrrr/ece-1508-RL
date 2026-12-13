@@ -1,0 +1,127 @@
+{
+  "seed": 71,
+  "params": [
+    0.0003,
+    1.0
+  ],
+  "batches": 512,
+  "audit": {
+    "hold": {
+      "paths": 262144,
+      "decisions": 45014921,
+      "managed_fills": 0,
+      "flat": 7258,
+      "exits": 0,
+      "risk": 43016,
+      "scheduled": 211870,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 3.725290298461914e-09,
+      "max_cost_gap_cny": 4.656612873077393e-10,
+      "max_net_gap_bp": 1.4551915228366852e-11
+    },
+    "j": {
+      "paths": 262144,
+      "decisions": 10086485,
+      "managed_fills": 4270650,
+      "flat": 7258,
+      "exits": 206169,
+      "risk": 5406,
+      "scheduled": 43311,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 4.842877388000488e-08,
+      "max_cost_gap_cny": 6.402842700481415e-10,
+      "max_net_gap_bp": 5.491074261954054e-11
+    },
+    "mc": {
+      "paths": 262144,
+      "decisions": 10082375,
+      "managed_fills": 1563382,
+      "flat": 7258,
+      "exits": 205438,
+      "risk": 7399,
+      "scheduled": 42049,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 1.4901161193847656e-08,
+      "max_cost_gap_cny": 6.984919309616089e-10,
+      "max_net_gap_bp": 2.638955720613012e-11
+    },
+    "h": {
+      "paths": 262144,
+      "decisions": 3787091,
+      "managed_fills": 1101565,
+      "flat": 7258,
+      "exits": 240332,
+      "risk": 2610,
+      "scheduled": 11944,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 1.4901161193847656e-08,
+      "max_cost_gap_cny": 9.313225746154785e-10,
+      "max_net_gap_bp": 2.2069457372708712e-11
+    },
+    "ddqn": {
+      "paths": 262144,
+      "decisions": 24651429,
+      "managed_fills": 18106073,
+      "flat": 7258,
+      "exits": 126017,
+      "risk": 22575,
+      "scheduled": 106294,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 4.6566128730773926e-08,
+      "max_cost_gap_cny": 2.0954757928848267e-09,
+      "max_net_gap_bp": 7.689049397185954e-11
+    },
+    "sac": {
+      "paths": 262144,
+      "decisions": 41110940,
+      "managed_fills": 21531946,
+      "flat": 7258,
+      "exits": 52390,
+      "risk": 7313,
+      "scheduled": 195183,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 6.146728992462158e-08,
+      "max_cost_gap_cny": 1.1641532182693481e-09,
+      "max_net_gap_bp": 6.653944062406936e-11
+    },
+    "qr": {
+      "paths": 262144,
+      "decisions": 24013306,
+      "managed_fills": 19417294,
+      "flat": 7258,
+      "exits": 134716,
+      "risk": 29737,
+      "scheduled": 90433,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 4.842877388000488e-08,
+      "max_cost_gap_cny": 4.190951585769653e-09,
+      "max_net_gap_bp": 6.398614971203642e-11
+    },
+    "jh": {
+      "paths": 262144,
+      "decisions": 49459420,
+      "managed_fills": 19038181,
+      "flat": 7258,
+      "exits": 0,
+      "risk": 20109,
+      "scheduled": 234777,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 6.146728992462158e-08,
+      "max_cost_gap_cny": 5.820766091346741e-10,
+      "max_net_gap_bp": 6.606537539255442e-11
+    },
+    "hh": {
+      "paths": 262144,
+      "decisions": 52053015,
+      "managed_fills": 3451232,
+      "flat": 7258,
+      "exits": 0,
+      "risk": 6980,
+      "scheduled": 247906,
+      "max_opening_gap_cny": 1.862645149230957e-09,
+      "max_cash_gap_cny": 2.0489096641540527e-08,
+      "max_cost_gap_cny": 1.1641532182693481e-09,
+      "max_net_gap_bp": 2.530953224777477e-11
+    }
+  }
+}

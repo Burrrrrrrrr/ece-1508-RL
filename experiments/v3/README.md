@@ -16,7 +16,7 @@ Install the [project requirements](../../requirements.txt) and open the training
 2. To inspect a different run, set `RESULTS_ZIP` to the combined `HD_V3_results.zip`. In a standalone Colab session, upload the results notebook into the working directory or select the combined ZIP when prompted. Individual seed backups lack the final paired tables.
 3. Inspect the ranking, paired intervals, exit comparisons, validation curves and learning diagnostics. The notebook prints a fresh output directory containing ten PNG files and a multi-page PDF.
 
-This mode uses IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables and runs on CPU. Model weights and individual test rows remain in the separate training export.
+This mode uses IPython, NumPy, pandas and Matplotlib. It reads 14 CSV tables and runs on CPU. The [experiment export](../../artifacts/v3/) includes the model weights, individual test outcomes and a CPU loader.
 
 ## Recorded run and current code
 

@@ -1,0 +1,18 @@
+{
+  "seed": 11,
+  "requests": 262144,
+  "flat": 7154,
+  "decisions": 101244431,
+  "checkpoint_count": 136,
+  "max_cash_gap_cny": 5.4016709327697754e-08,
+  "chosen": {
+    "j": 416,
+    "mc": 512,
+    "h": 480,
+    "ddqn": 352,
+    "sac": 32,
+    "qr": 32,
+    "jh": 320,
+    "hh": 512
+  }
+}

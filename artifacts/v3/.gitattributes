@@ -1,0 +1,6 @@
+# Keep the exported bytes intact across Windows, macOS and Linux.
+results/** -text whitespace=cr-at-eol
+local_audit/** -text whitespace=cr-at-eol
+source/** -text linguist-vendored
+*.pt binary
+*.npz binary

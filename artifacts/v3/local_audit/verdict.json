@@ -1,0 +1,110 @@
+{
+  "training": [
+    {
+      "seed": 11,
+      "requests": 262144,
+      "flat": 7154,
+      "decisions": 101244431,
+      "checkpoint_count": 136,
+      "max_cash_gap_cny": 5.4016709327697754e-08,
+      "chosen": {
+        "j": 416,
+        "mc": 512,
+        "h": 480,
+        "ddqn": 352,
+        "sac": 32,
+        "qr": 32,
+        "jh": 320,
+        "hh": 512
+      }
+    },
+    {
+      "seed": 29,
+      "requests": 262144,
+      "flat": 7206,
+      "decisions": 115159133,
+      "checkpoint_count": 136,
+      "max_cash_gap_cny": 5.774199962615967e-08,
+      "chosen": {
+        "j": 480,
+        "mc": 352,
+        "h": 288,
+        "ddqn": 416,
+        "sac": 352,
+        "qr": 512,
+        "jh": 352,
+        "hh": 256
+      }
+    },
+    {
+      "seed": 47,
+      "requests": 262144,
+      "flat": 7094,
+      "decisions": 116558260,
+      "checkpoint_count": 136,
+      "max_cash_gap_cny": 6.332993507385254e-08,
+      "chosen": {
+        "j": 256,
+        "mc": 512,
+        "h": 224,
+        "ddqn": 352,
+        "sac": 32,
+        "qr": 288,
+        "jh": 480,
+        "hh": 416
+      }
+    },
+    {
+      "seed": 71,
+      "requests": 262144,
+      "flat": 7258,
+      "decisions": 113731626,
+      "checkpoint_count": 136,
+      "max_cash_gap_cny": 6.146728992462158e-08,
+      "chosen": {
+        "j": 512,
+        "mc": 480,
+        "h": 480,
+        "ddqn": 448,
+        "sac": 32,
+        "qr": 32,
+        "jh": 512,
+        "hh": 480
+      }
+    },
+    {
+      "seed": 97,
+      "requests": 262144,
+      "flat": 7060,
+      "decisions": 117832895,
+      "checkpoint_count": 136,
+      "max_cash_gap_cny": 5.587935447692871e-08,
+      "chosen": {
+        "j": 384,
+        "mc": 480,
+        "h": 512,
+        "ddqn": 320,
+        "sac": 128,
+        "qr": 512,
+        "jh": 512,
+        "hh": 384
+      }
+    }
+  ],
+  "test": {
+    "n": 50000,
+    "opened": 48616,
+    "family_counts": {
+      "5": 8513,
+      "3": 8355,
+      "4": 8123,
+      "0": 8298,
+      "2": 8322,
+      "1": 8389
+    },
+    "returns_compared": 4650000,
+    "max_metric_error": 2.7284841053187847e-12,
+    "max_interval_error": 4.774847184307873e-12,
+    "bootstrap": 5000
+  }
+}

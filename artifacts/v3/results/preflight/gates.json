@@ -1,0 +1,95 @@
+{
+  "device": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "before": 0.2786729037761688,
+    "after": 0.2754136919975281,
+    "execution_device": "cuda",
+    "origin": "Colab",
+    "memory_gib": 79.250732421875
+  },
+  "acceleration": {
+    "j": {
+      "enabled": true,
+      "accounts": 768,
+      "max_abs_error": 1.2212453270876722e-15,
+      "integer_mismatches": 0
+    },
+    "h": {
+      "enabled": true,
+      "accounts": 1158,
+      "target_mismatches": 0,
+      "mask_mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "execution": {
+      "enabled": true,
+      "accounts": 6948,
+      "mismatches": 0,
+      "max_abs_error": 2.3283064365386963e-10,
+      "exits_stops_rejections": [
+        354,
+        141,
+        402
+      ]
+    }
+  },
+  "clock": {
+    "seed": 910622,
+    "lanes": 32,
+    "scheduled_slots": 6883,
+    "minutes": 34350,
+    "prefix_decisions": 10,
+    "min_expiry_gap": 2,
+    "grid_quotes_tested": 6528
+  },
+  "updates": {
+    "j": true,
+    "mc": true,
+    "h": true,
+    "ddqn": true,
+    "sac": true,
+    "qr": true
+  },
+  "solver": {
+    "cases": 16,
+    "cvxpy": "1.6.7",
+    "iterations": 28,
+    "initial_warnings": 0,
+    "final_warnings": 0,
+    "max_relative_gap": 4.200609716871394e-08,
+    "max_lot_violation": 0.0,
+    "integer_matches": 16,
+    "max_integer_regret": 0.0,
+    "non_hold": 11,
+    "passed": true
+  },
+  "safety": {
+    "oversize_blocked": true,
+    "preview_without_future": true,
+    "menu_legal": true
+  },
+  "graph": [
+    {
+      "key": "j",
+      "eager_s": 0.08531400599986227,
+      "graph_s": 0.013713650000227062,
+      "speedup": 6.221101311353994,
+      "matched": true
+    },
+    {
+      "key": "h",
+      "eager_s": 0.08211426400021082,
+      "graph_s": 0.012364143000013428,
+      "speedup": 6.641322734630426,
+      "matched": true
+    }
+  ],
+  "ledger_parity": true,
+  "exit_replay": true
+}

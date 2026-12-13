@@ -1,0 +1,242 @@
+{"utc": "2026-12-12T22:14:57+00:00", "phase": "gates_passed", "gpu": "NVIDIA A100-SXM4-80GB", "kernel": {"j": {"enabled": true, "accounts": 768, "max_abs_error": 1.2212453270876722e-15, "integer_mismatches": 0}, "h": {"enabled": true, "accounts": 1158, "target_mismatches": 0, "mask_mismatches": 0, "max_abs_error": 0.0}, "execution": {"enabled": true, "accounts": 6948, "mismatches": 0, "max_abs_error": 2.3283064365386963e-10, "exits_stops_rejections": [354, 141, 402]}}}
+{"utc": "2026-12-12T22:14:58+00:00", "phase": "bench", "width": 128, "paths_s": [683, 749], "peak_GiB": 0.32}
+{"utc": "2026-12-12T22:14:59+00:00", "phase": "bench", "width": 256, "paths_s": [1249, 1371], "peak_GiB": 0.61}
+{"utc": "2026-12-12T22:15:00+00:00", "phase": "bench", "width": 512, "paths_s": [2248, 2472], "peak_GiB": 1.19}
+{"utc": "2026-12-12T22:15:01+00:00", "phase": "bench", "width": 1024, "paths_s": [3962, 4529], "peak_GiB": 2.35}
+{"utc": "2026-12-12T22:15:03+00:00", "phase": "bench", "width": 2048, "paths_s": [6657, 7858], "peak_GiB": 4.68}
+{"utc": "2026-12-12T22:15:03+00:00", "phase": "frozen", "physical_eval_width": 2048, "training_width": 512, "gpu": "NVIDIA A100-SXM4-80GB"}
+{"utc": "2026-12-12T22:15:26+00:00", "phase": "J_grid", "seed": 163, "batch": 16, "seconds": 23.12}
+{"utc": "2026-12-12T22:15:50+00:00", "phase": "J_grid", "seed": 163, "batch": 32, "seconds": 46.16}
+{"utc": "2026-12-12T22:16:12+00:00", "phase": "J_grid", "seed": 163, "batch": 48, "seconds": 68.95}
+{"utc": "2026-12-12T22:16:35+00:00", "phase": "J_grid", "seed": 163, "batch": 64, "seconds": 91.5}
+{"utc": "2026-12-12T22:17:01+00:00", "phase": "J_grid", "seed": 179, "batch": 16, "seconds": 23.13}
+{"utc": "2026-12-12T22:17:24+00:00", "phase": "J_grid", "seed": 179, "batch": 32, "seconds": 46.2}
+{"utc": "2026-12-12T22:17:46+00:00", "phase": "J_grid", "seed": 179, "batch": 48, "seconds": 68.91}
+{"utc": "2026-12-12T22:18:09+00:00", "phase": "J_grid", "seed": 179, "batch": 64, "seconds": 91.57}
+{"utc": "2026-12-12T22:18:11+00:00", "phase": "J_locked", "params": [0.0003, 1.0], "dev_scores": [-1423.004, -1425.597, -1423.441, -1424.119]}
+{"utc": "2026-12-12T22:18:12+00:00", "phase": "training_start", "seed": 11, "completed": 0, "params": [0.0003, 1.0]}
+{"utc": "2026-12-12T22:18:14+00:00", "phase": "train", "seed": 11, "batch": 1, "total": 512, "s_batch": 2.614, "primary_episodes": 3072, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:18:50+00:00", "phase": "train", "seed": 11, "batch": 16, "total": 512, "s_batch": 2.415, "primary_episodes": 49152, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:19:29+00:00", "phase": "train", "seed": 11, "batch": 32, "total": 512, "s_batch": 2.4, "primary_episodes": 98304, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:20:06+00:00", "phase": "train", "seed": 11, "batch": 48, "total": 512, "s_batch": 2.373, "primary_episodes": 147456, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:20:45+00:00", "phase": "train", "seed": 11, "batch": 64, "total": 512, "s_batch": 2.39, "primary_episodes": 196608, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:21:23+00:00", "phase": "train", "seed": 11, "batch": 80, "total": 512, "s_batch": 2.385, "primary_episodes": 245760, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:22:05+00:00", "phase": "train", "seed": 11, "batch": 96, "total": 512, "s_batch": 2.426, "primary_episodes": 294912, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:22:44+00:00", "phase": "train", "seed": 11, "batch": 112, "total": 512, "s_batch": 2.434, "primary_episodes": 344064, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:23:26+00:00", "phase": "train", "seed": 11, "batch": 128, "total": 512, "s_batch": 2.458, "primary_episodes": 393216, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:24:06+00:00", "phase": "train", "seed": 11, "batch": 144, "total": 512, "s_batch": 2.461, "primary_episodes": 442368, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:24:48+00:00", "phase": "train", "seed": 11, "batch": 160, "total": 512, "s_batch": 2.477, "primary_episodes": 491520, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:25:28+00:00", "phase": "train", "seed": 11, "batch": 176, "total": 512, "s_batch": 2.477, "primary_episodes": 540672, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:26:08+00:00", "phase": "train", "seed": 11, "batch": 192, "total": 512, "s_batch": 2.481, "primary_episodes": 589824, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:26:45+00:00", "phase": "train", "seed": 11, "batch": 208, "total": 512, "s_batch": 2.468, "primary_episodes": 638976, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:27:25+00:00", "phase": "train", "seed": 11, "batch": 224, "total": 512, "s_batch": 2.468, "primary_episodes": 688128, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:28:01+00:00", "phase": "train", "seed": 11, "batch": 240, "total": 512, "s_batch": 2.456, "primary_episodes": 737280, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:28:43+00:00", "phase": "train", "seed": 11, "batch": 256, "total": 512, "s_batch": 2.464, "primary_episodes": 786432, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:29:19+00:00", "phase": "train", "seed": 11, "batch": 272, "total": 512, "s_batch": 2.452, "primary_episodes": 835584, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:29:58+00:00", "phase": "train", "seed": 11, "batch": 288, "total": 512, "s_batch": 2.451, "primary_episodes": 884736, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:30:32+00:00", "phase": "train", "seed": 11, "batch": 304, "total": 512, "s_batch": 2.434, "primary_episodes": 933888, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:31:10+00:00", "phase": "train", "seed": 11, "batch": 320, "total": 512, "s_batch": 2.431, "primary_episodes": 983040, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:31:44+00:00", "phase": "train", "seed": 11, "batch": 336, "total": 512, "s_batch": 2.418, "primary_episodes": 1032192, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:32:20+00:00", "phase": "train", "seed": 11, "batch": 352, "total": 512, "s_batch": 2.411, "primary_episodes": 1081344, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:32:53+00:00", "phase": "train", "seed": 11, "batch": 368, "total": 512, "s_batch": 2.395, "primary_episodes": 1130496, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:33:28+00:00", "phase": "train", "seed": 11, "batch": 384, "total": 512, "s_batch": 2.386, "primary_episodes": 1179648, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:33:59+00:00", "phase": "train", "seed": 11, "batch": 400, "total": 512, "s_batch": 2.368, "primary_episodes": 1228800, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:34:34+00:00", "phase": "train", "seed": 11, "batch": 416, "total": 512, "s_batch": 2.361, "primary_episodes": 1277952, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:35:06+00:00", "phase": "train", "seed": 11, "batch": 432, "total": 512, "s_batch": 2.348, "primary_episodes": 1327104, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:35:41+00:00", "phase": "train", "seed": 11, "batch": 448, "total": 512, "s_batch": 2.342, "primary_episodes": 1376256, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:36:13+00:00", "phase": "train", "seed": 11, "batch": 464, "total": 512, "s_batch": 2.33, "primary_episodes": 1425408, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:36:48+00:00", "phase": "train", "seed": 11, "batch": 480, "total": 512, "s_batch": 2.326, "primary_episodes": 1474560, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:37:20+00:00", "phase": "train", "seed": 11, "batch": 496, "total": 512, "s_batch": 2.315, "primary_episodes": 1523712, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:37:51+00:00", "phase": "train", "seed": 11, "batch": 512, "total": 512, "s_batch": 2.304, "primary_episodes": 1572864, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:38:34+00:00", "phase": "validation", "seed": 11, "block": 1, "total": 4, "elapsed": 41.78}
+{"utc": "2026-12-12T22:39:15+00:00", "phase": "validation", "seed": 11, "block": 2, "total": 4, "elapsed": 82.99}
+{"utc": "2026-12-12T22:39:56+00:00", "phase": "validation", "seed": 11, "block": 3, "total": 4, "elapsed": 124.17}
+{"utc": "2026-12-12T22:40:37+00:00", "phase": "validation", "seed": 11, "block": 4, "total": 4, "elapsed": 165.34}
+{"utc": "2026-12-12T22:40:37+00:00", "phase": "selected", "seed": 11, "selected": {"j": 416, "mc": 512, "h": 480, "ddqn": 352, "sac": 32, "qr": 32, "jh": 320, "hh": 512}}
+{"utc": "2026-12-12T22:40:39+00:00", "phase": "seed_backup", "seed": 11, "file": "HD_V3_11.zip"}
+{"utc": "2026-12-12T22:40:39+00:00", "phase": "training_start", "seed": 29, "completed": 0, "params": [0.0003, 1.0]}
+{"utc": "2026-12-12T22:40:42+00:00", "phase": "train", "seed": 29, "batch": 1, "total": 512, "s_batch": 2.619, "primary_episodes": 3072, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:41:19+00:00", "phase": "train", "seed": 29, "batch": 16, "total": 512, "s_batch": 2.495, "primary_episodes": 49152, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:42:00+00:00", "phase": "train", "seed": 29, "batch": 32, "total": 512, "s_batch": 2.54, "primary_episodes": 98304, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:42:40+00:00", "phase": "train", "seed": 29, "batch": 48, "total": 512, "s_batch": 2.52, "primary_episodes": 147456, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:43:22+00:00", "phase": "train", "seed": 29, "batch": 64, "total": 512, "s_batch": 2.545, "primary_episodes": 196608, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:44:02+00:00", "phase": "train", "seed": 29, "batch": 80, "total": 512, "s_batch": 2.532, "primary_episodes": 245760, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:44:44+00:00", "phase": "train", "seed": 29, "batch": 96, "total": 512, "s_batch": 2.546, "primary_episodes": 294912, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:45:23+00:00", "phase": "train", "seed": 29, "batch": 112, "total": 512, "s_batch": 2.537, "primary_episodes": 344064, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:46:06+00:00", "phase": "train", "seed": 29, "batch": 128, "total": 512, "s_batch": 2.55, "primary_episodes": 393216, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:46:45+00:00", "phase": "train", "seed": 29, "batch": 144, "total": 512, "s_batch": 2.543, "primary_episodes": 442368, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:47:27+00:00", "phase": "train", "seed": 29, "batch": 160, "total": 512, "s_batch": 2.552, "primary_episodes": 491520, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:48:07+00:00", "phase": "train", "seed": 29, "batch": 176, "total": 512, "s_batch": 2.545, "primary_episodes": 540672, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:48:49+00:00", "phase": "train", "seed": 29, "batch": 192, "total": 512, "s_batch": 2.551, "primary_episodes": 589824, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:49:29+00:00", "phase": "train", "seed": 29, "batch": 208, "total": 512, "s_batch": 2.545, "primary_episodes": 638976, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:50:10+00:00", "phase": "train", "seed": 29, "batch": 224, "total": 512, "s_batch": 2.546, "primary_episodes": 688128, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:50:47+00:00", "phase": "train", "seed": 29, "batch": 240, "total": 512, "s_batch": 2.534, "primary_episodes": 737280, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:51:28+00:00", "phase": "train", "seed": 29, "batch": 256, "total": 512, "s_batch": 2.535, "primary_episodes": 786432, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:52:06+00:00", "phase": "train", "seed": 29, "batch": 272, "total": 512, "s_batch": 2.526, "primary_episodes": 835584, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:52:45+00:00", "phase": "train", "seed": 29, "batch": 288, "total": 512, "s_batch": 2.521, "primary_episodes": 884736, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:53:22+00:00", "phase": "train", "seed": 29, "batch": 304, "total": 512, "s_batch": 2.51, "primary_episodes": 933888, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:54:01+00:00", "phase": "train", "seed": 29, "batch": 320, "total": 512, "s_batch": 2.505, "primary_episodes": 983040, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:54:35+00:00", "phase": "train", "seed": 29, "batch": 336, "total": 512, "s_batch": 2.488, "primary_episodes": 1032192, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:55:12+00:00", "phase": "train", "seed": 29, "batch": 352, "total": 512, "s_batch": 2.48, "primary_episodes": 1081344, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:55:49+00:00", "phase": "train", "seed": 29, "batch": 368, "total": 512, "s_batch": 2.473, "primary_episodes": 1130496, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:56:27+00:00", "phase": "train", "seed": 29, "batch": 384, "total": 512, "s_batch": 2.469, "primary_episodes": 1179648, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:57:02+00:00", "phase": "train", "seed": 29, "batch": 400, "total": 512, "s_batch": 2.458, "primary_episodes": 1228800, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:57:41+00:00", "phase": "train", "seed": 29, "batch": 416, "total": 512, "s_batch": 2.457, "primary_episodes": 1277952, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:58:17+00:00", "phase": "train", "seed": 29, "batch": 432, "total": 512, "s_batch": 2.45, "primary_episodes": 1327104, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:58:56+00:00", "phase": "train", "seed": 29, "batch": 448, "total": 512, "s_batch": 2.448, "primary_episodes": 1376256, "peak_GiB": 3.72}
+{"utc": "2026-12-12T22:59:32+00:00", "phase": "train", "seed": 29, "batch": 464, "total": 512, "s_batch": 2.441, "primary_episodes": 1425408, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:00:11+00:00", "phase": "train", "seed": 29, "batch": 480, "total": 512, "s_batch": 2.441, "primary_episodes": 1474560, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:00:47+00:00", "phase": "train", "seed": 29, "batch": 496, "total": 512, "s_batch": 2.436, "primary_episodes": 1523712, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:01:22+00:00", "phase": "train", "seed": 29, "batch": 512, "total": 512, "s_batch": 2.428, "primary_episodes": 1572864, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:02:06+00:00", "phase": "validation", "seed": 29, "block": 1, "total": 4, "elapsed": 42.68}
+{"utc": "2026-12-12T23:02:48+00:00", "phase": "validation", "seed": 29, "block": 2, "total": 4, "elapsed": 85.31}
+{"utc": "2026-12-12T23:03:31+00:00", "phase": "validation", "seed": 29, "block": 3, "total": 4, "elapsed": 127.85}
+{"utc": "2026-12-12T23:04:13+00:00", "phase": "validation", "seed": 29, "block": 4, "total": 4, "elapsed": 170.34}
+{"utc": "2026-12-12T23:04:13+00:00", "phase": "selected", "seed": 29, "selected": {"j": 480, "mc": 352, "h": 288, "ddqn": 416, "sac": 352, "qr": 512, "jh": 352, "hh": 256}}
+{"utc": "2026-12-12T23:04:14+00:00", "phase": "seed_backup", "seed": 29, "file": "HD_V3_29.zip"}
+{"utc": "2026-12-12T23:04:15+00:00", "phase": "training_start", "seed": 47, "completed": 0, "params": [0.0003, 1.0]}
+{"utc": "2026-12-12T23:04:18+00:00", "phase": "train", "seed": 47, "batch": 1, "total": 512, "s_batch": 2.626, "primary_episodes": 3072, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:04:53+00:00", "phase": "train", "seed": 47, "batch": 16, "total": 512, "s_batch": 2.378, "primary_episodes": 49152, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:05:32+00:00", "phase": "train", "seed": 47, "batch": 32, "total": 512, "s_batch": 2.393, "primary_episodes": 98304, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:06:10+00:00", "phase": "train", "seed": 47, "batch": 48, "total": 512, "s_batch": 2.391, "primary_episodes": 147456, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:06:52+00:00", "phase": "train", "seed": 47, "batch": 64, "total": 512, "s_batch": 2.447, "primary_episodes": 196608, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:07:31+00:00", "phase": "train", "seed": 47, "batch": 80, "total": 512, "s_batch": 2.453, "primary_episodes": 245760, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:08:13+00:00", "phase": "train", "seed": 47, "batch": 96, "total": 512, "s_batch": 2.48, "primary_episodes": 294912, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:08:53+00:00", "phase": "train", "seed": 47, "batch": 112, "total": 512, "s_batch": 2.479, "primary_episodes": 344064, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:09:34+00:00", "phase": "train", "seed": 47, "batch": 128, "total": 512, "s_batch": 2.493, "primary_episodes": 393216, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:10:12+00:00", "phase": "train", "seed": 47, "batch": 144, "total": 512, "s_batch": 2.475, "primary_episodes": 442368, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:10:52+00:00", "phase": "train", "seed": 47, "batch": 160, "total": 512, "s_batch": 2.478, "primary_episodes": 491520, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:11:30+00:00", "phase": "train", "seed": 47, "batch": 176, "total": 512, "s_batch": 2.473, "primary_episodes": 540672, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:12:10+00:00", "phase": "train", "seed": 47, "batch": 192, "total": 512, "s_batch": 2.473, "primary_episodes": 589824, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:12:47+00:00", "phase": "train", "seed": 47, "batch": 208, "total": 512, "s_batch": 2.462, "primary_episodes": 638976, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:13:26+00:00", "phase": "train", "seed": 47, "batch": 224, "total": 512, "s_batch": 2.461, "primary_episodes": 688128, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:14:02+00:00", "phase": "train", "seed": 47, "batch": 240, "total": 512, "s_batch": 2.443, "primary_episodes": 737280, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:14:39+00:00", "phase": "train", "seed": 47, "batch": 256, "total": 512, "s_batch": 2.436, "primary_episodes": 786432, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:15:14+00:00", "phase": "train", "seed": 47, "batch": 272, "total": 512, "s_batch": 2.421, "primary_episodes": 835584, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:15:50+00:00", "phase": "train", "seed": 47, "batch": 288, "total": 512, "s_batch": 2.414, "primary_episodes": 884736, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:16:26+00:00", "phase": "train", "seed": 47, "batch": 304, "total": 512, "s_batch": 2.405, "primary_episodes": 933888, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:17:05+00:00", "phase": "train", "seed": 47, "batch": 320, "total": 512, "s_batch": 2.407, "primary_episodes": 983040, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:17:42+00:00", "phase": "train", "seed": 47, "batch": 336, "total": 512, "s_batch": 2.401, "primary_episodes": 1032192, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:18:23+00:00", "phase": "train", "seed": 47, "batch": 352, "total": 512, "s_batch": 2.408, "primary_episodes": 1081344, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:19:00+00:00", "phase": "train", "seed": 47, "batch": 368, "total": 512, "s_batch": 2.405, "primary_episodes": 1130496, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:19:41+00:00", "phase": "train", "seed": 47, "batch": 384, "total": 512, "s_batch": 2.41, "primary_episodes": 1179648, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:20:17+00:00", "phase": "train", "seed": 47, "batch": 400, "total": 512, "s_batch": 2.405, "primary_episodes": 1228800, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:20:56+00:00", "phase": "train", "seed": 47, "batch": 416, "total": 512, "s_batch": 2.406, "primary_episodes": 1277952, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:21:34+00:00", "phase": "train", "seed": 47, "batch": 432, "total": 512, "s_batch": 2.404, "primary_episodes": 1327104, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:22:12+00:00", "phase": "train", "seed": 47, "batch": 448, "total": 512, "s_batch": 2.403, "primary_episodes": 1376256, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:22:48+00:00", "phase": "train", "seed": 47, "batch": 464, "total": 512, "s_batch": 2.398, "primary_episodes": 1425408, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:23:29+00:00", "phase": "train", "seed": 47, "batch": 480, "total": 512, "s_batch": 2.403, "primary_episodes": 1474560, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:24:06+00:00", "phase": "train", "seed": 47, "batch": 496, "total": 512, "s_batch": 2.401, "primary_episodes": 1523712, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:24:41+00:00", "phase": "train", "seed": 47, "batch": 512, "total": 512, "s_batch": 2.394, "primary_episodes": 1572864, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:25:24+00:00", "phase": "validation", "seed": 47, "block": 1, "total": 4, "elapsed": 42.55}
+{"utc": "2026-12-12T23:26:06+00:00", "phase": "validation", "seed": 47, "block": 2, "total": 4, "elapsed": 84.95}
+{"utc": "2026-12-12T23:26:49+00:00", "phase": "validation", "seed": 47, "block": 3, "total": 4, "elapsed": 127.31}
+{"utc": "2026-12-12T23:27:31+00:00", "phase": "validation", "seed": 47, "block": 4, "total": 4, "elapsed": 169.67}
+{"utc": "2026-12-12T23:27:31+00:00", "phase": "selected", "seed": 47, "selected": {"j": 256, "mc": 512, "h": 224, "ddqn": 352, "sac": 32, "qr": 288, "jh": 480, "hh": 416}}
+{"utc": "2026-12-12T23:27:32+00:00", "phase": "seed_backup", "seed": 47, "file": "HD_V3_47.zip"}
+{"utc": "2026-12-12T23:27:33+00:00", "phase": "training_start", "seed": 71, "completed": 0, "params": [0.0003, 1.0]}
+{"utc": "2026-12-12T23:27:35+00:00", "phase": "train", "seed": 71, "batch": 1, "total": 512, "s_batch": 2.627, "primary_episodes": 3072, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:28:12+00:00", "phase": "train", "seed": 71, "batch": 16, "total": 512, "s_batch": 2.45, "primary_episodes": 49152, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:28:50+00:00", "phase": "train", "seed": 71, "batch": 32, "total": 512, "s_batch": 2.425, "primary_episodes": 98304, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:29:27+00:00", "phase": "train", "seed": 71, "batch": 48, "total": 512, "s_batch": 2.389, "primary_episodes": 147456, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:30:06+00:00", "phase": "train", "seed": 71, "batch": 64, "total": 512, "s_batch": 2.402, "primary_episodes": 196608, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:30:44+00:00", "phase": "train", "seed": 71, "batch": 80, "total": 512, "s_batch": 2.384, "primary_episodes": 245760, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:31:24+00:00", "phase": "train", "seed": 71, "batch": 96, "total": 512, "s_batch": 2.413, "primary_episodes": 294912, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:32:04+00:00", "phase": "train", "seed": 71, "batch": 112, "total": 512, "s_batch": 2.421, "primary_episodes": 344064, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:32:46+00:00", "phase": "train", "seed": 71, "batch": 128, "total": 512, "s_batch": 2.447, "primary_episodes": 393216, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:33:26+00:00", "phase": "train", "seed": 71, "batch": 144, "total": 512, "s_batch": 2.45, "primary_episodes": 442368, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:34:08+00:00", "phase": "train", "seed": 71, "batch": 160, "total": 512, "s_batch": 2.467, "primary_episodes": 491520, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:34:47+00:00", "phase": "train", "seed": 71, "batch": 176, "total": 512, "s_batch": 2.467, "primary_episodes": 540672, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:35:28+00:00", "phase": "train", "seed": 71, "batch": 192, "total": 512, "s_batch": 2.477, "primary_episodes": 589824, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:36:07+00:00", "phase": "train", "seed": 71, "batch": 208, "total": 512, "s_batch": 2.473, "primary_episodes": 638976, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:36:47+00:00", "phase": "train", "seed": 71, "batch": 224, "total": 512, "s_batch": 2.476, "primary_episodes": 688128, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:37:25+00:00", "phase": "train", "seed": 71, "batch": 240, "total": 512, "s_batch": 2.467, "primary_episodes": 737280, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:38:03+00:00", "phase": "train", "seed": 71, "batch": 256, "total": 512, "s_batch": 2.462, "primary_episodes": 786432, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:38:38+00:00", "phase": "train", "seed": 71, "batch": 272, "total": 512, "s_batch": 2.447, "primary_episodes": 835584, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:39:15+00:00", "phase": "train", "seed": 71, "batch": 288, "total": 512, "s_batch": 2.438, "primary_episodes": 884736, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:39:49+00:00", "phase": "train", "seed": 71, "batch": 304, "total": 512, "s_batch": 2.421, "primary_episodes": 933888, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:40:26+00:00", "phase": "train", "seed": 71, "batch": 320, "total": 512, "s_batch": 2.415, "primary_episodes": 983040, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:41:00+00:00", "phase": "train", "seed": 71, "batch": 336, "total": 512, "s_batch": 2.402, "primary_episodes": 1032192, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:41:38+00:00", "phase": "train", "seed": 71, "batch": 352, "total": 512, "s_batch": 2.4, "primary_episodes": 1081344, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:42:13+00:00", "phase": "train", "seed": 71, "batch": 368, "total": 512, "s_batch": 2.393, "primary_episodes": 1130496, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:42:51+00:00", "phase": "train", "seed": 71, "batch": 384, "total": 512, "s_batch": 2.391, "primary_episodes": 1179648, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:43:25+00:00", "phase": "train", "seed": 71, "batch": 400, "total": 512, "s_batch": 2.381, "primary_episodes": 1228800, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:44:02+00:00", "phase": "train", "seed": 71, "batch": 416, "total": 512, "s_batch": 2.377, "primary_episodes": 1277952, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:44:36+00:00", "phase": "train", "seed": 71, "batch": 432, "total": 512, "s_batch": 2.369, "primary_episodes": 1327104, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:45:14+00:00", "phase": "train", "seed": 71, "batch": 448, "total": 512, "s_batch": 2.368, "primary_episodes": 1376256, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:45:49+00:00", "phase": "train", "seed": 71, "batch": 464, "total": 512, "s_batch": 2.362, "primary_episodes": 1425408, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:46:25+00:00", "phase": "train", "seed": 71, "batch": 480, "total": 512, "s_batch": 2.36, "primary_episodes": 1474560, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:46:59+00:00", "phase": "train", "seed": 71, "batch": 496, "total": 512, "s_batch": 2.352, "primary_episodes": 1523712, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:47:34+00:00", "phase": "train", "seed": 71, "batch": 512, "total": 512, "s_batch": 2.346, "primary_episodes": 1572864, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:48:17+00:00", "phase": "validation", "seed": 71, "block": 1, "total": 4, "elapsed": 42.25}
+{"utc": "2026-12-12T23:48:59+00:00", "phase": "validation", "seed": 71, "block": 2, "total": 4, "elapsed": 83.97}
+{"utc": "2026-12-12T23:49:41+00:00", "phase": "validation", "seed": 71, "block": 3, "total": 4, "elapsed": 126.06}
+{"utc": "2026-12-12T23:50:23+00:00", "phase": "validation", "seed": 71, "block": 4, "total": 4, "elapsed": 167.86}
+{"utc": "2026-12-12T23:50:23+00:00", "phase": "selected", "seed": 71, "selected": {"j": 512, "mc": 480, "h": 480, "ddqn": 448, "sac": 32, "qr": 32, "jh": 512, "hh": 480}}
+{"utc": "2026-12-12T23:50:24+00:00", "phase": "seed_backup", "seed": 71, "file": "HD_V3_71.zip"}
+{"utc": "2026-12-12T23:50:24+00:00", "phase": "training_start", "seed": 97, "completed": 0, "params": [0.0003, 1.0]}
+{"utc": "2026-12-12T23:50:27+00:00", "phase": "train", "seed": 97, "batch": 1, "total": 512, "s_batch": 2.596, "primary_episodes": 3072, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:51:04+00:00", "phase": "train", "seed": 97, "batch": 16, "total": 512, "s_batch": 2.488, "primary_episodes": 49152, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:51:45+00:00", "phase": "train", "seed": 97, "batch": 32, "total": 512, "s_batch": 2.531, "primary_episodes": 98304, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:52:25+00:00", "phase": "train", "seed": 97, "batch": 48, "total": 512, "s_batch": 2.514, "primary_episodes": 147456, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:53:07+00:00", "phase": "train", "seed": 97, "batch": 64, "total": 512, "s_batch": 2.54, "primary_episodes": 196608, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:53:46+00:00", "phase": "train", "seed": 97, "batch": 80, "total": 512, "s_batch": 2.526, "primary_episodes": 245760, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:54:28+00:00", "phase": "train", "seed": 97, "batch": 96, "total": 512, "s_batch": 2.54, "primary_episodes": 294912, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:55:08+00:00", "phase": "train", "seed": 97, "batch": 112, "total": 512, "s_batch": 2.53, "primary_episodes": 344064, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:55:49+00:00", "phase": "train", "seed": 97, "batch": 128, "total": 512, "s_batch": 2.54, "primary_episodes": 393216, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:56:29+00:00", "phase": "train", "seed": 97, "batch": 144, "total": 512, "s_batch": 2.532, "primary_episodes": 442368, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:57:11+00:00", "phase": "train", "seed": 97, "batch": 160, "total": 512, "s_batch": 2.541, "primary_episodes": 491520, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:57:50+00:00", "phase": "train", "seed": 97, "batch": 176, "total": 512, "s_batch": 2.533, "primary_episodes": 540672, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:58:31+00:00", "phase": "train", "seed": 97, "batch": 192, "total": 512, "s_batch": 2.533, "primary_episodes": 589824, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:59:08+00:00", "phase": "train", "seed": 97, "batch": 208, "total": 512, "s_batch": 2.52, "primary_episodes": 638976, "peak_GiB": 3.72}
+{"utc": "2026-12-12T23:59:49+00:00", "phase": "train", "seed": 97, "batch": 224, "total": 512, "s_batch": 2.52, "primary_episodes": 688128, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:00:26+00:00", "phase": "train", "seed": 97, "batch": 240, "total": 512, "s_batch": 2.506, "primary_episodes": 737280, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:01:03+00:00", "phase": "train", "seed": 97, "batch": 256, "total": 512, "s_batch": 2.494, "primary_episodes": 786432, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:01:38+00:00", "phase": "train", "seed": 97, "batch": 272, "total": 512, "s_batch": 2.476, "primary_episodes": 835584, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:02:14+00:00", "phase": "train", "seed": 97, "batch": 288, "total": 512, "s_batch": 2.464, "primary_episodes": 884736, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:02:49+00:00", "phase": "train", "seed": 97, "batch": 304, "total": 512, "s_batch": 2.45, "primary_episodes": 933888, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:03:26+00:00", "phase": "train", "seed": 97, "batch": 320, "total": 512, "s_batch": 2.444, "primary_episodes": 983040, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:04:02+00:00", "phase": "train", "seed": 97, "batch": 336, "total": 512, "s_batch": 2.432, "primary_episodes": 1032192, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:04:40+00:00", "phase": "train", "seed": 97, "batch": 352, "total": 512, "s_batch": 2.432, "primary_episodes": 1081344, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:05:15+00:00", "phase": "train", "seed": 97, "batch": 368, "total": 512, "s_batch": 2.421, "primary_episodes": 1130496, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:05:52+00:00", "phase": "train", "seed": 97, "batch": 384, "total": 512, "s_batch": 2.416, "primary_episodes": 1179648, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:06:26+00:00", "phase": "train", "seed": 97, "batch": 400, "total": 512, "s_batch": 2.405, "primary_episodes": 1228800, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:07:04+00:00", "phase": "train", "seed": 97, "batch": 416, "total": 512, "s_batch": 2.403, "primary_episodes": 1277952, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:07:39+00:00", "phase": "train", "seed": 97, "batch": 432, "total": 512, "s_batch": 2.395, "primary_episodes": 1327104, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:08:16+00:00", "phase": "train", "seed": 97, "batch": 448, "total": 512, "s_batch": 2.392, "primary_episodes": 1376256, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:08:51+00:00", "phase": "train", "seed": 97, "batch": 464, "total": 512, "s_batch": 2.385, "primary_episodes": 1425408, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:09:27+00:00", "phase": "train", "seed": 97, "batch": 480, "total": 512, "s_batch": 2.38, "primary_episodes": 1474560, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:10:01+00:00", "phase": "train", "seed": 97, "batch": 496, "total": 512, "s_batch": 2.373, "primary_episodes": 1523712, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:10:35+00:00", "phase": "train", "seed": 97, "batch": 512, "total": 512, "s_batch": 2.366, "primary_episodes": 1572864, "peak_GiB": 3.72}
+{"utc": "2026-12-13T00:11:18+00:00", "phase": "validation", "seed": 97, "block": 1, "total": 4, "elapsed": 42.13}
+{"utc": "2026-12-13T00:12:00+00:00", "phase": "validation", "seed": 97, "block": 2, "total": 4, "elapsed": 84.11}
+{"utc": "2026-12-13T00:12:42+00:00", "phase": "validation", "seed": 97, "block": 3, "total": 4, "elapsed": 126.05}
+{"utc": "2026-12-13T00:13:24+00:00", "phase": "validation", "seed": 97, "block": 4, "total": 4, "elapsed": 167.98}
+{"utc": "2026-12-13T00:13:24+00:00", "phase": "selected", "seed": 97, "selected": {"j": 384, "mc": 480, "h": 512, "ddqn": 320, "sac": 128, "qr": 512, "jh": 512, "hh": 384}}
+{"utc": "2026-12-13T00:13:25+00:00", "phase": "seed_backup", "seed": 97, "file": "HD_V3_97.zip"}
+{"utc": "2026-12-13T00:13:47+00:00", "phase": "test", "scored": 2048, "total": 50000, "elapsed": 20.85}
+{"utc": "2026-12-13T00:14:08+00:00", "phase": "test", "scored": 4096, "total": 50000, "elapsed": 41.55}
+{"utc": "2026-12-13T00:14:28+00:00", "phase": "test", "scored": 6144, "total": 50000, "elapsed": 62.01}
+{"utc": "2026-12-13T00:14:49+00:00", "phase": "test", "scored": 8192, "total": 50000, "elapsed": 82.71}
+{"utc": "2026-12-13T00:15:09+00:00", "phase": "test", "scored": 10240, "total": 50000, "elapsed": 103.16}
+{"utc": "2026-12-13T00:15:30+00:00", "phase": "test", "scored": 12288, "total": 50000, "elapsed": 123.85}
+{"utc": "2026-12-13T00:15:50+00:00", "phase": "test", "scored": 14336, "total": 50000, "elapsed": 143.64}
+{"utc": "2026-12-13T00:16:10+00:00", "phase": "test", "scored": 16384, "total": 50000, "elapsed": 163.86}
+{"utc": "2026-12-13T00:16:31+00:00", "phase": "test", "scored": 18432, "total": 50000, "elapsed": 184.55}
+{"utc": "2026-12-13T00:16:51+00:00", "phase": "test", "scored": 20480, "total": 50000, "elapsed": 204.9}
+{"utc": "2026-12-13T00:17:11+00:00", "phase": "test", "scored": 22528, "total": 50000, "elapsed": 225.33}
+{"utc": "2026-12-13T00:17:32+00:00", "phase": "test", "scored": 24576, "total": 50000, "elapsed": 246.05}
+{"utc": "2026-12-13T00:17:53+00:00", "phase": "test", "scored": 26624, "total": 50000, "elapsed": 266.53}
+{"utc": "2026-12-13T00:18:13+00:00", "phase": "test", "scored": 28672, "total": 50000, "elapsed": 286.75}
+{"utc": "2026-12-13T00:18:33+00:00", "phase": "test", "scored": 30720, "total": 50000, "elapsed": 306.99}
+{"utc": "2026-12-13T00:18:54+00:00", "phase": "test", "scored": 32768, "total": 50000, "elapsed": 327.71}
+{"utc": "2026-12-13T00:19:14+00:00", "phase": "test", "scored": 34816, "total": 50000, "elapsed": 348.14}
+{"utc": "2026-12-13T00:19:35+00:00", "phase": "test", "scored": 36864, "total": 50000, "elapsed": 369.06}
+{"utc": "2026-12-13T00:19:56+00:00", "phase": "test", "scored": 38912, "total": 50000, "elapsed": 389.53}
+{"utc": "2026-12-13T00:20:16+00:00", "phase": "test", "scored": 40960, "total": 50000, "elapsed": 409.96}
+{"utc": "2026-12-13T00:20:37+00:00", "phase": "test", "scored": 43008, "total": 50000, "elapsed": 430.69}
+{"utc": "2026-12-13T00:20:58+00:00", "phase": "test", "scored": 45056, "total": 50000, "elapsed": 451.41}
+{"utc": "2026-12-13T00:21:18+00:00", "phase": "test", "scored": 47104, "total": 50000, "elapsed": 471.86}
+{"utc": "2026-12-13T00:21:38+00:00", "phase": "test", "scored": 49152, "total": 50000, "elapsed": 492.29}
+{"utc": "2026-12-13T00:21:59+00:00", "phase": "test", "scored": 50000, "total": 50000, "elapsed": 512.48}
+{"utc": "2026-12-13T00:22:14+00:00", "phase": "complete", "paths": 50000, "opened": 48616, "figures": 10, "scores": {"h": -605.645, "j": -638.279, "mc": -668.322, "sac": -772.064, "ddqn": -979.792, "qr": -1040.555, "fixed": -1483.419, "hold": -1484.757, "delta": -1691.071}, "primary": {"j": true, "h": true}}

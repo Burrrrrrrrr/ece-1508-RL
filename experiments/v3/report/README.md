@@ -371,8 +371,8 @@ Both PPO policies improved risk-adjusted management relative to the two main ref
 <a name="replot"></a>
 ## 9 · Replot on a CPU
 
-The notebook embeds the ten original charts, one additional behavior chart and the numerical tables behind them. The attached records include the full training and validation logs, calibration settings, development grid, seed choices, test tables, subgroup tables and numerical checks. Model tensors, individual test rows and simulator code stay in the original **HD_V3_results.zip**. Keep that archive for per-path analysis.
+The notebook embeds the ten original charts, one additional behavior chart and the numerical tables behind them. The attached records include the full training and validation logs, calibration settings, development grid, seed choices, test tables, subgroup tables and numerical checks. The [full experiment export](../../../artifacts/v3/) adds the 85 checkpoint files, 25 test blocks and the original simulation source.
 
-**Optional redraw.** Open [V3_Experiment_Record.ipynb](../V3_Experiment_Record.ipynb) locally in Jupyter or VS Code, keep it in the working directory and run the cells in section 9. Python, NumPy, pandas, Matplotlib and IPython are sufficient. The notebook contains its numerical records and never loads a model. Use the combined export only for the original individual outcomes and model weights.
+**Optional redraw.** Open [V3_Experiment_Record.ipynb](../V3_Experiment_Record.ipynb) locally in Jupyter or VS Code, keep it in the working directory and run the cells in section 9. Python, NumPy, pandas, Matplotlib and IPython are sufficient. The notebook contains its numerical records and never loads a model. Follow the [data guide](../../../artifacts/v3/README.md) to inspect an individual fitted network or paired request.
 
 The notebook includes the 5,000-resample interval endpoints, terminal risk counters, 45 descriptive comparisons and 777 subgroup rows. Change the preview variable to inspect a figure, or set the export directory for local copies.
