@@ -1,3 +1,0 @@
-# Preserve the Colab source digest and the exact exported data on every OS.
-source/** -text
-results/** -text
